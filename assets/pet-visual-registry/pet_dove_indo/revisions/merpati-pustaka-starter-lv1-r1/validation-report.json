@@ -1,0 +1,134 @@
+{
+  "validatedAt": "2026-12-14T08:41:18.280Z",
+  "renderer": "Three.js r187 GLTFLoader + RoomEnvironment + ACESFilmicToneMapping (Playwright Chromium WebGL2)",
+  "glbs": [
+    {
+      "file": "merpati-pustaka-starter-lv1.glb",
+      "bytes": 6152084,
+      "sha256": "00269c93efd3bf2564f6b8d4b21c167fafa4478ef20e0d1d5373f3c5dc40ce73",
+      "meshes": 11,
+      "materials": 11,
+      "textures": 23,
+      "joints": 19,
+      "vertices": 70616,
+      "triangles": 24440,
+      "multiBoneRatio": 0.5568,
+      "morphDeltaMax": 0.1111,
+      "animations": [
+        "Idle_Grounded",
+        "Blink",
+        "Head_Look",
+        "Tail_Sway",
+        "Wing_Flap_Grounded",
+        "Wing_Fold",
+        "Happy_Reaction",
+        "Feeding_Reaction",
+        "Walk",
+        "Evolution_Flourish"
+      ],
+      "bounds": {
+        "min": [
+          -0.4715,
+          0.0021,
+          -0.4034
+        ],
+        "max": [
+          0.4715,
+          1.008,
+          0.3944
+        ],
+        "size": [
+          0.943,
+          1.0059,
+          0.7978
+        ]
+      }
+    }
+  ],
+  "pngs": [
+    {
+      "file": "merpati-pustaka-starter-front.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 348213,
+      "fgCoverage": 0.1896,
+      "fgMeanLum": 0.7653,
+      "silhouetteBox": {
+        "minX": 180,
+        "minY": 90,
+        "maxX": 780,
+        "maxY": 886
+      }
+    },
+    {
+      "file": "merpati-pustaka-starter-three-quarter.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 364559,
+      "fgCoverage": 0.2053,
+      "fgMeanLum": 0.7823,
+      "silhouetteBox": {
+        "minX": 220,
+        "minY": 86,
+        "maxX": 842,
+        "maxY": 896
+      }
+    },
+    {
+      "file": "merpati-pustaka-starter-side.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 313371,
+      "fgCoverage": 0.1541,
+      "fgMeanLum": 0.7844,
+      "silhouetteBox": {
+        "minX": 202,
+        "minY": 86,
+        "maxX": 756,
+        "maxY": 882
+      }
+    },
+    {
+      "file": "merpati-pustaka-starter-back.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 394458,
+      "fgCoverage": 0.1837,
+      "fgMeanLum": 0.7126,
+      "silhouetteBox": {
+        "minX": 220,
+        "minY": 88,
+        "maxX": 818,
+        "maxY": 900
+      }
+    },
+    {
+      "file": "merpati-pustaka-starter-podium.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 403127,
+      "fgCoverage": 0.5519,
+      "fgMeanLum": 0.6602,
+      "silhouetteBox": {
+        "minX": 0,
+        "minY": 86,
+        "maxX": 958,
+        "maxY": 958
+      }
+    },
+    {
+      "file": "merpati-pustaka-starter-poses-sheet.png",
+      "width": 1080,
+      "height": 1080,
+      "bytes": 693699,
+      "fgCoverage": 0.569,
+      "fgMeanLum": 0.6704,
+      "silhouetteBox": {
+        "minX": 0,
+        "minY": 14,
+        "maxX": 1078,
+        "maxY": 1078
+      }
+    }
+  ]
+}

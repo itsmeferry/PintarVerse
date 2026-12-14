@@ -637,3 +637,231 @@ export function bakeCrystalTextures(
     emissiveMap: finalizeTexture(emissiveC, true),
   };
 }
+
+
+/**
+ * Bakes soft, snowy-white satin dove plumage with subtle scalloped feather overlaps and sky-blue AO crevices.
+ */
+export function bakeDovePlumageTextures(size = 512): PbrTextureSet {
+  const [albedoC, aCtx] = makeCanvas(size);
+  const [roughC, rCtx] = makeCanvas(size);
+  const [aoC, aoCtx] = makeCanvas(size);
+  const height = new Float32Array(size * size);
+
+  const bg = aCtx.createLinearGradient(0, 0, 0, size);
+  bg.addColorStop(0.0, "#FFFFFF");
+  bg.addColorStop(0.65, "#FAFCFF");
+  bg.addColorStop(1.0, "#F1F6FE");
+  aCtx.fillStyle = bg;
+  aCtx.fillRect(0, 0, size, size);
+
+  rCtx.fillStyle = "#BDBDBD";
+  rCtx.fillRect(0, 0, size, size);
+  aoCtx.fillStyle = "#FAFAFC";
+  aoCtx.fillRect(0, 0, size, size);
+
+  let seed = 1402;
+  const nextRand = () => {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+
+  for (let i = 0; i < 320; i++) {
+    const cx = nextRand() * size;
+    const cy = nextRand() * size;
+    const w = 18 + nextRand() * 26;
+    const h = 30 + nextRand() * 34;
+    const g = aCtx.createRadialGradient(cx, cy - h * 0.12, 2, cx, cy, h * 0.72);
+    g.addColorStop(0.0, "rgba(255, 255, 255, 0.74)");
+    g.addColorStop(0.75, "rgba(244, 248, 255, 0.24)");
+    g.addColorStop(1.0, "rgba(226, 238, 252, 0.0)");
+    aCtx.fillStyle = g;
+    aCtx.beginPath();
+    aCtx.ellipse(cx, cy, w * 0.5, h * 0.5, (nextRand() - 0.5) * 0.24, 0, Math.PI * 2);
+    aCtx.fill();
+  }
+
+  for (let y = 0; y < size; y++) {
+    const ny = (y / size) * Math.PI * 2;
+    for (let x = 0; x < size; x++) {
+      const nx = (x / size) * Math.PI * 2;
+      const wisp = Math.sin(nx * 12 + Math.cos(ny * 6)) * 0.04 + Math.cos(ny * 8) * 0.03;
+      height[y * size + x] = wisp;
+    }
+  }
+
+  const normalC = heightfieldToNormalCanvas(height, size, 0.24);
+  return {
+    map: finalizeTexture(albedoC, true),
+    normalMap: finalizeTexture(normalC, false),
+    roughnessMap: finalizeTexture(roughC, false),
+    aoMap: finalizeTexture(aoC, false),
+  };
+}
+
+/**
+ * Bakes crisp royal-blue & luminous ice-blue sculpted avian wing/tail feather textures with central shaft & barbules.
+ */
+export function bakeDoveWingFeatherTextures(
+  size = 512,
+  stops: [string, string, string] = ['#1E3A8A', '#2563EB', '#93C5FD'],
+): PbrTextureSet {
+  const [albedoC, aCtx] = makeCanvas(size);
+  const [roughC, rCtx] = makeCanvas(size);
+  const [emissiveC, eCtx] = makeCanvas(size);
+  const height = new Float32Array(size * size);
+
+  const grad = aCtx.createLinearGradient(0, 0, size, 0);
+  grad.addColorStop(0.0, stops[0]);
+  grad.addColorStop(0.55, stops[1]);
+  grad.addColorStop(0.88, stops[2]);
+  grad.addColorStop(1.0, '#EFF6FF');
+  aCtx.fillStyle = grad;
+  aCtx.fillRect(0, 0, size, size);
+
+  // Feather vane barbules + glossy central rachis line
+  for (let i = 0; i < 42; i++) {
+    const u = (i / 42) * size;
+    aCtx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+    aCtx.lineWidth = 2;
+    aCtx.beginPath();
+    aCtx.moveTo(u, size * 0.5);
+    aCtx.lineTo(Math.min(size, u + 36), 0);
+    aCtx.moveTo(u, size * 0.5);
+    aCtx.lineTo(Math.min(size, u + 36), size);
+    aCtx.stroke();
+  }
+  aCtx.strokeStyle = 'rgba(239, 246, 255, 0.55)';
+  aCtx.lineWidth = 5;
+  aCtx.beginPath();
+  aCtx.moveTo(0, size * 0.5);
+  aCtx.lineTo(size, size * 0.5);
+  aCtx.stroke();
+
+  rCtx.fillStyle = '#8E8E8E';
+  rCtx.fillRect(0, 0, size, size);
+
+  const eGrad = eCtx.createLinearGradient(0, 0, size, 0);
+  eGrad.addColorStop(0.0, 'rgba(30, 58, 138, 0.04)');
+  eGrad.addColorStop(0.7, 'rgba(59, 130, 246, 0.18)');
+  eGrad.addColorStop(1.0, 'rgba(147, 197, 253, 0.34)');
+  eCtx.fillStyle = eGrad;
+  eCtx.fillRect(0, 0, size, size);
+
+  for (let y = 0; y < size; y++) {
+    const dy = Math.abs(y / size - 0.5);
+    for (let x = 0; x < size; x++) {
+      const rachis = Math.exp(-Math.pow(dy / 0.04, 2)) * 0.6;
+      const barb = Math.sin((x / size * 36 - dy * 18) * Math.PI) * 0.14;
+      height[y * size + x] = rachis + barb;
+    }
+  }
+
+  const normalC = heightfieldToNormalCanvas(height, size, 1.8);
+  return {
+    map: finalizeTexture(albedoC, true),
+    normalMap: finalizeTexture(normalC, false),
+    roughnessMap: finalizeTexture(roughC, false),
+    emissiveMap: finalizeTexture(emissiveC, true),
+  };
+}
+
+/**
+ * Bakes expressive deep sapphire-blue chibi eyes with large crisp catchlights matching Merpati Pustaka concept art.
+ */
+export function bakeSapphireEyeTextures(size = 512): PbrTextureSet {
+  const [albedoC, ctx] = makeCanvas(size);
+  const [emissiveC, eCtx] = makeCanvas(size);
+
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fillRect(0, 0, size, size);
+
+  const cx = size * 0.5;
+  const cy = size * 0.5;
+  const irisR = size * 0.42;
+
+  ctx.fillStyle = '#0F172A';
+  ctx.beginPath();
+  ctx.ellipse(cx, cy, irisR * 0.96, irisR * 1.04, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  const irisGrad = ctx.createLinearGradient(cx, cy - irisR, cx, cy + irisR);
+  irisGrad.addColorStop(0.0, '#0F172A');
+  irisGrad.addColorStop(0.42, '#1E3A8A');
+  irisGrad.addColorStop(0.76, '#2563EB');
+  irisGrad.addColorStop(1.0, '#38BDF8');
+  ctx.fillStyle = irisGrad;
+  ctx.beginPath();
+  ctx.ellipse(cx, cy, irisR * 0.88, irisR * 0.96, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  const bounce = ctx.createRadialGradient(cx, cy + irisR * 0.48, 0, cx, cy + irisR * 0.48, irisR * 0.54);
+  bounce.addColorStop(0.0, 'rgba(125, 211, 252, 0.72)');
+  bounce.addColorStop(1.0, 'rgba(37, 99, 235, 0)');
+  ctx.fillStyle = bounce;
+  ctx.beginPath();
+  ctx.ellipse(cx, cy, irisR * 0.88, irisR * 0.96, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = '#050914';
+  ctx.beginPath();
+  ctx.ellipse(cx, cy - irisR * 0.02, irisR * 0.56, irisR * 0.64, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = '#FFFFFF';
+  ctx.beginPath();
+  ctx.ellipse(cx - irisR * 0.28, cy - irisR * 0.34, irisR * 0.22, irisR * 0.24, -0.35, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(cx + irisR * 0.28, cy + irisR * 0.34, irisR * 0.095, 0, Math.PI * 2);
+  ctx.fill();
+
+  eCtx.fillStyle = '#000000';
+  eCtx.fillRect(0, 0, size, size);
+  const eGrad = eCtx.createRadialGradient(cx, cy + irisR * 0.32, irisR * 0.1, cx, cy, irisR * 0.82);
+  eGrad.addColorStop(0.0, 'rgba(56, 189, 248, 0.28)');
+  eGrad.addColorStop(0.75, 'rgba(37, 99, 235, 0.12)');
+  eGrad.addColorStop(1.0, 'rgba(0, 0, 0, 0)');
+  eCtx.fillStyle = eGrad;
+  eCtx.beginPath();
+  eCtx.arc(cx, cy, irisR * 0.82, 0, Math.PI * 2);
+  eCtx.fill();
+
+  return {
+    map: finalizeTexture(albedoC, true),
+    emissiveMap: finalizeTexture(emissiveC, true),
+  };
+}
+
+/**
+ * Bakes smooth warm tangerine-orange avian beak & scaled shank textures.
+ */
+export function bakeOrangeBeakFootTextures(size = 256): PbrTextureSet {
+  const [albedoC, aCtx] = makeCanvas(size);
+  const [roughC, rCtx] = makeCanvas(size);
+  const height = new Float32Array(size * size);
+
+  const grad = aCtx.createLinearGradient(0, 0, 0, size);
+  grad.addColorStop(0.0, '#FDBA74');
+  grad.addColorStop(0.45, '#FB923C');
+  grad.addColorStop(1.0, '#EA580C');
+  aCtx.fillStyle = grad;
+  aCtx.fillRect(0, 0, size, size);
+
+  rCtx.fillStyle = '#5E5E5E';
+  rCtx.fillRect(0, 0, size, size);
+
+  for (let y = 0; y < size; y++) {
+    const band = Math.sin((y / size) * Math.PI * 12) * 0.12;
+    for (let x = 0; x < size; x++) {
+      height[y * size + x] = band;
+    }
+  }
+
+  const normalC = heightfieldToNormalCanvas(height, size, 0.9);
+  return {
+    map: finalizeTexture(albedoC, true),
+    normalMap: finalizeTexture(normalC, false),
+    roughnessMap: finalizeTexture(roughC, false),
+  };
+}

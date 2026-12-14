@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 2,
+  "petId": "pet_dove_indo",
+  "stageKey": "starter",
+  "stageLevel": 1,
+  "levelRange": [
+    1,
+    2
+  ],
+  "stageName": "Level 1-2 (Starter · Merpati Pustaka Petualang Kecil)",
+  "revision": "merpati-pustaka-starter-lv1-r1",
+  "displayName": "Merpati Pustaka (Starter Lv. 1-2)",
+  "upAxis": "+Y",
+  "forwardAxis": "+Z",
+  "unitScale": 1,
+  "groundOffset": 0,
+  "renderer": "Three.js r187 GLTFLoader + RoomEnvironment + ACESFilmicToneMapping",
+  "pipelineVersion": "v3.3.1-avian",
+  "model": "merpati-pustaka-starter-lv1.glb",
+  "animations": {
+    "idle": "Idle_Grounded",
+    "blink": "Blink",
+    "headLook": "Head_Look",
+    "tail": "Tail_Sway",
+    "flap": "Wing_Flap_Grounded",
+    "fold": "Wing_Fold",
+    "happy": "Happy_Reaction",
+    "feeding": "Feeding_Reaction",
+    "walk": "Walk",
+    "evolution": "Evolution_Flourish"
+  },
+  "bounds": {
+    "min": [
+      -0.47148897101816756,
+      0.0020560054853558385,
+      -0.4034175187349318
+    ],
+    "max": [
+      0.47148897101816756,
+      1.0079720282554625,
+      0.39439591467380525
+    ],
+    "size": [
+      0.9429779420363351,
+      1.0059160227701067,
+      0.797813433408737
+    ]
+  }
+}
