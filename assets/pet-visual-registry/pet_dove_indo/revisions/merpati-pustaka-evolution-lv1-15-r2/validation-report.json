@@ -1,0 +1,867 @@
+{
+  "validatedAt": "2026-12-14T15:44:40.225Z",
+  "revision": "merpati-pustaka-evolution-lv1-15-r2",
+  "renderer": "Three.js r187 GLTFLoader + RoomEnvironment + ACESFilmicToneMapping (Playwright Chromium WebGL2)",
+  "distinctSha256Count": 6,
+  "monotonicGrowthVerified": true,
+  "stageMetrics": [
+    {
+      "level": 1,
+      "key": "starter",
+      "glb": "merpati-pustaka-starter-lv1.glb",
+      "boundsSize": [
+        0.943,
+        1.0059,
+        0.7978
+      ],
+      "boundsMinY": 0.0021,
+      "boundsMaxY": 1.008
+    },
+    {
+      "level": 3,
+      "key": "youngling",
+      "glb": "merpati-pustaka-youngling-lv3.glb",
+      "boundsSize": [
+        1.3895,
+        1.1296,
+        0.8835
+      ],
+      "boundsMinY": 0.0012,
+      "boundsMaxY": 1.1308
+    },
+    {
+      "level": 5,
+      "key": "awakened",
+      "glb": "merpati-pustaka-awakened-lv5.glb",
+      "boundsSize": [
+        1.8383,
+        1.2769,
+        1.0228
+      ],
+      "boundsMinY": 0.0014,
+      "boundsMaxY": 1.2782
+    },
+    {
+      "level": 8,
+      "key": "ascendant",
+      "glb": "merpati-pustaka-ascendant-lv8.glb",
+      "boundsSize": [
+        2.3157,
+        1.4489,
+        1.1851
+      ],
+      "boundsMinY": 0.0014,
+      "boundsMaxY": 1.4503
+    },
+    {
+      "level": 11,
+      "key": "mythic",
+      "glb": "merpati-pustaka-mythic-lv11.glb",
+      "boundsSize": [
+        2.9049,
+        1.9038,
+        1.4496
+      ],
+      "boundsMinY": 0.0012,
+      "boundsMaxY": 1.905
+    },
+    {
+      "level": 15,
+      "key": "ultimate",
+      "glb": "merpati-pustaka-ultimate-lv15.glb",
+      "boundsSize": [
+        4.0154,
+        2.6509,
+        1.9413
+      ],
+      "boundsMinY": 0.0007,
+      "boundsMaxY": 2.6517
+    }
+  ],
+  "glbs": [
+    {
+      "level": 1,
+      "key": "starter",
+      "file": "merpati-pustaka-starter-lv1.glb",
+      "bytes": 6152084,
+      "sha256": "00269c93efd3bf2564f6b8d4b21c167fafa4478ef20e0d1d5373f3c5dc40ce73",
+      "meshes": 11,
+      "materials": 11,
+      "textures": 23,
+      "joints": 19,
+      "vertices": 70616,
+      "triangles": 24440,
+      "multiBoneRatio": 0.5568,
+      "morphDeltaMax": 0.1111,
+      "animations": [
+        "Idle_Grounded",
+        "Blink",
+        "Head_Look",
+        "Tail_Sway",
+        "Wing_Flap_Grounded",
+        "Wing_Fold",
+        "Happy_Reaction",
+        "Feeding_Reaction",
+        "Walk",
+        "Evolution_Flourish"
+      ],
+      "bounds": {
+        "min": [
+          -0.4715,
+          0.0021,
+          -0.4034
+        ],
+        "max": [
+          0.4715,
+          1.008,
+          0.3944
+        ],
+        "size": [
+          0.943,
+          1.0059,
+          0.7978
+        ]
+      }
+    },
+    {
+      "level": 3,
+      "key": "youngling",
+      "file": "merpati-pustaka-youngling-lv3.glb",
+      "bytes": 5636140,
+      "sha256": "5767751055d6b4105fc76f5b6243df27150ce6c12b930d3411c816647c916b13",
+      "meshes": 11,
+      "materials": 11,
+      "textures": 23,
+      "joints": 19,
+      "vertices": 61551,
+      "triangles": 20840,
+      "multiBoneRatio": 0.4915,
+      "morphDeltaMax": 0.1211,
+      "animations": [
+        "Idle_Grounded",
+        "Blink",
+        "Head_Look",
+        "Tail_Sway",
+        "Wing_Flap_Grounded",
+        "Wing_Fold",
+        "Happy_Reaction",
+        "Feeding_Reaction",
+        "Walk",
+        "Evolution_Flourish"
+      ],
+      "bounds": {
+        "min": [
+          -0.6948,
+          0.0012,
+          -0.4558
+        ],
+        "max": [
+          0.6948,
+          1.1308,
+          0.4277
+        ],
+        "size": [
+          1.3895,
+          1.1296,
+          0.8835
+        ]
+      }
+    },
+    {
+      "level": 5,
+      "key": "awakened",
+      "file": "merpati-pustaka-awakened-lv5.glb",
+      "bytes": 6201016,
+      "sha256": "a1d5b6bf8092eb2cc98094e30a116a39ae774af8929c94a350b511b4424176d6",
+      "meshes": 12,
+      "materials": 12,
+      "textures": 25,
+      "joints": 19,
+      "vertices": 69204,
+      "triangles": 23588,
+      "multiBoneRatio": 0.4622,
+      "morphDeltaMax": 0.1345,
+      "animations": [
+        "Idle_Grounded",
+        "Blink",
+        "Head_Look",
+        "Tail_Sway",
+        "Wing_Flap_Grounded",
+        "Wing_Fold",
+        "Happy_Reaction",
+        "Feeding_Reaction",
+        "Walk",
+        "Evolution_Flourish"
+      ],
+      "bounds": {
+        "min": [
+          -0.9191,
+          0.0014,
+          -0.548
+        ],
+        "max": [
+          0.9191,
+          1.2782,
+          0.4748
+        ],
+        "size": [
+          1.8383,
+          1.2769,
+          1.0228
+        ]
+      }
+    },
+    {
+      "level": 8,
+      "key": "ascendant",
+      "file": "merpati-pustaka-ascendant-lv8.glb",
+      "bytes": 7106296,
+      "sha256": "9814db0d1c337d1ee95ddd0a63b414fc843adcef227c86373c71256652dcbb5f",
+      "meshes": 12,
+      "materials": 12,
+      "textures": 25,
+      "joints": 19,
+      "vertices": 85428,
+      "triangles": 28476,
+      "multiBoneRatio": 0.4787,
+      "morphDeltaMax": 0.1511,
+      "animations": [
+        "Idle_Grounded",
+        "Blink",
+        "Head_Look",
+        "Tail_Sway",
+        "Wing_Flap_Grounded",
+        "Wing_Fold",
+        "Happy_Reaction",
+        "Feeding_Reaction",
+        "Walk",
+        "Evolution_Flourish"
+      ],
+      "bounds": {
+        "min": [
+          -1.1579,
+          0.0014,
+          -0.6514
+        ],
+        "max": [
+          1.1579,
+          1.4503,
+          0.5337
+        ],
+        "size": [
+          2.3157,
+          1.4489,
+          1.1851
+        ]
+      }
+    },
+    {
+      "level": 11,
+      "key": "mythic",
+      "file": "merpati-pustaka-mythic-lv11.glb",
+      "bytes": 7554636,
+      "sha256": "65025a281a07ef5c0aca6254db93a805ad3b792a0483febeae4bb0fc7d406cd7",
+      "meshes": 12,
+      "materials": 12,
+      "textures": 25,
+      "joints": 19,
+      "vertices": 93612,
+      "triangles": 31204,
+      "multiBoneRatio": 0.4661,
+      "morphDeltaMax": 0.1711,
+      "animations": [
+        "Idle_Grounded",
+        "Blink",
+        "Head_Look",
+        "Tail_Sway",
+        "Wing_Flap_Grounded",
+        "Wing_Fold",
+        "Happy_Reaction",
+        "Feeding_Reaction",
+        "Walk",
+        "Evolution_Flourish"
+      ],
+      "bounds": {
+        "min": [
+          -1.4524,
+          0.0012,
+          -0.7778
+        ],
+        "max": [
+          1.4524,
+          1.905,
+          0.6718
+        ],
+        "size": [
+          2.9049,
+          1.9038,
+          1.4496
+        ]
+      }
+    },
+    {
+      "level": 15,
+      "key": "ultimate",
+      "file": "merpati-pustaka-ultimate-lv15.glb",
+      "bytes": 8007144,
+      "sha256": "7e86ffe7f12e57f2355ad42884915caace06d62d1f61a0c61e46f402cb9e32d2",
+      "meshes": 12,
+      "materials": 12,
+      "textures": 25,
+      "joints": 19,
+      "vertices": 101724,
+      "triangles": 33908,
+      "multiBoneRatio": 0.4403,
+      "morphDeltaMax": 0.2156,
+      "animations": [
+        "Idle_Grounded",
+        "Blink",
+        "Head_Look",
+        "Tail_Sway",
+        "Wing_Flap_Grounded",
+        "Wing_Fold",
+        "Happy_Reaction",
+        "Feeding_Reaction",
+        "Walk",
+        "Evolution_Flourish"
+      ],
+      "bounds": {
+        "min": [
+          -2.0077,
+          0.0007,
+          -1.0304
+        ],
+        "max": [
+          2.0077,
+          2.6517,
+          0.9109
+        ],
+        "size": [
+          4.0154,
+          2.6509,
+          1.9413
+        ]
+      }
+    }
+  ],
+  "pngs": [
+    {
+      "file": "merpati-pustaka-ascendant-back.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 280968,
+      "fgCoverage": 0.1246,
+      "fgMeanLum": 0.7221,
+      "silhouetteBox": {
+        "minX": 184,
+        "minY": 258,
+        "maxX": 760,
+        "maxY": 766
+      }
+    },
+    {
+      "file": "merpati-pustaka-ascendant-front.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 262757,
+      "fgCoverage": 0.1168,
+      "fgMeanLum": 0.7458,
+      "silhouetteBox": {
+        "minX": 176,
+        "minY": 254,
+        "maxX": 780,
+        "maxY": 748
+      }
+    },
+    {
+      "file": "merpati-pustaka-ascendant-podium.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 375391,
+      "fgCoverage": 0.4964,
+      "fgMeanLum": 0.5724,
+      "silhouetteBox": {
+        "minX": 0,
+        "minY": 260,
+        "maxX": 958,
+        "maxY": 958
+      }
+    },
+    {
+      "file": "merpati-pustaka-ascendant-poses-sheet.png",
+      "width": 1080,
+      "height": 1080,
+      "bytes": 628688,
+      "fgCoverage": 0.5019,
+      "fgMeanLum": 0.5783,
+      "silhouetteBox": {
+        "minX": 0,
+        "minY": 24,
+        "maxX": 1078,
+        "maxY": 1078
+      }
+    },
+    {
+      "file": "merpati-pustaka-ascendant-side.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 197411,
+      "fgCoverage": 0.0871,
+      "fgMeanLum": 0.7556,
+      "silhouetteBox": {
+        "minX": 210,
+        "minY": 254,
+        "maxX": 748,
+        "maxY": 740
+      }
+    },
+    {
+      "file": "merpati-pustaka-ascendant-three-quarter.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 274988,
+      "fgCoverage": 0.1261,
+      "fgMeanLum": 0.7549,
+      "silhouetteBox": {
+        "minX": 216,
+        "minY": 258,
+        "maxX": 808,
+        "maxY": 758
+      }
+    },
+    {
+      "file": "merpati-pustaka-awakened-back.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 298549,
+      "fgCoverage": 0.1357,
+      "fgMeanLum": 0.7152,
+      "silhouetteBox": {
+        "minX": 186,
+        "minY": 230,
+        "maxX": 768,
+        "maxY": 790
+      }
+    },
+    {
+      "file": "merpati-pustaka-awakened-front.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 265493,
+      "fgCoverage": 0.1291,
+      "fgMeanLum": 0.7503,
+      "silhouetteBox": {
+        "minX": 166,
+        "minY": 226,
+        "maxX": 796,
+        "maxY": 772
+      }
+    },
+    {
+      "file": "merpati-pustaka-awakened-podium.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 369147,
+      "fgCoverage": 0.5072,
+      "fgMeanLum": 0.5867,
+      "silhouetteBox": {
+        "minX": 0,
+        "minY": 232,
+        "maxX": 958,
+        "maxY": 958
+      }
+    },
+    {
+      "file": "merpati-pustaka-awakened-poses-sheet.png",
+      "width": 1080,
+      "height": 1080,
+      "bytes": 607009,
+      "fgCoverage": 0.51,
+      "fgMeanLum": 0.5935,
+      "silhouetteBox": {
+        "minX": 0,
+        "minY": 24,
+        "maxX": 1078,
+        "maxY": 1078
+      }
+    },
+    {
+      "file": "merpati-pustaka-awakened-side.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 211527,
+      "fgCoverage": 0.0982,
+      "fgMeanLum": 0.7597,
+      "silhouetteBox": {
+        "minX": 208,
+        "minY": 226,
+        "maxX": 750,
+        "maxY": 764
+      }
+    },
+    {
+      "file": "merpati-pustaka-awakened-three-quarter.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 278113,
+      "fgCoverage": 0.1383,
+      "fgMeanLum": 0.7595,
+      "silhouetteBox": {
+        "minX": 214,
+        "minY": 230,
+        "maxX": 814,
+        "maxY": 784
+      }
+    },
+    {
+      "file": "merpati-pustaka-evolution-sheet.png",
+      "width": 3000,
+      "height": 720,
+      "bytes": 404693,
+      "fgCoverage": 0.0976,
+      "fgMeanLum": 0.6609,
+      "silhouetteBox": {
+        "minX": 22,
+        "minY": 22,
+        "maxX": 2980,
+        "maxY": 706
+      }
+    },
+    {
+      "file": "merpati-pustaka-mythic-back.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 274113,
+      "fgCoverage": 0.1184,
+      "fgMeanLum": 0.7457,
+      "silhouetteBox": {
+        "minX": 186,
+        "minY": 248,
+        "maxX": 756,
+        "maxY": 772
+      }
+    },
+    {
+      "file": "merpati-pustaka-mythic-front.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 258980,
+      "fgCoverage": 0.1124,
+      "fgMeanLum": 0.7656,
+      "silhouetteBox": {
+        "minX": 168,
+        "minY": 246,
+        "maxX": 790,
+        "maxY": 752
+      }
+    },
+    {
+      "file": "merpati-pustaka-mythic-podium.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 360550,
+      "fgCoverage": 0.4669,
+      "fgMeanLum": 0.5669,
+      "silhouetteBox": {
+        "minX": 0,
+        "minY": 250,
+        "maxX": 958,
+        "maxY": 958
+      }
+    },
+    {
+      "file": "merpati-pustaka-mythic-poses-sheet.png",
+      "width": 1080,
+      "height": 1080,
+      "bytes": 610368,
+      "fgCoverage": 0.4747,
+      "fgMeanLum": 0.5724,
+      "silhouetteBox": {
+        "minX": 0,
+        "minY": 24,
+        "maxX": 1078,
+        "maxY": 1078
+      }
+    },
+    {
+      "file": "merpati-pustaka-mythic-side.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 191107,
+      "fgCoverage": 0.0828,
+      "fgMeanLum": 0.7599,
+      "silhouetteBox": {
+        "minX": 214,
+        "minY": 244,
+        "maxX": 746,
+        "maxY": 744
+      }
+    },
+    {
+      "file": "merpati-pustaka-mythic-three-quarter.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 269241,
+      "fgCoverage": 0.1211,
+      "fgMeanLum": 0.7689,
+      "silhouetteBox": {
+        "minX": 218,
+        "minY": 250,
+        "maxX": 796,
+        "maxY": 766
+      }
+    },
+    {
+      "file": "merpati-pustaka-starter-back.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 394458,
+      "fgCoverage": 0.1837,
+      "fgMeanLum": 0.7126,
+      "silhouetteBox": {
+        "minX": 220,
+        "minY": 88,
+        "maxX": 818,
+        "maxY": 900
+      }
+    },
+    {
+      "file": "merpati-pustaka-starter-front.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 348213,
+      "fgCoverage": 0.1896,
+      "fgMeanLum": 0.7653,
+      "silhouetteBox": {
+        "minX": 180,
+        "minY": 90,
+        "maxX": 780,
+        "maxY": 886
+      }
+    },
+    {
+      "file": "merpati-pustaka-starter-podium.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 403127,
+      "fgCoverage": 0.5519,
+      "fgMeanLum": 0.6602,
+      "silhouetteBox": {
+        "minX": 0,
+        "minY": 86,
+        "maxX": 958,
+        "maxY": 958
+      }
+    },
+    {
+      "file": "merpati-pustaka-starter-poses-sheet.png",
+      "width": 1080,
+      "height": 1080,
+      "bytes": 693699,
+      "fgCoverage": 0.569,
+      "fgMeanLum": 0.6704,
+      "silhouetteBox": {
+        "minX": 0,
+        "minY": 14,
+        "maxX": 1078,
+        "maxY": 1078
+      }
+    },
+    {
+      "file": "merpati-pustaka-starter-side.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 313371,
+      "fgCoverage": 0.1541,
+      "fgMeanLum": 0.7844,
+      "silhouetteBox": {
+        "minX": 202,
+        "minY": 86,
+        "maxX": 756,
+        "maxY": 882
+      }
+    },
+    {
+      "file": "merpati-pustaka-starter-three-quarter.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 364559,
+      "fgCoverage": 0.2053,
+      "fgMeanLum": 0.7823,
+      "silhouetteBox": {
+        "minX": 220,
+        "minY": 86,
+        "maxX": 842,
+        "maxY": 896
+      }
+    },
+    {
+      "file": "merpati-pustaka-ultimate-back.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 277943,
+      "fgCoverage": 0.1167,
+      "fgMeanLum": 0.7414,
+      "silhouetteBox": {
+        "minX": 210,
+        "minY": 250,
+        "maxX": 750,
+        "maxY": 768
+      }
+    },
+    {
+      "file": "merpati-pustaka-ultimate-front.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 262911,
+      "fgCoverage": 0.111,
+      "fgMeanLum": 0.7675,
+      "silhouetteBox": {
+        "minX": 174,
+        "minY": 248,
+        "maxX": 784,
+        "maxY": 750
+      }
+    },
+    {
+      "file": "merpati-pustaka-ultimate-podium.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 349550,
+      "fgCoverage": 0.4274,
+      "fgMeanLum": 0.5589,
+      "silhouetteBox": {
+        "minX": 0,
+        "minY": 252,
+        "maxX": 958,
+        "maxY": 950
+      }
+    },
+    {
+      "file": "merpati-pustaka-ultimate-poses-sheet.png",
+      "width": 1080,
+      "height": 1080,
+      "bytes": 595742,
+      "fgCoverage": 0.4385,
+      "fgMeanLum": 0.5631,
+      "silhouetteBox": {
+        "minX": 0,
+        "minY": 24,
+        "maxX": 1078,
+        "maxY": 1078
+      }
+    },
+    {
+      "file": "merpati-pustaka-ultimate-side.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 186892,
+      "fgCoverage": 0.0805,
+      "fgMeanLum": 0.7548,
+      "silhouetteBox": {
+        "minX": 218,
+        "minY": 246,
+        "maxX": 742,
+        "maxY": 742
+      }
+    },
+    {
+      "file": "merpati-pustaka-ultimate-three-quarter.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 269957,
+      "fgCoverage": 0.1161,
+      "fgMeanLum": 0.7677,
+      "silhouetteBox": {
+        "minX": 222,
+        "minY": 252,
+        "maxX": 790,
+        "maxY": 762
+      }
+    },
+    {
+      "file": "merpati-pustaka-youngling-back.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 330135,
+      "fgCoverage": 0.154,
+      "fgMeanLum": 0.7196,
+      "silhouetteBox": {
+        "minX": 188,
+        "minY": 180,
+        "maxX": 786,
+        "maxY": 832
+      }
+    },
+    {
+      "file": "merpati-pustaka-youngling-front.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 290705,
+      "fgCoverage": 0.151,
+      "fgMeanLum": 0.7607,
+      "silhouetteBox": {
+        "minX": 166,
+        "minY": 176,
+        "maxX": 800,
+        "maxY": 816
+      }
+    },
+    {
+      "file": "merpati-pustaka-youngling-podium.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 348312,
+      "fgCoverage": 0.5171,
+      "fgMeanLum": 0.6072,
+      "silhouetteBox": {
+        "minX": 0,
+        "minY": 180,
+        "maxX": 958,
+        "maxY": 958
+      }
+    },
+    {
+      "file": "merpati-pustaka-youngling-poses-sheet.png",
+      "width": 1080,
+      "height": 1080,
+      "bytes": 578385,
+      "fgCoverage": 0.5216,
+      "fgMeanLum": 0.6136,
+      "silhouetteBox": {
+        "minX": 0,
+        "minY": 24,
+        "maxX": 1078,
+        "maxY": 1078
+      }
+    },
+    {
+      "file": "merpati-pustaka-youngling-side.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 250712,
+      "fgCoverage": 0.1198,
+      "fgMeanLum": 0.769,
+      "silhouetteBox": {
+        "minX": 206,
+        "minY": 174,
+        "maxX": 754,
+        "maxY": 812
+      }
+    },
+    {
+      "file": "merpati-pustaka-youngling-three-quarter.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 304414,
+      "fgCoverage": 0.1613,
+      "fgMeanLum": 0.7712,
+      "silhouetteBox": {
+        "minX": 212,
+        "minY": 178,
+        "maxX": 828,
+        "maxY": 826
+      }
+    }
+  ]
+}

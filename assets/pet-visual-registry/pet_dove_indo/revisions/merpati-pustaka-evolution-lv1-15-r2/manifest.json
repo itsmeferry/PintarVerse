@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "petId": "pet_dove_indo",
+  "revision": "merpati-pustaka-evolution-lv1-15-r2",
+  "displayName": "Merpati Pustaka",
+  "forwardAxis": "+Z",
+  "unitScale": 1,
+  "groundOffset": 0,
+  "stages": {
+    "1": {
+      "model": "merpati-pustaka-starter-lv1.glb"
+    },
+    "3": {
+      "model": "merpati-pustaka-youngling-lv3.glb"
+    },
+    "5": {
+      "model": "merpati-pustaka-awakened-lv5.glb"
+    },
+    "8": {
+      "model": "merpati-pustaka-ascendant-lv8.glb"
+    },
+    "11": {
+      "model": "merpati-pustaka-mythic-lv11.glb"
+    },
+    "15": {
+      "model": "merpati-pustaka-ultimate-lv15.glb"
+    }
+  },
+  "animations": {
+    "idle": "Idle_Grounded",
+    "blink": "Blink",
+    "headLook": "Head_Look",
+    "tail": "Tail_Sway",
+    "flap": "Wing_Flap_Grounded",
+    "fold": "Wing_Fold",
+    "happy": "Happy_Reaction",
+    "feeding": "Feeding_Reaction",
+    "walk": "Walk",
+    "evolution": "Evolution_Flourish"
+  }
+}

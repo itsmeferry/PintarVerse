@@ -865,3 +865,78 @@ export function bakeOrangeBeakFootTextures(size = 256): PbrTextureSet {
     roughnessMap: finalizeTexture(roughC, false),
   };
 }
+
+/**
+ * Bakes crisp open magic book page textures (warm illuminated parchment or glowing purple-violet arcane pages)
+ * with subtle golden runes and central spine crease.
+ */
+export function bakeMagicBookTextures(
+  size = 256,
+  variant: 'parchment' | 'arcane_violet' = 'arcane_violet',
+): PbrTextureSet {
+  const [albedoC, aCtx] = makeCanvas(size);
+  const [emissiveC, eCtx] = makeCanvas(size);
+
+  // Crisp left-to-right open book parchment spread with central binding crease
+  const grad = aCtx.createLinearGradient(0, 0, size, 0);
+  if (variant === 'arcane_violet') {
+    grad.addColorStop(0.0, '#FEF3C7');
+    grad.addColorStop(0.08, '#FFFBEB');
+    grad.addColorStop(0.45, '#FDF4FF');
+    grad.addColorStop(0.5, '#92400E');
+    grad.addColorStop(0.55, '#FDF4FF');
+    grad.addColorStop(0.92, '#FFFBEB');
+    grad.addColorStop(1.0, '#FEF3C7');
+  } else {
+    grad.addColorStop(0.0, '#FDE68A');
+    grad.addColorStop(0.10, '#FFFBEB');
+    grad.addColorStop(0.46, '#FFFDF7');
+    grad.addColorStop(0.5, '#B45309');
+    grad.addColorStop(0.54, '#FFFDF7');
+    grad.addColorStop(0.90, '#FFFBEB');
+    grad.addColorStop(1.0, '#FDE68A');
+  }
+  aCtx.fillStyle = grad;
+  aCtx.fillRect(0, 0, size, size);
+
+  // Inner parchment border & subtle warm arcane luminescence
+  aCtx.strokeStyle = variant === 'arcane_violet' ? 'rgba(124, 58, 237, 0.38)' : 'rgba(217, 119, 6, 0.42)';
+  aCtx.lineWidth = Math.max(2, size * 0.014);
+  aCtx.strokeRect(size * 0.06, size * 0.08, size * 0.38, size * 0.84);
+  aCtx.strokeRect(size * 0.56, size * 0.08, size * 0.38, size * 0.84);
+
+  const eGrad = eCtx.createLinearGradient(0, 0, size, 0);
+  if (variant === 'arcane_violet') {
+    eGrad.addColorStop(0.0, 'rgba(251, 191, 36, 0.16)');
+    eGrad.addColorStop(0.5, 'rgba(168, 85, 247, 0.05)');
+    eGrad.addColorStop(1.0, 'rgba(251, 191, 36, 0.16)');
+  } else {
+    eGrad.addColorStop(0.0, 'rgba(253, 224, 71, 0.14)');
+    eGrad.addColorStop(0.5, 'rgba(217, 119, 6, 0.04)');
+    eGrad.addColorStop(1.0, 'rgba(253, 224, 71, 0.14)');
+  }
+  eCtx.fillStyle = eGrad;
+  eCtx.fillRect(0, 0, size, size);
+
+  // Crisp horizontal calligraphy lines + illuminated drop-cap square
+  aCtx.fillStyle = variant === 'arcane_violet' ? '#7C3AED' : '#2563EB';
+  aCtx.fillRect(size * 0.11, size * 0.17, size * 0.10, size * 0.12);
+
+  aCtx.strokeStyle = variant === 'arcane_violet' ? 'rgba(91, 33, 182, 0.55)' : 'rgba(146, 64, 14, 0.48)';
+  aCtx.lineWidth = Math.max(2, size * 0.011);
+  for (let row = 0; row < 6; row++) {
+    const y = size * (0.20 + row * 0.115);
+    const leftStart = row < 2 ? size * 0.24 : size * 0.11;
+    aCtx.beginPath();
+    aCtx.moveTo(leftStart, y);
+    aCtx.lineTo(size * 0.40, y);
+    aCtx.moveTo(size * 0.60, y);
+    aCtx.lineTo(size * 0.89, y);
+    aCtx.stroke();
+  }
+
+  return {
+    map: finalizeTexture(albedoC, true),
+    emissiveMap: finalizeTexture(emissiveC, true),
+  };
+}
