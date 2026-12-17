@@ -2,8 +2,8 @@
 
 - Pet ID: `pet_chameleon_ipas`
 - Display name: Bunglon Sains
-- Visual status: Starter Lv. 1–2 (`bunglon-sains-starter-lv1-r3`) refined & verified; Lv. 3–15 locked behind Stage 1 owner approval gate
-- Approval status: Starter Lv. 1–2 (`r3`) pending owner visual review
+- Visual status: Starter Lv. 1–2 (`bunglon-sains-starter-lv1-r3`) APPROVED by owner (`c773c1d`); unlocking Level 3–15 evolution build
+- Approval status: Starter Lv. 1–2 (`r3`) APPROVED by owner — proceeding to Lv. 3–15
 - Render archive: `revisions/bunglon-sains-starter-lv1-r1/`, `revisions/bunglon-sains-starter-lv1-r2/`, `revisions/bunglon-sains-starter-lv1-r3/`
 
 ## Identity preservation rules
