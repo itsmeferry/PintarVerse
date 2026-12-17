@@ -1252,55 +1252,51 @@ export function bakeChameleonScaleTextures(
   const [albedoC, aCtx] = makeCanvas(size);
   const [roughC, rCtx] = makeCanvas(size);
   const height = new Float32Array(size * size);
-
   if (variant === 'emerald_skin') {
     const grad = aCtx.createLinearGradient(0, 0, 0, size);
-    grad.addColorStop(0.0, '#15803D');
-    grad.addColorStop(0.42, '#16A34A');
-    grad.addColorStop(0.80, '#4D7C0F');
+    grad.addColorStop(0.0, '#22C55E');
+    grad.addColorStop(0.45, '#16A34A');
+    grad.addColorStop(0.85, '#15803D');
     grad.addColorStop(1.0, '#14532D');
     aCtx.fillStyle = grad;
     aCtx.fillRect(0, 0, size, size);
-
-    // Subtle organic beaded chameleon skin pebbles + cyan-teal lateral spots
-    const rows = 20;
-    const cols = 18;
+    // Fine organic micro-beaded chameleon pebble scales (clean, non-blotchy)
+    const rows = 32;
+    const cols = 28;
     for (let r = 0; r < rows; r++) {
       for (let c = 0; c < cols; c++) {
         const cx = ((c + (r % 2) * 0.5) / cols) * size;
-        const cy = (r / rows) * size;
-        const rad = (size / cols) * 0.44;
-        const g = aCtx.createRadialGradient(cx - rad * 0.18, cy - rad * 0.18, rad * 0.08, cx, cy, rad);
-        g.addColorStop(0, 'rgba(190, 242, 100, 0.20)');
-        g.addColorStop(0.75, 'rgba(22, 163, 74, 0.06)');
-        g.addColorStop(1, 'rgba(6, 78, 59, 0.14)');
+        const cy = ((r + 0.5) / rows) * size;
+        const rad = (size / cols) * 0.42;
+        const g = aCtx.createRadialGradient(cx - rad * 0.2, cy - rad * 0.2, rad * 0.06, cx, cy, rad);
+        g.addColorStop(0, 'rgba(190, 242, 100, 0.14)');
+        g.addColorStop(0.7, 'rgba(22, 163, 74, 0.04)');
+        g.addColorStop(1, 'rgba(6, 78, 59, 0.10)');
         aCtx.fillStyle = g;
         aCtx.beginPath();
         aCtx.arc(cx, cy, rad, 0, Math.PI * 2);
         aCtx.fill();
       }
     }
-
-    // Soft teal/aqua iridescent accents
+    // Subtle aqua-teal lateral bio-shimmer accents
     let seed = 4159;
     const nextR = () => {
       seed = (seed * 1664525 + 1013904223) >>> 0;
       return seed / 4294967296;
     };
-    for (let i = 0; i < 24; i++) {
+    for (let i = 0; i < 20; i++) {
       const sx = (0.1 + nextR() * 0.8) * size;
       const sy = (0.1 + nextR() * 0.8) * size;
-      const sr = size * (0.018 + nextR() * 0.022);
+      const sr = size * (0.014 + nextR() * 0.018);
       const sg = aCtx.createRadialGradient(sx, sy, sr * 0.1, sx, sy, sr);
-      sg.addColorStop(0, 'rgba(6, 182, 212, 0.34)');
+      sg.addColorStop(0, 'rgba(6, 182, 212, 0.22)');
       sg.addColorStop(1, 'rgba(6, 182, 212, 0)');
       aCtx.fillStyle = sg;
       aCtx.beginPath();
       aCtx.arc(sx, sy, sr, 0, Math.PI * 2);
       aCtx.fill();
     }
-
-    rCtx.fillStyle = '#AEAEAE';
+    rCtx.fillStyle = '#B2B2B2';
     rCtx.fillRect(0, 0, size, size);
   } else {
     const grad = aCtx.createLinearGradient(0, 0, 0, size);
@@ -1309,33 +1305,29 @@ export function bakeChameleonScaleTextures(
     grad.addColorStop(1.0, '#84CC16');
     aCtx.fillStyle = grad;
     aCtx.fillRect(0, 0, size, size);
-
-    // Subtle belly scute ribbing
-    aCtx.strokeStyle = 'rgba(101, 163, 13, 0.18)';
-    aCtx.lineWidth = Math.max(2, size * 0.006);
+    aCtx.strokeStyle = 'rgba(101, 163, 13, 0.16)';
+    aCtx.lineWidth = Math.max(2, size * 0.005);
     for (let i = 1; i < 16; i++) {
       const y = (i / 16) * size;
       aCtx.beginPath();
       aCtx.moveTo(0, y);
-      aCtx.quadraticCurveTo(size * 0.5, y + size * 0.014, size, y);
+      aCtx.quadraticCurveTo(size * 0.5, y + size * 0.012, size, y);
       aCtx.stroke();
     }
-
     rCtx.fillStyle = '#BCBCBC';
     rCtx.fillRect(0, 0, size, size);
   }
-
   for (let y = 0; y < size; y++) {
     const ny = y / size;
     for (let x = 0; x < size; x++) {
       const nx = x / size;
       const cell =
-        Math.sin(nx * Math.PI * 24 + Math.cos(ny * Math.PI * 16) * 0.6) * 0.045 +
-        Math.cos(ny * Math.PI * 22 + Math.sin(nx * Math.PI * 16) * 0.6) * 0.045;
+        Math.sin(nx * Math.PI * 32 + Math.cos(ny * Math.PI * 24) * 0.5) * 0.036 +
+        Math.cos(ny * Math.PI * 30 + Math.sin(nx * Math.PI * 24) * 0.5) * 0.036;
       height[y * size + x] = cell;
     }
   }
-  const normalC = heightfieldToNormalCanvas(height, size, 0.72);
+  const normalC = heightfieldToNormalCanvas(height, size, 0.66);
   return {
     map: finalizeTexture(albedoC, true),
     normalMap: finalizeTexture(normalC, false),
@@ -1344,13 +1336,13 @@ export function bakeChameleonScaleTextures(
 }
 
 /**
- * Bakes signature striped lime-green and golden-yellow spiral tail bands for Bunglon Sains.
+ * Bakes signature striped lime-green and golden-yellow spiral tail bands for Bunglon Sains,
+ * blending organically from solid emerald skin at the tail root (v=0 / canvas bottom) into crisp bands.
  */
 export function bakeChameleonTailCoilTextures(size = 512): PbrTextureSet {
   const [albedoC, aCtx] = makeCanvas(size);
   const [roughC, rCtx] = makeCanvas(size);
   const height = new Float32Array(size * size);
-
   aCtx.fillStyle = "#16A34A";
   aCtx.fillRect(0, 0, size, size);
 
@@ -1370,28 +1362,36 @@ export function bakeChameleonTailCoilTextures(size = 512): PbrTextureSet {
     aCtx.fillRect(0, y0, size, bh + 1);
   }
 
-  // Subtle dorsal emerald spine darkening + ventral chartreuse glow around U
+  // Subtle dorsal emerald spine darkening + ventral chartreuse highlight around U
   const sideGrad = aCtx.createLinearGradient(0, 0, size, 0);
   sideGrad.addColorStop(0.0, "rgba(250, 204, 21, 0.14)");
   sideGrad.addColorStop(0.25, "rgba(21, 128, 61, 0.24)");
   sideGrad.addColorStop(0.5, "rgba(250, 204, 21, 0.14)");
-  sideGrad.addColorStop(0.75, "rgba(190, 242, 100, 0.26)");
+  sideGrad.addColorStop(0.75, "rgba(190, 242, 100, 0.24)");
   sideGrad.addColorStop(1.0, "rgba(250, 204, 21, 0.14)");
   aCtx.fillStyle = sideGrad;
   aCtx.fillRect(0, 0, size, size);
 
-  // Fine beaded pebble scales over the banded chameleon tail
-  const rows = 28;
-  const cols = 16;
+  // Seamless emerald-skin root fade at bottom of canvas (v = 0..0.24) so the tail base matches the pelvis skin!
+  const rootBlendGrad = aCtx.createLinearGradient(0, size * 0.72, 0, size);
+  rootBlendGrad.addColorStop(0.0, "rgba(22, 163, 74, 0.0)");
+  rootBlendGrad.addColorStop(0.55, "rgba(22, 163, 74, 0.86)");
+  rootBlendGrad.addColorStop(1.0, "rgba(21, 128, 61, 1.0)");
+  aCtx.fillStyle = rootBlendGrad;
+  aCtx.fillRect(0, size * 0.72, size, size * 0.28);
+
+  // Matching fine micro-beaded pebble scales over entire tail & root
+  const rows = 34;
+  const cols = 22;
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < cols; c++) {
       const cx = ((c + (r % 2) * 0.5) / cols) * size;
       const cy = ((r + 0.5) / rows) * size;
       const rad = (size / cols) * 0.36;
       const g = aCtx.createRadialGradient(cx - rad * 0.2, cy - rad * 0.2, rad * 0.05, cx, cy, rad);
-      g.addColorStop(0, "rgba(255, 255, 255, 0.12)");
+      g.addColorStop(0, "rgba(190, 242, 100, 0.13)");
       g.addColorStop(0.7, "rgba(22, 163, 74, 0.04)");
-      g.addColorStop(1, "rgba(6, 78, 59, 0.16)");
+      g.addColorStop(1, "rgba(6, 78, 59, 0.12)");
       aCtx.fillStyle = g;
       aCtx.beginPath();
       aCtx.arc(cx, cy, rad, 0, Math.PI * 2);
@@ -1399,20 +1399,19 @@ export function bakeChameleonTailCoilTextures(size = 512): PbrTextureSet {
     }
   }
 
-  rCtx.fillStyle = "#A8A8A8";
+  rCtx.fillStyle = "#AEAEAE";
   rCtx.fillRect(0, 0, size, size);
-
   for (let y = 0; y < size; y++) {
     const ny = y / size;
+    const bandAmp = 1 - Math.max(0, Math.min(1, (ny - 0.74) / 0.20)) * 0.8;
     for (let x = 0; x < size; x++) {
       const nx = x / size;
       height[y * size + x] =
-        Math.sin(ny * Math.PI * bandCount * 2) * 0.060 +
-        Math.sin(nx * Math.PI * 32) * Math.cos(ny * Math.PI * 56) * 0.032;
+        Math.sin(ny * Math.PI * bandCount * 2) * 0.052 * bandAmp +
+        Math.sin(nx * Math.PI * 34) * Math.cos(ny * Math.PI * 56) * 0.030;
     }
   }
-
-  const normalC = heightfieldToNormalCanvas(height, size, 0.85);
+  const normalC = heightfieldToNormalCanvas(height, size, 0.78);
   return {
     map: finalizeTexture(albedoC, true),
     normalMap: finalizeTexture(normalC, false),

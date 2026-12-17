@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 2,
+  "petId": "pet_chameleon_ipas",
+  "stageKey": "starter",
+  "stageLevel": 1,
+  "levelRange": [
+    1,
+    2
+  ],
+  "stageName": "Starter (Level 1–2)",
+  "revision": "bunglon-sains-starter-lv1-r3",
+  "displayName": "Bunglon Sains",
+  "upAxis": "+Y",
+  "forwardAxis": "+Z",
+  "unitScale": 1,
+  "groundOffset": 0,
+  "renderer": "Three.js r187 GLTFLoader + RoomEnvironment + ACESFilmicToneMapping",
+  "pipelineVersion": "v3.4.1-chameleon-scientist",
+  "model": "bunglon-sains-starter-lv1.glb",
+  "animations": {
+    "idle": "Idle_Grounded",
+    "blink": "Blink",
+    "headLook": "Head_Look",
+    "tail": "Tail_Sway",
+    "flap": "Wing_Flap_Grounded",
+    "fold": "Wing_Fold",
+    "happy": "Happy_Reaction",
+    "feeding": "Feeding_Reaction",
+    "walk": "Walk",
+    "evolution": "Evolution_Flourish"
+  },
+  "bounds": {
+    "min": [
+      -0.3202318414636289,
+      0.0018249928904697232,
+      -0.45732446656812986
+    ],
+    "max": [
+      0.3241357965975448,
+      0.9563519013063911,
+      0.2479999966174364
+    ],
+    "size": [
+      0.6443676380611737,
+      0.9545269084159214,
+      0.7053244631855663
+    ]
+  }
+}

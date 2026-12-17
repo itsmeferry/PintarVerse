@@ -61,7 +61,7 @@ export const CHAMELEON_STAGE_CONFIGS: Record<ChameleonStageKey, ChameleonStageCo
     stageNum: 1,
     levelRange: [1, 2],
     stageName: 'Starter (Level 1–2)',
-    revisionId: 'bunglon-sains-starter-lv1-r2',
+    revisionId: 'bunglon-sains-starter-lv1-r3',
     glbFilename: 'bunglon-sains-starter-lv1.glb',
     shotPrefix: 'bunglon-sains-starter',
     displayName: 'Bunglon Sains',
@@ -92,11 +92,11 @@ function makeChameleonSkeleton(s: number) {
   setLocal('Head', 'Neck', 0, 0.125, 0.015);
   setLocal('Jaw', 'Head', 0, -0.075, 0.09);
 
-  // Rear-directed coiled chameleon tail skeleton (-Z)
-  setLocal('Tail_01', 'Pelvis', 0, -0.02, -0.125);
-  setLocal('Tail_02', 'Tail_01', 0.01, -0.025, -0.125);
-  setLocal('Tail_03', 'Tail_02', 0.01, 0.085, -0.115);
-  setLocal('Tail_Tip', 'Tail_03', -0.005, 0.095, 0.065);
+  // Rear-directed coiled chameleon tail skeleton anchored cleanly inside Pelvis spine (-Z)
+  setLocal('Tail_01', 'Pelvis', 0, 0.022, -0.062);
+  setLocal('Tail_02', 'Tail_01', 0, -0.014, -0.145);
+  setLocal('Tail_03', 'Tail_02', 0, 0.112, -0.165);
+  setLocal('Tail_Tip', 'Tail_03', 0, 0.048, 0.055);
 
   // Arms anchored cleanly inside sleeve cuffs
   setLocal('Front_Leg_L', 'Spine_02', -0.165, -0.03, 0.015);
@@ -196,9 +196,19 @@ function buildContinuousLabCoatShell(
     const dirZ = Math.cos(rad);
     const px = dirX * (row.rx + pleat * 0.45);
     const pz = row.zMid + dirZ * (row.rz + pleat * 0.45);
+    const angFromBack = Math.abs(deg - 180);
+    let ventLift = 0;
+    let ventFlare = 0;
+    if (angFromBack < 38 && v > 0.44) {
+      const archBell = Math.pow(Math.cos((angFromBack / 38) * Math.PI * 0.5), 1.45);
+      const lowFrac = (v - 0.44) / 0.56;
+      const scaleRef = rows[0].y / 0.494;
+      ventLift = archBell * lowFrac * 0.098 * scaleRef;
+      ventFlare = archBell * lowFrac * 0.010 * scaleRef;
+    }
     const outNorm = new THREE.Vector3(dirX, 0.04, dirZ).normalize();
     const halfT = row.thick * 0.5;
-    const pt = new THREE.Vector3(px, row.y, pz).addScaledVector(outNorm, sideSign * halfT);
+    const pt = new THREE.Vector3(px, row.y + ventLift, pz - ventFlare).addScaledVector(outNorm, sideSign * halfT);
     return { pt, u, v };
   };
 
@@ -422,17 +432,19 @@ export function buildChameleonStage(cfg: ChameleonStageConfig) {
 
   const matTurret = new THREE.MeshStandardMaterial({
     name: 'Chameleon_Eye_Turret',
-    color: '#15803D',
+    color: '#E2FBE7',
+    map: skinTex.map,
     normalMap: skinTex.normalMap,
-    normalScale: new THREE.Vector2(0.30, 0.30),
-    roughness: 0.52,
+    normalScale: new THREE.Vector2(0.42, 0.42),
+    roughnessMap: skinTex.roughnessMap,
+    roughness: 0.58,
     metalness: 0.04,
   });
 
   const matMouth = new THREE.MeshStandardMaterial({
     name: 'Chameleon_Smile_Interior',
-    color: '#FB7185',
-    roughness: 0.42,
+    color: '#9F1239',
+    roughness: 0.45,
     metalness: 0.02,
   });
 
@@ -652,7 +664,7 @@ export function buildChameleonStage(cfg: ChameleonStageConfig) {
     );
   }
 
-  // Smooth rounded chartreuse lower jaw & smile
+  // Clean tucked chartreuse chin & warm happy smile crease (zero cheek-corner artifacts!)
   const jawWeights: BoneWeightSample[] = [
     { boneIndex: idx.Jaw, weight: 0.78 },
     { boneIndex: idx.Head, weight: 0.22 },
@@ -660,9 +672,9 @@ export function buildChameleonStage(cfg: ChameleonStageConfig) {
   bellyParts.push(
     buildLoftedMesh(
       [
-        { center: V(0, 0.548, 0.105), rx: 0.150, ry: 0.042, weights: jawWeights },
-        { center: V(0, 0.556, 0.175), rx: 0.120, ry: 0.034, weights: jawWeights },
-        { center: V(0, 0.566, 0.218), rx: 0.080, ry: 0.024, weights: jawWeights },
+        { center: V(0, 0.524, 0.090), rx: 0.114, ry: 0.024, weights: jawWeights },
+        { center: V(0, 0.528, 0.142), rx: 0.082, ry: 0.018, weights: jawWeights },
+        { center: V(0, 0.534, 0.178), rx: 0.048, ry: 0.012, weights: jawWeights },
       ],
       { radialSegments: 20, capStart: true, capEnd: true },
     ),
@@ -670,17 +682,16 @@ export function buildChameleonStage(cfg: ChameleonStageConfig) {
   mouthParts.push(
     buildLoftedMesh(
       [
-        { center: V(-0.082, 0.586, 0.184), rx: 0.010, ry: 0.007, weights: jawWeights },
-        { center: V(-0.040, 0.576, 0.210), rx: 0.011, ry: 0.008, weights: jawWeights },
-        { center: V(0.000, 0.572, 0.216), rx: 0.012, ry: 0.008, weights: jawWeights },
-        { center: V(0.040, 0.576, 0.210), rx: 0.011, ry: 0.008, weights: jawWeights },
-        { center: V(0.082, 0.586, 0.184), rx: 0.010, ry: 0.007, weights: jawWeights },
+        { center: V(-0.072, 0.588, 0.220), rx: 0.0035, ry: 0.0035, weights: jawWeights },
+        { center: V(-0.036, 0.575, 0.236), rx: 0.006, ry: 0.0045, weights: jawWeights },
+        { center: V(0.000, 0.571, 0.241), rx: 0.0065, ry: 0.005, weights: jawWeights },
+        { center: V(0.036, 0.575, 0.236), rx: 0.006, ry: 0.0045, weights: jawWeights },
+        { center: V(0.072, 0.588, 0.220), rx: 0.0035, ry: 0.0035, weights: jawWeights },
       ],
       { radialSegments: 10, capStart: true, capEnd: true },
     ),
   );
-
-  // Streamlined Dorsal Chameleon Casque Crest (smooth curved dorsal fin without stubby pinch)
+  // Streamlined Dorsal Chameleon Casque Crest (smooth curved organic dorsal ridge)
   const crestAnchorWeights: BoneWeightSample[] = [
     { boneIndex: idx.Head, weight: 0.94 },
     { boneIndex: idx.Neck, weight: 0.06 },
@@ -688,13 +699,13 @@ export function buildChameleonStage(cfg: ChameleonStageConfig) {
   skinParts.push(
     buildLoftedMesh(
       [
-        { center: V(0, 0.785, 0.040), rx: 0.070, ry: 0.056, weights: crestAnchorWeights },
-        { center: V(0, 0.838, -0.028), rx: 0.052, ry: 0.064, weights: crestAnchorWeights },
-        { center: V(0, 0.880, -0.105), rx: 0.032, ry: 0.052, weights: crestAnchorWeights },
-        { center: V(0, 0.892, -0.168), rx: 0.016, ry: 0.030, weights: crestAnchorWeights },
-        { center: V(0, 0.868, -0.205), rx: 0.006, ry: 0.010, weights: crestAnchorWeights },
+        { center: V(0, 0.785, 0.045), rx: 0.076, ry: 0.058, weights: crestAnchorWeights },
+        { center: V(0, 0.842, -0.025), rx: 0.054, ry: 0.062, weights: crestAnchorWeights },
+        { center: V(0, 0.884, -0.098), rx: 0.034, ry: 0.050, weights: crestAnchorWeights },
+        { center: V(0, 0.892, -0.156), rx: 0.018, ry: 0.030, weights: crestAnchorWeights },
+        { center: V(0, 0.876, -0.186), rx: 0.008, ry: 0.012, weights: crestAnchorWeights },
       ],
-      { radialSegments: 16, capStart: true, capEnd: true },
+      { radialSegments: 22, capStart: true, capEnd: true },
     ),
   );
   // 3 stepped sculpted cyan dorsal fin spines blended along crest spine
@@ -743,19 +754,19 @@ export function buildChameleonStage(cfg: ChameleonStageConfig) {
   const headOnlyWeights: BoneWeightSample[] = [{ boneIndex: idx.Head, weight: 1.0 }];
   for (const side of [-1, 1] as const) {
     const ec = V(side * 0.132, 0.674, 0.156);
-    const eyeYaw = side * 0.14;
-    const eyeDir = new THREE.Vector3(Math.sin(eyeYaw), 0, Math.cos(eyeYaw)).normalize();
-    const ecBase = ec.clone().addScaledVector(eyeDir, -0.082 * s);
-    // Single continuous organic orbital turret wrapping flush from skull socket to eyeball rim
+    const eyeYaw = side * 0.16;
+    const eyeDir = new THREE.Vector3(Math.sin(eyeYaw), 0.02, Math.cos(eyeYaw)).normalize();
+    const ecBase = ec.clone().addScaledVector(eyeDir, -0.096 * s);
+    // Deep flared conical eye turret emerging smoothly from scaled skull socket
     turretParts.push(
       buildLoftedMesh(
         [
-          { center: ecBase.clone().addScaledVector(eyeDir, 0.000), rx: 0.106, ry: 0.102, forward: eyeDir, weights: headOnlyWeights },
-          { center: ecBase.clone().addScaledVector(eyeDir, 0.038 * s), rx: 0.098, ry: 0.095, forward: eyeDir, weights: headOnlyWeights },
-          { center: ecBase.clone().addScaledVector(eyeDir, 0.072 * s), rx: 0.086, ry: 0.085, forward: eyeDir, weights: headOnlyWeights },
-          { center: ecBase.clone().addScaledVector(eyeDir, 0.094 * s), rx: 0.076, ry: 0.075, forward: eyeDir, weights: headOnlyWeights },
+          { center: ecBase.clone().addScaledVector(eyeDir, 0.000), rx: 0.118, ry: 0.114, forward: eyeDir, weights: headOnlyWeights },
+          { center: ecBase.clone().addScaledVector(eyeDir, 0.042 * s), rx: 0.104, ry: 0.100, forward: eyeDir, weights: headOnlyWeights },
+          { center: ecBase.clone().addScaledVector(eyeDir, 0.082 * s), rx: 0.089, ry: 0.087, forward: eyeDir, weights: headOnlyWeights },
+          { center: ecBase.clone().addScaledVector(eyeDir, 0.108 * s), rx: 0.076, ry: 0.075, forward: eyeDir, weights: headOnlyWeights },
         ],
-        { radialSegments: 28, capStart: true, capEnd: true },
+        { radialSegments: 36, capStart: true, capEnd: true },
       ),
     );
 
@@ -888,10 +899,10 @@ export function buildChameleonStage(cfg: ChameleonStageConfig) {
     lensGeo.translate(lensCenter.x, lensCenter.y, lensCenter.z);
     lensParts.push(skinStaticGeometry(lensGeo, headOnlyWeights));
 
-    // D. Side chrome strap-lug bracket & brass pivot screw anchored to outer goggle barrel
-    const lugPos = surf.clone().addScaledVector(nVec, 0.008 * s).addScaledVector(rightVec, side * 0.064 * s);
+    // D. Side chrome strap-lug bracket & brass pivot screw embedded tightly into goggle barrel
+    const lugPos = surf.clone().addScaledVector(nVec, 0.006 * s).addScaledVector(rightVec, side * 0.059 * s);
     chromeParts.push(
-      buildRoundedBox(0.016 * s, 0.030 * s, 0.022 * s, 0.005 * s, lugPos, headOnlyWeights, -0.35, -side * 0.45, 0),
+      buildRoundedBox(0.018 * s, 0.030 * s, 0.024 * s, 0.005 * s, lugPos, headOnlyWeights, -0.35, -side * 0.45, 0),
     );
     goldParts.push(
       buildCenteredEllipsoid(
@@ -925,8 +936,18 @@ export function buildChameleonStage(cfg: ChameleonStageConfig) {
 
   // Smooth 48-point flat woven elastic headband strap hugging exact head dome (+0.003m flush)
   const strapCtrlPts: THREE.Vector3[] = [];
-  const lLug = leftCup.surf.clone().addScaledVector(leftCup.nVec, 0.008 * s).addScaledVector(leftCup.rightVec, -0.064 * s);
-  const rLug = rightCup.surf.clone().addScaledVector(rightCup.nVec, 0.008 * s).addScaledVector(rightCup.rightVec, 0.064 * s);
+  gogglePadParts.push(
+    buildLoftedMesh(
+      [
+        { center: leftBridge.clone().addScaledVector(leftCup.nVec, -0.008 * s), rx: 0.011 * s, ry: 0.012 * s, weights: headOnlyWeights },
+        { center: midBridge.clone().add(V(0, -0.006, -0.008)), rx: 0.012 * s, ry: 0.013 * s, weights: headOnlyWeights },
+        { center: rightBridge.clone().addScaledVector(rightCup.nVec, -0.008 * s), rx: 0.011 * s, ry: 0.012 * s, weights: headOnlyWeights },
+      ],
+      { radialSegments: 12, capStart: true, capEnd: true },
+    ),
+  );
+  const lLug = leftCup.surf.clone().addScaledVector(leftCup.nVec, 0.006 * s).addScaledVector(leftCup.rightVec, -0.059 * s);
+  const rLug = rightCup.surf.clone().addScaledVector(rightCup.nVec, 0.006 * s).addScaledVector(rightCup.rightVec, 0.059 * s);
   const lAng = Math.atan2(lLug.x - headCenter.x, lLug.z - headCenter.z); // negative
   const rAng = Math.atan2(rLug.x - headCenter.x, rLug.z - headCenter.z); // positive
   const strapSteps = 44;
@@ -1038,39 +1059,40 @@ export function buildChameleonStage(cfg: ChameleonStageConfig) {
       ),
     );
 
-    // Rolled Hollow Short Sleeves wrapping cleanly around shoulders
+    // Tailored Double-Walled Short Sleeves (zero hollow gaps from low angles!)
     const armBone = side < 0 ? idx.Front_Leg_L : idx.Front_Leg_R;
     const sleeveDir = new THREE.Vector3(side * 0.72, -0.64, 0.24).normalize();
-    const sShoulder = V(side * 0.146, 0.432, 0.012);
-    const sCuff = V(side * 0.228, 0.365, 0.040);
+    const sShoulder = V(side * 0.140, 0.436, 0.010);
+    const sCuff = V(side * 0.224, 0.368, 0.038);
     coatParts.push(
       buildLoftedMesh(
         [
           { center: sShoulder, rx: 0.068, ry: 0.064, forward: sleeveDir, weights: [{ boneIndex: idx.Spine_02, weight: 0.62 }, { boneIndex: armBone, weight: 0.38 }] },
-          { center: sShoulder.clone().lerp(sCuff, 0.55), rx: 0.064, ry: 0.060, forward: sleeveDir, weights: [{ boneIndex: armBone, weight: 0.78 }, { boneIndex: idx.Spine_02, weight: 0.22 }] },
-          { center: sCuff, rx: 0.060, ry: 0.056, forward: sleeveDir, weights: [{ boneIndex: armBone, weight: 0.90 }, { boneIndex: idx.Spine_02, weight: 0.10 }] },
+          { center: sShoulder.clone().lerp(sCuff, 0.55), rx: 0.063, ry: 0.059, forward: sleeveDir, weights: [{ boneIndex: armBone, weight: 0.78 }, { boneIndex: idx.Spine_02, weight: 0.22 }] },
+          { center: sCuff, rx: 0.058, ry: 0.054, forward: sleeveDir, weights: [{ boneIndex: armBone, weight: 0.90 }, { boneIndex: idx.Spine_02, weight: 0.10 }] },
         ],
-        { radialSegments: 20, capStart: true, capEnd: false },
+        { radialSegments: 22, capStart: true, capEnd: true },
       ),
     );
-    // Clean cyan cuff lip & recessed inner shadow lining so the green arm emerges cleanly inside
+    // Solid closed cyan cuff collar wrapping the sleeve opening cleanly
     shirtParts.push(
       buildLoftedMesh(
         [
-          { center: sCuff.clone().addScaledVector(sleeveDir, -0.008 * s), rx: 0.062, ry: 0.058, forward: sleeveDir, weights: [{ boneIndex: armBone, weight: 0.90 }, { boneIndex: idx.Spine_02, weight: 0.10 }] },
-          { center: sCuff.clone().addScaledVector(sleeveDir, 0.006 * s), rx: 0.062, ry: 0.058, forward: sleeveDir, weights: [{ boneIndex: armBone, weight: 0.92 }, { boneIndex: idx.Spine_02, weight: 0.08 }] },
-          { center: sCuff.clone().addScaledVector(sleeveDir, 0.008 * s), rx: 0.050, ry: 0.047, forward: sleeveDir, weights: [{ boneIndex: armBone, weight: 0.92 }, { boneIndex: idx.Spine_02, weight: 0.08 }] },
+          { center: sCuff.clone().addScaledVector(sleeveDir, -0.008 * s), rx: 0.060, ry: 0.056, forward: sleeveDir, weights: [{ boneIndex: armBone, weight: 0.90 }, { boneIndex: idx.Spine_02, weight: 0.10 }] },
+          { center: sCuff.clone().addScaledVector(sleeveDir, 0.004 * s), rx: 0.061, ry: 0.057, forward: sleeveDir, weights: [{ boneIndex: armBone, weight: 0.92 }, { boneIndex: idx.Spine_02, weight: 0.08 }] },
+          { center: sCuff.clone().addScaledVector(sleeveDir, 0.007 * s), rx: 0.050, ry: 0.047, forward: sleeveDir, weights: [{ boneIndex: armBone, weight: 0.92 }, { boneIndex: idx.Spine_02, weight: 0.08 }] },
         ],
-        { radialSegments: 20, capStart: false, capEnd: false },
+        { radialSegments: 22, capStart: true, capEnd: true },
       ),
     );
+    // Full-depth inner sleeve shadow lining all the way back to torso shoulder
     coatInnerParts.push(
       buildLoftedMesh(
         [
-          { center: sCuff.clone().addScaledVector(sleeveDir, 0.008 * s), rx: 0.050, ry: 0.047, forward: sleeveDir, weights: [{ boneIndex: armBone, weight: 0.92 }, { boneIndex: idx.Spine_02, weight: 0.08 }] },
-          { center: sCuff.clone().addScaledVector(sleeveDir, -0.032 * s), rx: 0.046, ry: 0.043, forward: sleeveDir, weights: [{ boneIndex: armBone, weight: 0.85 }, { boneIndex: idx.Spine_02, weight: 0.15 }] },
+          { center: sShoulder.clone().addScaledVector(sleeveDir, 0.004 * s), rx: 0.054, ry: 0.050, forward: sleeveDir, weights: [{ boneIndex: idx.Spine_02, weight: 0.60 }, { boneIndex: armBone, weight: 0.40 }] },
+          { center: sCuff.clone().addScaledVector(sleeveDir, 0.002 * s), rx: 0.052, ry: 0.048, forward: sleeveDir, weights: [{ boneIndex: armBone, weight: 0.92 }, { boneIndex: idx.Spine_02, weight: 0.08 }] },
         ],
-        { radialSegments: 20, capStart: false, capEnd: true },
+        { radialSegments: 22, capStart: true, capEnd: true },
       ),
     );
   }
@@ -1087,8 +1109,8 @@ export function buildChameleonStage(cfg: ChameleonStageConfig) {
       { boneIndex: idx.Spine_02, weight: 0.04 },
     ];
 
-    const shoulderInner = V(side * 0.168, 0.416, 0.020);
-    const cuffExit = V(side * 0.222, 0.368, 0.042);
+    const shoulderInner = V(side * 0.155, 0.424, 0.015);
+    const cuffExit = V(side * 0.218, 0.372, 0.038);
     const elbowPos = side < 0 ? V(-0.246, 0.336, 0.062) : V(0.250, 0.342, 0.072);
     const forearmMid = side < 0 ? V(-0.264, 0.310, 0.086) : V(0.268, 0.318, 0.098);
     const wristPos = side < 0 ? V(-0.278, 0.288, 0.106) : V(0.282, 0.298, 0.118);
@@ -1098,8 +1120,8 @@ export function buildChameleonStage(cfg: ChameleonStageConfig) {
     skinParts.push(
       buildLoftedMesh(
         [
-          { center: shoulderInner, rx: 0.042, ry: 0.040, weights: armWeights },
-          { center: cuffExit, rx: 0.039, ry: 0.037, weights: armWeights },
+          { center: shoulderInner, rx: 0.049, ry: 0.046, weights: armWeights },
+          { center: cuffExit, rx: 0.043, ry: 0.041, weights: armWeights },
           { center: elbowPos, rx: 0.036, ry: 0.034, weights: handWeights },
           { center: forearmMid, rx: 0.034, ry: 0.031, weights: handWeights },
           { center: wristPos, rx: 0.027, ry: 0.024, weights: handWeights },
@@ -1144,14 +1166,23 @@ export function buildChameleonStage(cfg: ChameleonStageConfig) {
     );
   }
 
-  // 7. Hemmed Navy Explorer Shorts, Waist Belt & Seamless Leg/Ankle/Heel/Foot Transition
+  // 7. Hemmed Navy Explorer Shorts, Tailored Rear Tail Collar, Waist Belt & Seamless Foot Transition
   pantsParts.push(
     buildLoftedMesh(
       [
-        { center: V(0, 0.275, 0.005), rx: 0.166, ry: 0.143, weights: [{ boneIndex: idx.Pelvis, weight: 0.58 }, { boneIndex: idx.Spine_01, weight: 0.42 }] },
-        { center: V(0, 0.215, 0.002), rx: 0.162, ry: 0.138, weights: [{ boneIndex: idx.Pelvis, weight: 0.88 }, { boneIndex: idx.Spine_01, weight: 0.12 }] },
+        { center: V(0, 0.278, 0.005), rx: 0.166, ry: 0.144, weights: [{ boneIndex: idx.Pelvis, weight: 0.58 }, { boneIndex: idx.Spine_01, weight: 0.42 }] },
+        { center: V(0, 0.222, 0.002), rx: 0.164, ry: 0.140, weights: [{ boneIndex: idx.Pelvis, weight: 0.88 }, { boneIndex: idx.Spine_01, weight: 0.12 }] },
+        { center: V(0, 0.204, 0.002), rx: 0.146, ry: 0.124, weights: [{ boneIndex: idx.Pelvis, weight: 0.92 }, { boneIndex: idx.Spine_01, weight: 0.08 }] },
       ],
-      { radialSegments: 26, capStart: true, capEnd: true },
+      { radialSegments: 28, capStart: true, capEnd: true },
+    ),
+    // Tailored shorts tail-opening collar hugging the emerging tail root (-Z)
+    buildLoftedMesh(
+      [
+        { center: V(0, 0.256, -0.105), rx: 0.082, ry: 0.082, forward: V(0, -0.14, -1), weights: [{ boneIndex: idx.Pelvis, weight: 0.82 }, { boneIndex: idx.Tail_01, weight: 0.18 }] },
+        { center: V(0, 0.249, -0.146), rx: 0.072, ry: 0.074, forward: V(0, -0.14, -1), weights: [{ boneIndex: idx.Pelvis, weight: 0.70 }, { boneIndex: idx.Tail_01, weight: 0.30 }] },
+      ],
+      { radialSegments: 22, capStart: true, capEnd: true },
     ),
   );
 
@@ -1300,49 +1331,63 @@ export function buildChameleonStage(cfg: ChameleonStageConfig) {
     gogglePadParts.push(buildSkinnedTorusRing(0.024 * s, 0.006 * s, hCenter, Math.PI * 0.5, 0, packWeights, 0.96));
   }
 
-  // 9. Detailed Rear-Directed Chameleon Coiled Spiral Tail (-Z behind body, NEVER sticking out sideways!)
+  // 9. Deeply Anchored Pelvis-to-Tail Integration + Coiled Rear Spiral Tail (-Z centered, ZERO gap!)
+  // Sculpted emerald muscular pelvic tail-root bridge flowing seamlessly out of hips & shorts collar
+  skinParts.push(
+    buildLoftedMesh(
+      [
+        { center: V(0.000, 0.264, -0.025), rx: 0.094, ry: 0.088, forward: V(0, -0.12, -1), weights: [{ boneIndex: idx.Pelvis, weight: 0.90 }, { boneIndex: idx.Tail_01, weight: 0.10 }] },
+        { center: V(0.000, 0.255, -0.095), rx: 0.082, ry: 0.079, forward: V(0, -0.14, -1), weights: [{ boneIndex: idx.Pelvis, weight: 0.75 }, { boneIndex: idx.Tail_01, weight: 0.25 }] },
+        { center: V(0.000, 0.246, -0.155), rx: 0.068, ry: 0.068, forward: V(0, -0.14, -1), weights: [{ boneIndex: idx.Pelvis, weight: 0.55 }, { boneIndex: idx.Tail_01, weight: 0.45 }] },
+      ],
+      { radialSegments: 20, capStart: true, capEnd: true },
+    ),
+  );
+
   const tailControlPts = [
-    V(0.000, 0.212, -0.118),
-    V(0.004, 0.182, -0.205),
-    V(0.010, 0.172, -0.305),
-    V(0.016, 0.208, -0.396),
-    V(0.020, 0.288, -0.442),
-    V(0.018, 0.372, -0.425),
-    V(0.014, 0.418, -0.362),
-    V(0.010, 0.395, -0.314),
-    V(0.008, 0.336, -0.316),
-    V(0.006, 0.302, -0.356),
-    V(0.006, 0.330, -0.378),
+    V(0.000, 0.264, -0.015), // anchored deep inside pelvis/lower spine (NEVER floating!)
+    V(0.000, 0.254, -0.092), // passes cleanly through shorts tail collar
+    V(0.000, 0.242, -0.165), // clears arched white lab coat back vent
+    V(0.000, 0.232, -0.252), // strong horizontal/gentle rear arch
+    V(0.000, 0.248, -0.342), // sweeps smoothly up behind backpack
+    V(0.000, 0.310, -0.405),
+    V(0.000, 0.388, -0.400),
+    V(0.000, 0.432, -0.342),
+    V(0.000, 0.400, -0.294),
+    V(0.000, 0.346, -0.304),
+    V(0.000, 0.324, -0.340),
+    V(0.000, 0.346, -0.358),
   ];
   const tailCurve = new THREE.CatmullRomCurve3(tailControlPts);
-  const tailSlices = 60;
+  const tailSlices = 68;
   const tailRings = [];
   for (let i = 0; i <= tailSlices; i++) {
     const t = i / tailSlices;
     const pt = tailCurve.getPoint(t);
     const tangent = tailCurve.getTangent(t).normalize();
-    // Outward spine direction in YZ plane around the coil center (~ V(0.01, 0.31, -0.34))
     const outerUp = new THREE.Vector3().crossVectors(tangent, new THREE.Vector3(1, 0, 0)).normalize();
     if (outerUp.lengthSq() < 1e-4) outerUp.set(0, 1, 0);
-    // Flip so outer spine always faces AWAY from spiral center after curving back
-    const baseR = THREE.MathUtils.lerp(0.056, 0.014, Math.pow(t, 0.85)) * s;
-    const ribPulse = 1 + Math.sin(t * Math.PI * 32) * 0.042;
+    // Thick muscular base tapering smoothly along coil; ribbed rings fade in cleanly past root!
+    const rootBonus = Math.pow(Math.max(0, 1 - t / 0.22), 1.4) * 0.022 * s;
+    const baseR = THREE.MathUtils.lerp(0.064, 0.015, Math.pow(t, 0.85)) * s + rootBonus;
+    const ribFade = THREE.MathUtils.smoothstep(t, 0.14, 0.28);
+    const ribPulse = 1 + Math.sin(t * Math.PI * 32) * 0.038 * ribFade;
     const r = baseR * ribPulse;
     let w: BoneWeightSample[];
-    if (t < 0.25) {
-      const b = t / 0.25;
+    if (t < 0.24) {
+      const b = t / 0.24;
       w = [
-        { boneIndex: idx.Pelvis, weight: (1 - b) * 0.45 },
-        { boneIndex: idx.Tail_01, weight: 0.55 + b * 0.45 },
+        { boneIndex: idx.Pelvis, weight: (1 - b) * 0.72 + 0.10 },
+        { boneIndex: idx.Tail_01, weight: 0.18 + b * 0.72 },
       ];
-    } else if (t < 0.55) {
-      const b = (t - 0.25) / 0.30;
+    } else if (t < 0.54) {
+      const b = (t - 0.24) / 0.30;
       w = [
         { boneIndex: idx.Tail_01, weight: 1 - b },
         { boneIndex: idx.Tail_02, weight: b },
       ];
     } else if (t < 0.82) {
-      const b = (t - 0.55) / 0.27;
+      const b = (t - 0.54) / 0.28;
       w = [
         { boneIndex: idx.Tail_02, weight: 1 - b },
         { boneIndex: idx.Tail_03, weight: b },
@@ -1356,40 +1401,38 @@ export function buildChameleonStage(cfg: ChameleonStageConfig) {
     }
     tailRings.push({
       center: pt,
-      rx: r * 0.90,
-      ry: r * 1.08,
+      rx: r * 0.92,
+      ry: r * 1.06,
       forward: tangent,
       up: outerUp,
-      profile: (theta: number) => 1 + Math.max(0, Math.sin(theta)) * 0.12, // crisp dorsal chameleon tail ridge
+      profile: (theta: number) => 1 + Math.max(0, Math.sin(theta)) * 0.10 * ribFade,
       weights: w,
     });
   }
-  tailParts.push(buildLoftedMesh(tailRings, { radialSegments: 18, capStart: true, capEnd: true }));
+  tailParts.push(buildLoftedMesh(tailRings, { radialSegments: 22, capStart: true, capEnd: true }));
 
-  // 20 Individual sculpted 3D dorsal crest ridge beads along outer spine of the coiled rear tail
-  const beadCount = 20;
+  // 18 Sculpted 3D dorsal crest ridge beads starting past coat vent along outer spiral curve
+  const beadCount = 18;
   for (let bIdx = 1; bIdx <= beadCount; bIdx++) {
-    const t = THREE.MathUtils.lerp(0.08, 0.86, (bIdx - 1) / (beadCount - 1));
+    const t = THREE.MathUtils.lerp(0.22, 0.88, (bIdx - 1) / (beadCount - 1));
     const pt = tailCurve.getPoint(t);
     const tangent = tailCurve.getTangent(t).normalize();
-    // Outer normal away from coil core or upward along initial stem
     let outerDir: THREE.Vector3;
-    if (t < 0.24) {
-      outerDir = new THREE.Vector3(0, 1, -0.35).normalize();
+    if (t < 0.32) {
+      outerDir = new THREE.Vector3(0, 1, -0.30).normalize();
     } else {
-      const coilCore = V(0.012, 0.322, -0.360);
+      const coilCore = V(0.000, 0.338, -0.342);
       outerDir = pt.clone().sub(coilCore).normalize();
     }
-    const baseR = THREE.MathUtils.lerp(0.056, 0.014, Math.pow(t, 0.85)) * s;
-    const beadCenter = pt.clone().addScaledVector(outerDir, baseR * 0.96);
-    const beadRadius = baseR * 0.28;
+    const baseR = THREE.MathUtils.lerp(0.064, 0.015, Math.pow(t, 0.85)) * s;
+    const beadCenter = pt.clone().addScaledVector(outerDir, baseR * 0.94);
+    const beadRadius = baseR * 0.25;
     const w = tailRings[Math.min(tailSlices, Math.round(t * tailSlices))].weights;
     const beadGeo = new THREE.SphereGeometry(beadRadius, 8, 8);
-    beadGeo.scale(0.75, 1.35, 1.05);
+    beadGeo.scale(0.75, 1.32, 1.05);
     const bQuat = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), outerDir);
     beadGeo.applyQuaternion(bQuat);
     beadGeo.translate(beadCenter.x, beadCenter.y, beadCenter.z);
-    // Use tangent projection subtle weight check cleanly
     void tangent;
     crestParts.push(skinStaticGeometry(beadGeo, w));
   }
@@ -1472,8 +1515,8 @@ export function buildChameleonStage(cfg: ChameleonStageConfig) {
       qTrack('Head', [0, 0.7, 1.4, 2.1, 2.8], [[0, 0, 0], [0.06, 0.28, 0.12], [0, 0, 0], [0.05, -0.28, -0.12], [0, 0, 0]]),
     ]),
     new THREE.AnimationClip('Tail_Sway', 1.8, [
-      qTrack('Tail_01', [0, 0.45, 0.9, 1.35, 1.8], [[0, 0, 0], [0.06, 0.16, 0.04], [0, 0, 0], [-0.05, -0.16, -0.04], [0, 0, 0]]),
-      qTrack('Tail_02', [0, 0.45, 0.9, 1.35, 1.8], [[0, 0, 0], [0.05, 0.12, 0.04], [0, 0, 0], [-0.04, -0.12, -0.04], [0, 0, 0]]),
+      qTrack('Tail_01', [0, 0.45, 0.9, 1.35, 1.8], [[0, 0, 0], [0.04, 0.11, 0.03], [0, 0, 0], [-0.04, -0.11, -0.03], [0, 0, 0]]),
+      qTrack('Tail_02', [0, 0.45, 0.9, 1.35, 1.8], [[0, 0, 0], [0.06, 0.15, 0.04], [0, 0, 0], [-0.05, -0.15, -0.04], [0, 0, 0]]),
     ]),
     new THREE.AnimationClip('Wing_Flap_Grounded', 1.2, [
       posTrack('Pelvis', [0, 0.3, 0.6, 0.9, 1.2], [[0, 0, 0], [0, 0.034, 0], [0, 0, 0], [0, 0.026, 0], [0, 0, 0]], pelvisBase),
