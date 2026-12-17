@@ -1241,3 +1241,294 @@ export function bakeOwlMathScrollTextures(size = 512): PbrTextureSet {
     roughnessMap: finalizeTexture(roughC, false),
   };
 }
+
+/**
+ * Bakes smooth stylized chameleon micro-scale textures (vibrant emerald-lime skin or chartreuse belly).
+ */
+export function bakeChameleonScaleTextures(
+  size = 512,
+  variant: 'emerald_skin' | 'chartreuse_belly' = 'emerald_skin',
+): PbrTextureSet {
+  const [albedoC, aCtx] = makeCanvas(size);
+  const [roughC, rCtx] = makeCanvas(size);
+  const height = new Float32Array(size * size);
+
+  if (variant === 'emerald_skin') {
+    const grad = aCtx.createLinearGradient(0, 0, 0, size);
+    grad.addColorStop(0.0, '#15803D');
+    grad.addColorStop(0.42, '#16A34A');
+    grad.addColorStop(0.80, '#4D7C0F');
+    grad.addColorStop(1.0, '#14532D');
+    aCtx.fillStyle = grad;
+    aCtx.fillRect(0, 0, size, size);
+
+    // Subtle organic beaded chameleon skin pebbles + cyan-teal lateral spots
+    const rows = 20;
+    const cols = 18;
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const cx = ((c + (r % 2) * 0.5) / cols) * size;
+        const cy = (r / rows) * size;
+        const rad = (size / cols) * 0.44;
+        const g = aCtx.createRadialGradient(cx - rad * 0.18, cy - rad * 0.18, rad * 0.08, cx, cy, rad);
+        g.addColorStop(0, 'rgba(190, 242, 100, 0.20)');
+        g.addColorStop(0.75, 'rgba(22, 163, 74, 0.06)');
+        g.addColorStop(1, 'rgba(6, 78, 59, 0.14)');
+        aCtx.fillStyle = g;
+        aCtx.beginPath();
+        aCtx.arc(cx, cy, rad, 0, Math.PI * 2);
+        aCtx.fill();
+      }
+    }
+
+    // Soft teal/aqua iridescent accents
+    let seed = 4159;
+    const nextR = () => {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+    for (let i = 0; i < 24; i++) {
+      const sx = (0.1 + nextR() * 0.8) * size;
+      const sy = (0.1 + nextR() * 0.8) * size;
+      const sr = size * (0.018 + nextR() * 0.022);
+      const sg = aCtx.createRadialGradient(sx, sy, sr * 0.1, sx, sy, sr);
+      sg.addColorStop(0, 'rgba(6, 182, 212, 0.34)');
+      sg.addColorStop(1, 'rgba(6, 182, 212, 0)');
+      aCtx.fillStyle = sg;
+      aCtx.beginPath();
+      aCtx.arc(sx, sy, sr, 0, Math.PI * 2);
+      aCtx.fill();
+    }
+
+    rCtx.fillStyle = '#AEAEAE';
+    rCtx.fillRect(0, 0, size, size);
+  } else {
+    const grad = aCtx.createLinearGradient(0, 0, 0, size);
+    grad.addColorStop(0.0, '#FDE047');
+    grad.addColorStop(0.50, '#BEF264');
+    grad.addColorStop(1.0, '#84CC16');
+    aCtx.fillStyle = grad;
+    aCtx.fillRect(0, 0, size, size);
+
+    // Subtle belly scute ribbing
+    aCtx.strokeStyle = 'rgba(101, 163, 13, 0.18)';
+    aCtx.lineWidth = Math.max(2, size * 0.006);
+    for (let i = 1; i < 16; i++) {
+      const y = (i / 16) * size;
+      aCtx.beginPath();
+      aCtx.moveTo(0, y);
+      aCtx.quadraticCurveTo(size * 0.5, y + size * 0.014, size, y);
+      aCtx.stroke();
+    }
+
+    rCtx.fillStyle = '#BCBCBC';
+    rCtx.fillRect(0, 0, size, size);
+  }
+
+  for (let y = 0; y < size; y++) {
+    const ny = y / size;
+    for (let x = 0; x < size; x++) {
+      const nx = x / size;
+      const cell =
+        Math.sin(nx * Math.PI * 24 + Math.cos(ny * Math.PI * 16) * 0.6) * 0.045 +
+        Math.cos(ny * Math.PI * 22 + Math.sin(nx * Math.PI * 16) * 0.6) * 0.045;
+      height[y * size + x] = cell;
+    }
+  }
+  const normalC = heightfieldToNormalCanvas(height, size, 0.72);
+  return {
+    map: finalizeTexture(albedoC, true),
+    normalMap: finalizeTexture(normalC, false),
+    roughnessMap: finalizeTexture(roughC, false),
+  };
+}
+
+/**
+ * Bakes signature striped lime-green and golden-yellow spiral tail bands for Bunglon Sains.
+ */
+export function bakeChameleonTailCoilTextures(size = 512): PbrTextureSet {
+  const [albedoC, aCtx] = makeCanvas(size);
+  const [roughC, rCtx] = makeCanvas(size);
+  const height = new Float32Array(size * size);
+
+  aCtx.fillStyle = '#16A34A';
+  aCtx.fillRect(0, 0, size, size);
+
+  const stripeCount = 14;
+  for (let i = 0; i < stripeCount; i++) {
+    const x0 = (i / stripeCount) * size;
+    const sw = size / stripeCount;
+    const band = aCtx.createLinearGradient(x0, 0, x0 + sw, 0);
+    band.addColorStop(0.0, '#15803D');
+    band.addColorStop(0.30, '#4ADE80');
+    band.addColorStop(0.54, '#FACC15');
+    band.addColorStop(0.76, '#A3E635');
+    band.addColorStop(1.0, '#15803D');
+    aCtx.fillStyle = band;
+    aCtx.fillRect(x0, 0, sw + 1, size);
+  }
+
+  rCtx.fillStyle = '#ADADAD';
+  rCtx.fillRect(0, 0, size, size);
+
+  for (let y = 0; y < size; y++) {
+    const ny = y / size;
+    for (let x = 0; x < size; x++) {
+      const nx = x / size;
+      height[y * size + x] = Math.sin(nx * Math.PI * 24) * 0.055 + Math.cos(ny * Math.PI * 16) * 0.025;
+    }
+  }
+  const normalC = heightfieldToNormalCanvas(height, size, 0.78);
+  return {
+    map: finalizeTexture(albedoC, true),
+    normalMap: finalizeTexture(normalC, false),
+    roughnessMap: finalizeTexture(roughC, false),
+  };
+}
+
+/**
+ * Bakes crisp white scientist lab coat fabric (+ cyan/gold filigree for evolved stages).
+ */
+export function bakeLabCoatFabricTextures(size = 512, ornateGoldFiligree = false): PbrTextureSet {
+  const [albedoC, aCtx] = makeCanvas(size);
+  const [roughC, rCtx] = makeCanvas(size);
+  const height = new Float32Array(size * size);
+
+  const grad = aCtx.createLinearGradient(0, 0, 0, size);
+  grad.addColorStop(0.0, '#FFFFFF');
+  grad.addColorStop(0.7, '#F1F5F9');
+  grad.addColorStop(1.0, '#E2E8F0');
+  aCtx.fillStyle = grad;
+  aCtx.fillRect(0, 0, size, size);
+
+  // Subtle woven cotton vertical pleat shading + cyan science piping seam
+  aCtx.strokeStyle = 'rgba(14, 165, 233, 0.16)';
+  aCtx.lineWidth = Math.max(1.5, size * 0.004);
+  for (let i = 1; i < 8; i++) {
+    const px = (i / 8) * size;
+    aCtx.beginPath();
+    aCtx.moveTo(px, 0);
+    aCtx.lineTo(px, size);
+    aCtx.stroke();
+  }
+
+  // Crisp cyan-and-gold bottom hem & front trim accent along bottom V-band
+  aCtx.fillStyle = '#0EA5E9';
+  aCtx.fillRect(0, size * 0.92, size, size * 0.045);
+  if (ornateGoldFiligree) {
+    aCtx.fillStyle = '#F59E0B';
+    aCtx.fillRect(0, size * 0.895, size, size * 0.025);
+  }
+
+  rCtx.fillStyle = '#CECECE';
+  rCtx.fillRect(0, 0, size, size);
+
+  for (let y = 0; y < size; y++) {
+    const ny = y / size;
+    for (let x = 0; x < size; x++) {
+      const nx = x / size;
+      height[y * size + x] =
+        Math.sin(nx * Math.PI * 34) * 0.028 + Math.cos(ny * Math.PI * 34) * 0.028;
+    }
+  }
+  const normalC = heightfieldToNormalCanvas(height, size, 0.55);
+  return {
+    map: finalizeTexture(albedoC, true),
+    normalMap: finalizeTexture(normalC, false),
+    roughnessMap: finalizeTexture(roughC, false),
+  };
+}
+
+/**
+ * Bakes royal-cobalt & sky-cyan field scientist backpack textures.
+ */
+export function bakeChameleonBackpackTextures(size = 512): PbrTextureSet {
+  const [albedoC, aCtx] = makeCanvas(size);
+  const [roughC, rCtx] = makeCanvas(size);
+  const height = new Float32Array(size * size);
+
+  const grad = aCtx.createLinearGradient(0, 0, 0, size);
+  grad.addColorStop(0.0, '#2563EB');
+  grad.addColorStop(0.55, '#1D4ED8');
+  grad.addColorStop(1.0, '#1E3A8A');
+  aCtx.fillStyle = grad;
+  aCtx.fillRect(0, 0, size, size);
+
+  // Cyan utility stripes & stitched flap trim
+  aCtx.fillStyle = '#38BDF8';
+  aCtx.fillRect(0, size * 0.16, size, size * 0.06);
+  aCtx.strokeStyle = 'rgba(224, 242, 254, 0.55)';
+  aCtx.lineWidth = Math.max(2, size * 0.008);
+  aCtx.strokeRect(size * 0.08, size * 0.28, size * 0.84, size * 0.58);
+
+  rCtx.fillStyle = '#C4C4C4';
+  rCtx.fillRect(0, 0, size, size);
+
+  for (let y = 0; y < size; y++) {
+    const ny = y / size;
+    for (let x = 0; x < size; x++) {
+      const nx = x / size;
+      height[y * size + x] = Math.sin(nx * Math.PI * 28) * 0.03 + Math.sin(ny * Math.PI * 28) * 0.03;
+    }
+  }
+  const normalC = heightfieldToNormalCanvas(height, size, 0.62);
+  return {
+    map: finalizeTexture(albedoC, true),
+    normalMap: finalizeTexture(normalC, false),
+    roughnessMap: finalizeTexture(roughC, false),
+  };
+}
+
+/**
+ * Bakes bright expressive emerald-aqua chameleon eyes with deep dark pupils and dual white catchlights.
+ */
+export function bakeChameleonEyeTextures(size = 512): PbrTextureSet {
+  const [albedoC, aCtx] = makeCanvas(size);
+  const [roughC, rCtx] = makeCanvas(size);
+
+  aCtx.fillStyle = '#FFFFFF';
+  aCtx.fillRect(0, 0, size, size);
+
+  const cx = size * 0.5;
+  const cy = size * 0.5;
+  const irisR = size * 0.36;
+
+  // Clean outer dark-teal rim + vibrant cyan-turquoise chameleon iris + white sclera border
+  aCtx.fillStyle = '#0F172A';
+  aCtx.beginPath();
+  aCtx.arc(cx, cy, irisR, 0, Math.PI * 2);
+  aCtx.fill();
+
+  const irisGrad = aCtx.createLinearGradient(cx, cy - irisR, cx, cy + irisR);
+  irisGrad.addColorStop(0.0, '#0F766E');
+  irisGrad.addColorStop(0.45, '#0EA5E9');
+  irisGrad.addColorStop(0.85, '#22D3EE');
+  irisGrad.addColorStop(1.0, '#A7F3D0');
+  aCtx.fillStyle = irisGrad;
+  aCtx.beginPath();
+  aCtx.arc(cx, cy, irisR * 0.92, 0, Math.PI * 2);
+  aCtx.fill();
+
+  // Large cute deep-black pupil
+  aCtx.fillStyle = '#020617';
+  aCtx.beginPath();
+  aCtx.arc(cx, cy - irisR * 0.02, irisR * 0.62, 0, Math.PI * 2);
+  aCtx.fill();
+
+  // Crisp upper-left big white sparkle & lower-right secondary sparkle
+  aCtx.fillStyle = '#FFFFFF';
+  aCtx.beginPath();
+  aCtx.ellipse(cx - irisR * 0.30, cy - irisR * 0.32, irisR * 0.22, irisR * 0.24, -0.3, 0, Math.PI * 2);
+  aCtx.fill();
+  aCtx.beginPath();
+  aCtx.arc(cx + irisR * 0.28, cy + irisR * 0.30, irisR * 0.10, 0, Math.PI * 2);
+  aCtx.fill();
+
+  rCtx.fillStyle = '#121212';
+  rCtx.fillRect(0, 0, size, size);
+
+  return {
+    map: finalizeTexture(albedoC, true),
+    roughnessMap: finalizeTexture(roughC, false),
+  };
+}
