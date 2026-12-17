@@ -940,3 +940,304 @@ export function bakeMagicBookTextures(
     emissiveMap: finalizeTexture(emissiveC, true),
   };
 }
+
+/**
+ * Bakes scalloped warm chestnut-brown plumage or flecked cream belly textures for Burung Hantu Kalkulator.
+ */
+export function bakeOwlPlumageTextures(
+  size = 512,
+  variant: 'chestnut_brown' | 'cream_belly' = 'chestnut_brown',
+): PbrTextureSet {
+  const [albedoC, aCtx] = makeCanvas(size);
+  const [roughC, rCtx] = makeCanvas(size);
+  const height = new Float32Array(size * size);
+
+  if (variant === 'chestnut_brown') {
+    const grad = aCtx.createLinearGradient(0, 0, 0, size);
+    grad.addColorStop(0.0, '#A14D24');
+    grad.addColorStop(0.55, '#85401E');
+    grad.addColorStop(1.0, '#5E2B14');
+    aCtx.fillStyle = grad;
+    aCtx.fillRect(0, 0, size, size);
+
+    // Soft overlapping scalloped owl chest/back feathers
+    const rows = 14;
+    const cols = 12;
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const cx = ((c + (r % 2) * 0.5) / cols) * size;
+        const cy = (r / rows) * size;
+        const rad = (size / cols) * 0.56;
+        const g = aCtx.createRadialGradient(cx, cy - rad * 0.15, rad * 0.1, cx, cy, rad);
+        g.addColorStop(0, 'rgba(217, 119, 6, 0.14)');
+        g.addColorStop(0.7, 'rgba(124, 58, 29, 0.06)');
+        g.addColorStop(1, 'rgba(69, 26, 3, 0.10)');
+        aCtx.fillStyle = g;
+        aCtx.beginPath();
+        aCtx.arc(cx, cy, rad, 0, Math.PI * 2);
+        aCtx.fill();
+      }
+    }
+    rCtx.fillStyle = '#C8C8C8';
+    rCtx.fillRect(0, 0, size, size);
+  } else {
+    const grad = aCtx.createLinearGradient(0, 0, 0, size);
+    grad.addColorStop(0.0, '#FFFDF7');
+    grad.addColorStop(0.65, '#FEF3C7');
+    grad.addColorStop(1.0, '#FDE68A');
+    aCtx.fillStyle = grad;
+    aCtx.fillRect(0, 0, size, size);
+
+    // Delicate warm tan owl chest chevron flecks
+    let owlSeed = 7381;
+    const nextOwlRand = () => {
+      owlSeed = (owlSeed * 1664525 + 1013904223) >>> 0;
+      return owlSeed / 4294967296;
+    };
+    aCtx.fillStyle = 'rgba(180, 83, 9, 0.22)';
+    for (let i = 0; i < 42; i++) {
+      const fx = (0.14 + nextOwlRand() * 0.72) * size;
+      const fy = (0.45 + nextOwlRand() * 0.46) * size;
+      aCtx.beginPath();
+      aCtx.ellipse(fx, fy, size * 0.014, size * 0.022, 0, 0, Math.PI * 2);
+      aCtx.fill();
+    }
+    rCtx.fillStyle = '#D2D2D2';
+    rCtx.fillRect(0, 0, size, size);
+  }
+
+  for (let y = 0; y < size; y++) {
+    const ny = y / size;
+    for (let x = 0; x < size; x++) {
+      const nx = x / size;
+      const wisp =
+        Math.sin(nx * Math.PI * 12 + Math.cos(ny * Math.PI * 6)) * 0.05 +
+        Math.cos(ny * Math.PI * 10 + Math.sin(nx * Math.PI * 8)) * 0.04 +
+        Math.sin((nx + ny) * Math.PI * 18) * 0.025;
+      height[y * size + x] = wisp;
+    }
+  }
+  const normalC = heightfieldToNormalCanvas(height, size, 0.75);
+  return {
+    map: finalizeTexture(albedoC, true),
+    normalMap: finalizeTexture(normalC, false),
+    roughnessMap: finalizeTexture(roughC, false),
+  };
+}
+
+/**
+ * Bakes royal-purple academic velvet fabric textures (+ optional gold filigree for evolved owl tiers).
+ */
+export function bakeOwlCapeFabricTextures(size = 512, ornateGoldFiligree = false): PbrTextureSet {
+  const [albedoC, aCtx] = makeCanvas(size);
+  const [roughC, rCtx] = makeCanvas(size);
+  const height = new Float32Array(size * size);
+
+  const grad = aCtx.createLinearGradient(0, 0, 0, size);
+  grad.addColorStop(0.0, '#6D28D9');
+  grad.addColorStop(0.55, '#4C1D95');
+  grad.addColorStop(1.0, '#312E81');
+  aCtx.fillStyle = grad;
+  aCtx.fillRect(0, 0, size, size);
+
+  if (ornateGoldFiligree) {
+    aCtx.strokeStyle = 'rgba(251, 191, 36, 0.42)';
+    aCtx.lineWidth = 5;
+    for (let x = 24; x < size; x += 64) {
+      aCtx.beginPath();
+      aCtx.moveTo(x, 0);
+      aCtx.lineTo(x, size);
+      aCtx.stroke();
+    }
+    aCtx.fillStyle = 'rgba(251, 191, 36, 0.24)';
+    for (let y = 32; y < size; y += 64) {
+      for (let x = 56; x < size; x += 64) {
+        aCtx.beginPath();
+        aCtx.moveTo(x, y - 10);
+        aCtx.lineTo(x + 8, y);
+        aCtx.lineTo(x, y + 10);
+        aCtx.lineTo(x - 8, y);
+        aCtx.closePath();
+        aCtx.fill();
+      }
+    }
+  }
+
+  aCtx.strokeStyle = 'rgba(196, 181, 253, 0.08)';
+  aCtx.lineWidth = 2;
+  for (let y = 0; y < size; y += 16) {
+    aCtx.beginPath();
+    aCtx.moveTo(0, y);
+    aCtx.lineTo(size, y);
+    aCtx.stroke();
+  }
+
+  rCtx.fillStyle = '#AEAEAE';
+  rCtx.fillRect(0, 0, size, size);
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      height[y * size + x] = Math.sin(x * 0.65) * Math.sin(y * 0.65) * 0.14;
+    }
+  }
+  const normalC = heightfieldToNormalCanvas(height, size, 0.85);
+  return {
+    map: finalizeTexture(albedoC, true),
+    normalMap: finalizeTexture(normalC, false),
+    roughnessMap: finalizeTexture(roughC, false),
+  };
+}
+
+/**
+ * Bakes a crisp 512x512 Pocket Calculator face atlas (glowing cyan math LCD readout + tactile 4x4 keypad).
+ */
+export function bakePocketCalculatorTextures(
+  size = 512,
+  tier: 'starter' | 'awakened' | 'mythic' | 'ultimate' = 'starter',
+): PbrTextureSet {
+  const [albedoC, aCtx] = makeCanvas(size);
+  const [emissiveC, eCtx] = makeCanvas(size);
+  const [roughC, rCtx] = makeCanvas(size);
+
+  const isArcane = tier === 'mythic' || tier === 'ultimate';
+  const bg = aCtx.createLinearGradient(0, 0, 0, size);
+  bg.addColorStop(0.0, isArcane ? '#60A5FA' : '#3B82F6');
+  bg.addColorStop(0.5, isArcane ? '#38BDF8' : '#2563EB');
+  bg.addColorStop(1.0, isArcane ? '#0284C7' : '#1D4ED8');
+  aCtx.fillStyle = bg;
+  aCtx.fillRect(0, 0, size, size);
+
+  rCtx.fillStyle = '#686868';
+  rCtx.fillRect(0, 0, size, size);
+  eCtx.fillStyle = '#000000';
+  eCtx.fillRect(0, 0, size, size);
+
+  const padX = size * 0.10;
+  const lcdY = size * 0.08;
+  const lcdW = size * 0.80;
+  const lcdH = size * 0.25;
+  aCtx.fillStyle = '#0F172A';
+  aCtx.beginPath();
+  aCtx.roundRect(padX - 8, lcdY - 8, lcdW + 16, lcdH + 16, 18);
+  aCtx.fill();
+
+  const lcdGrad = aCtx.createLinearGradient(padX, lcdY, padX, lcdY + lcdH);
+  lcdGrad.addColorStop(0.0, '#E0F2FE');
+  lcdGrad.addColorStop(1.0, '#7DD3FC');
+  aCtx.fillStyle = lcdGrad;
+  aCtx.beginPath();
+  aCtx.roundRect(padX, lcdY, lcdW, lcdH, 12);
+  aCtx.fill();
+
+  eCtx.fillStyle = '#38BDF8';
+  eCtx.beginPath();
+  eCtx.roundRect(padX, lcdY, lcdW, lcdH, 12);
+  eCtx.fill();
+
+  const formulaText = tier === 'ultimate' ? 'Σπ=∞' : tier === 'mythic' ? '3×7=21' : '1+2=3';
+  aCtx.fillStyle = '#0C4A6E';
+  aCtx.font = `bold ${Math.round(size * 0.115)}px monospace`;
+  aCtx.textAlign = 'right';
+  aCtx.textBaseline = 'middle';
+  aCtx.fillText(formulaText, padX + lcdW - size * 0.05, lcdY + lcdH * 0.56);
+
+  const rows = 4;
+  const cols = 4;
+  const gridTop = size * 0.40;
+  const gridH = size * 0.52;
+  const cellW = lcdW / cols;
+  const cellH = gridH / rows;
+  const labels = [
+    '7', '8', '9', '+',
+    '4', '5', '6', '-',
+    '1', '2', '3', '×',
+    'C', '0', '=', '÷',
+  ];
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const bx = padX + c * cellW + 6;
+      const by = gridTop + r * cellH + 6;
+      const bw = cellW - 12;
+      const bh = cellH - 12;
+      const isOp = c === 3 || (r === 3 && (c === 0 || c === 2));
+      aCtx.fillStyle = r === 3 && c === 0 ? '#F59E0B' : isOp ? '#38BDF8' : '#F8FAFC';
+      aCtx.beginPath();
+      aCtx.roundRect(bx, by, bw, bh, 12);
+      aCtx.fill();
+      aCtx.strokeStyle = '#1E3A8A';
+      aCtx.lineWidth = 3;
+      aCtx.stroke();
+
+      aCtx.fillStyle = '#0F172A';
+      aCtx.font = `bold ${Math.round(size * 0.065)}px sans-serif`;
+      aCtx.textAlign = 'center';
+      aCtx.textBaseline = 'middle';
+      aCtx.fillText(labels[r * cols + c], bx + bw / 2, by + bh / 2 + 2);
+
+      if (isOp) {
+        eCtx.fillStyle = 'rgba(56, 189, 248, 0.28)';
+        eCtx.beginPath();
+        eCtx.roundRect(bx, by, bw, bh, 12);
+        eCtx.fill();
+      }
+    }
+  }
+  return {
+    map: finalizeTexture(albedoC, true),
+    emissiveMap: finalizeTexture(emissiveC, true),
+    roughnessMap: finalizeTexture(roughC, false),
+  };
+}
+
+/**
+ * Bakes ancient golden-parchment mathematics scroll textures (Σ, π, √, 1+2=3) for Ultimate Lv. 15.
+ */
+export function bakeOwlMathScrollTextures(size = 512): PbrTextureSet {
+  const [albedoC, aCtx] = makeCanvas(size);
+  const [emissiveC, eCtx] = makeCanvas(size);
+  const [roughC, rCtx] = makeCanvas(size);
+
+  const paper = aCtx.createLinearGradient(0, 0, 0, size);
+  paper.addColorStop(0.0, '#FEF3C7');
+  paper.addColorStop(0.5, '#FDE68A');
+  paper.addColorStop(1.0, '#FCD34D');
+  aCtx.fillStyle = paper;
+  aCtx.fillRect(0, 0, size, size);
+
+  rCtx.fillStyle = '#C8C8C8';
+  rCtx.fillRect(0, 0, size, size);
+  eCtx.fillStyle = '#000000';
+  eCtx.fillRect(0, 0, size, size);
+
+  aCtx.strokeStyle = '#92400E';
+  aCtx.lineWidth = 10;
+  aCtx.strokeRect(20, 20, size - 40, size - 40);
+  aCtx.strokeStyle = '#F59E0B';
+  aCtx.lineWidth = 4;
+  aCtx.strokeRect(32, 32, size - 64, size - 64);
+
+  const lines = [
+    'Σ  1 + 2 = 3',
+    'π ≈ 3.1415',
+    '√(a² + b²)',
+    '7 × 8 = 56',
+  ];
+  aCtx.fillStyle = '#451A03';
+  eCtx.fillStyle = 'rgba(251, 191, 36, 0.22)';
+  aCtx.font = `bold ${Math.round(size * 0.105)}px serif`;
+  eCtx.font = aCtx.font;
+  aCtx.textAlign = 'center';
+  eCtx.textAlign = 'center';
+  aCtx.textBaseline = 'middle';
+  eCtx.textBaseline = 'middle';
+  lines.forEach((line, idx) => {
+    const y = size * (0.24 + idx * 0.175);
+    aCtx.fillText(line, size * 0.5, y);
+    eCtx.fillText(line, size * 0.5, y);
+  });
+
+  return {
+    map: finalizeTexture(albedoC, true),
+    emissiveMap: finalizeTexture(emissiveC, true),
+    roughnessMap: finalizeTexture(roughC, false),
+  };
+}

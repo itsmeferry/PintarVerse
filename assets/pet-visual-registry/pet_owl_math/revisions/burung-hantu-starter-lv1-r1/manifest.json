@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 2,
+  "petId": "pet_owl_math",
+  "stageKey": "starter",
+  "stageLevel": 1,
+  "levelRange": [
+    1,
+    2
+  ],
+  "stageName": "Level 1-2 (Starter · Si Burung Hantu Kecil Pencinta Ilmu)",
+  "revision": "burung-hantu-starter-lv1-r1",
+  "displayName": "Burung Hantu Kalkulator (Starter Lv. 1-2)",
+  "upAxis": "+Y",
+  "forwardAxis": "+Z",
+  "unitScale": 1,
+  "groundOffset": 0,
+  "renderer": "Three.js r187 GLTFLoader + RoomEnvironment + ACESFilmicToneMapping",
+  "pipelineVersion": "v3.3.2-avian-owl-detailed",
+  "model": "burung-hantu-starter-lv1.glb",
+  "animations": {
+    "idle": "Idle_Grounded",
+    "blink": "Blink",
+    "headLook": "Head_Look",
+    "tail": "Tail_Sway",
+    "flap": "Wing_Flap_Grounded",
+    "fold": "Wing_Fold",
+    "happy": "Happy_Reaction",
+    "feeding": "Feeding_Reaction",
+    "walk": "Walk",
+    "evolution": "Evolution_Flourish"
+  },
+  "bounds": {
+    "min": [
+      -0.3412824273109436,
+      0.0018462649453431512,
+      -0.3263781298398972
+    ],
+    "max": [
+      0.3412824273109436,
+      0.933380160331726,
+      0.3063459377884865
+    ],
+    "size": [
+      0.6825648546218872,
+      0.9315338953863829,
+      0.6327240676283837
+    ]
+  }
+}

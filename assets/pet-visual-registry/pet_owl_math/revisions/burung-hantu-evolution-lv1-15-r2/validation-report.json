@@ -1,0 +1,867 @@
+{
+  "validatedAt": "2026-12-17T10:03:09.896Z",
+  "revision": "burung-hantu-evolution-lv1-15-r2",
+  "renderer": "Three.js r187 GLTFLoader + RoomEnvironment + ACESFilmicToneMapping (Playwright Chromium WebGL2)",
+  "distinctSha256Count": 6,
+  "monotonicGrowthVerified": true,
+  "stageMetrics": [
+    {
+      "level": 1,
+      "key": "starter",
+      "glb": "burung-hantu-starter-lv1.glb",
+      "boundsSize": [
+        0.6826,
+        0.9315,
+        0.6327
+      ],
+      "boundsMinY": 0.0018,
+      "boundsMaxY": 0.9334
+    },
+    {
+      "level": 3,
+      "key": "youngling",
+      "glb": "burung-hantu-youngling-lv3.glb",
+      "boundsSize": [
+        0.8384,
+        1.0531,
+        0.7799
+      ],
+      "boundsMinY": 0.0016,
+      "boundsMaxY": 1.0547
+    },
+    {
+      "level": 5,
+      "key": "awakened",
+      "glb": "burung-hantu-awakened-lv5.glb",
+      "boundsSize": [
+        1.6529,
+        1.2177,
+        0.901
+      ],
+      "boundsMinY": 0.0019,
+      "boundsMaxY": 1.2196
+    },
+    {
+      "level": 8,
+      "key": "ascendant",
+      "glb": "burung-hantu-ascendant-lv8.glb",
+      "boundsSize": [
+        2.2133,
+        1.4647,
+        1.0298
+      ],
+      "boundsMinY": 0.0022,
+      "boundsMaxY": 1.4669
+    },
+    {
+      "level": 11,
+      "key": "mythic",
+      "glb": "burung-hantu-mythic-lv11.glb",
+      "boundsSize": [
+        2.9499,
+        1.8981,
+        1.2147
+      ],
+      "boundsMinY": 0.0026,
+      "boundsMaxY": 1.9007
+    },
+    {
+      "level": 15,
+      "key": "ultimate",
+      "glb": "burung-hantu-ultimate-lv15.glb",
+      "boundsSize": [
+        4.4225,
+        2.6005,
+        1.9747
+      ],
+      "boundsMinY": 0.0034,
+      "boundsMaxY": 2.6039
+    }
+  ],
+  "glbs": [
+    {
+      "level": 1,
+      "key": "starter",
+      "file": "burung-hantu-starter-lv1.glb",
+      "bytes": 8969120,
+      "sha256": "d556f5e13d388007eac54d09dc4dff13462dca21f2a2f60f9200187713ed7388",
+      "meshes": 13,
+      "materials": 13,
+      "textures": 25,
+      "joints": 19,
+      "vertices": 125091,
+      "triangles": 42154,
+      "multiBoneRatio": 0.4721,
+      "morphDeltaMax": 0.7282,
+      "animations": [
+        "Idle_Grounded",
+        "Blink",
+        "Head_Look",
+        "Tail_Sway",
+        "Wing_Flap_Grounded",
+        "Wing_Fold",
+        "Happy_Reaction",
+        "Feeding_Reaction",
+        "Walk",
+        "Evolution_Flourish"
+      ],
+      "bounds": {
+        "min": [
+          -0.3413,
+          0.0018,
+          -0.3264
+        ],
+        "max": [
+          0.3413,
+          0.9334,
+          0.3063
+        ],
+        "size": [
+          0.6826,
+          0.9315,
+          0.6327
+        ]
+      }
+    },
+    {
+      "level": 3,
+      "key": "youngling",
+      "file": "burung-hantu-youngling-lv3.glb",
+      "bytes": 9103012,
+      "sha256": "4d6cb5fc440f2542a253973f4d6c6c2da1c2619b5086f6bab47d32a058c65a09",
+      "meshes": 13,
+      "materials": 13,
+      "textures": 25,
+      "joints": 19,
+      "vertices": 128439,
+      "triangles": 43270,
+      "multiBoneRatio": 0.5387,
+      "morphDeltaMax": 0.8272,
+      "animations": [
+        "Idle_Grounded",
+        "Blink",
+        "Head_Look",
+        "Tail_Sway",
+        "Wing_Flap_Grounded",
+        "Wing_Fold",
+        "Happy_Reaction",
+        "Feeding_Reaction",
+        "Walk",
+        "Evolution_Flourish"
+      ],
+      "bounds": {
+        "min": [
+          -0.4192,
+          0.0016,
+          -0.3902
+        ],
+        "max": [
+          0.4192,
+          1.0547,
+          0.3898
+        ],
+        "size": [
+          0.8384,
+          1.0531,
+          0.7799
+        ]
+      }
+    },
+    {
+      "level": 5,
+      "key": "awakened",
+      "file": "burung-hantu-awakened-lv5.glb",
+      "bytes": 10199072,
+      "sha256": "4cb272f81fcf93e91d8147eb64eede67f94d8bd79498bc8f6594b7f10dad84b5",
+      "meshes": 14,
+      "materials": 14,
+      "textures": 29,
+      "joints": 19,
+      "vertices": 134418,
+      "triangles": 44806,
+      "multiBoneRatio": 0.5585,
+      "morphDeltaMax": 0.9555,
+      "animations": [
+        "Idle_Grounded",
+        "Blink",
+        "Head_Look",
+        "Tail_Sway",
+        "Wing_Flap_Grounded",
+        "Wing_Fold",
+        "Happy_Reaction",
+        "Feeding_Reaction",
+        "Walk",
+        "Evolution_Flourish"
+      ],
+      "bounds": {
+        "min": [
+          -0.8264,
+          0.0019,
+          -0.4507
+        ],
+        "max": [
+          0.8264,
+          1.2196,
+          0.4502
+        ],
+        "size": [
+          1.6529,
+          1.2177,
+          0.901
+        ]
+      }
+    },
+    {
+      "level": 8,
+      "key": "ascendant",
+      "file": "burung-hantu-ascendant-lv8.glb",
+      "bytes": 10908592,
+      "sha256": "d0917aca645fdb96a041bb8acd9805df307b5df87d2bdf3611c320490354fb24",
+      "meshes": 14,
+      "materials": 14,
+      "textures": 29,
+      "joints": 19,
+      "vertices": 147978,
+      "triangles": 49326,
+      "multiBoneRatio": 0.6232,
+      "morphDeltaMax": 1.1124,
+      "animations": [
+        "Idle_Grounded",
+        "Blink",
+        "Head_Look",
+        "Tail_Sway",
+        "Wing_Flap_Grounded",
+        "Wing_Fold",
+        "Happy_Reaction",
+        "Feeding_Reaction",
+        "Walk",
+        "Evolution_Flourish"
+      ],
+      "bounds": {
+        "min": [
+          -1.1067,
+          0.0022,
+          -0.5247
+        ],
+        "max": [
+          1.1067,
+          1.4669,
+          0.5051
+        ],
+        "size": [
+          2.2133,
+          1.4647,
+          1.0298
+        ]
+      }
+    },
+    {
+      "level": 11,
+      "key": "mythic",
+      "file": "burung-hantu-mythic-lv11.glb",
+      "bytes": 12126208,
+      "sha256": "0778588c087a0094d08b22e5b14cd74a510ee12cf32287c9621ab72a8bd96bca",
+      "meshes": 15,
+      "materials": 15,
+      "textures": 31,
+      "joints": 19,
+      "vertices": 166653,
+      "triangles": 56850,
+      "multiBoneRatio": 0.5729,
+      "morphDeltaMax": 1.3121,
+      "animations": [
+        "Idle_Grounded",
+        "Blink",
+        "Head_Look",
+        "Tail_Sway",
+        "Wing_Flap_Grounded",
+        "Wing_Fold",
+        "Happy_Reaction",
+        "Feeding_Reaction",
+        "Walk",
+        "Evolution_Flourish"
+      ],
+      "bounds": {
+        "min": [
+          -1.475,
+          0.0026,
+          -0.6189
+        ],
+        "max": [
+          1.475,
+          1.9007,
+          0.5958
+        ],
+        "size": [
+          2.9499,
+          1.8981,
+          1.2147
+        ]
+      }
+    },
+    {
+      "level": 15,
+      "key": "ultimate",
+      "file": "burung-hantu-ultimate-lv15.glb",
+      "bytes": 13343208,
+      "sha256": "01210c8ca39635f525e8ae6d6a6994aa4dc8e274c2bb708cd93d99e9726bc69d",
+      "meshes": 16,
+      "materials": 16,
+      "textures": 34,
+      "joints": 19,
+      "vertices": 186726,
+      "triangles": 62242,
+      "multiBoneRatio": 0.5893,
+      "morphDeltaMax": 1.7257,
+      "animations": [
+        "Idle_Grounded",
+        "Blink",
+        "Head_Look",
+        "Tail_Sway",
+        "Wing_Flap_Grounded",
+        "Wing_Fold",
+        "Happy_Reaction",
+        "Feeding_Reaction",
+        "Walk",
+        "Evolution_Flourish"
+      ],
+      "bounds": {
+        "min": [
+          -2.2113,
+          0.0034,
+          -0.9874
+        ],
+        "max": [
+          2.2113,
+          2.6039,
+          0.9874
+        ],
+        "size": [
+          4.4225,
+          2.6005,
+          1.9747
+        ]
+      }
+    }
+  ],
+  "pngs": [
+    {
+      "file": "burung-hantu-ascendant-back.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 440142,
+      "fgCoverage": 0.2161,
+      "fgMeanLum": 0.567,
+      "silhouetteBox": {
+        "minX": 208,
+        "minY": 236,
+        "maxX": 802,
+        "maxY": 780
+      }
+    },
+    {
+      "file": "burung-hantu-ascendant-front.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 397598,
+      "fgCoverage": 0.1844,
+      "fgMeanLum": 0.6965,
+      "silhouetteBox": {
+        "minX": 172,
+        "minY": 236,
+        "maxX": 792,
+        "maxY": 760
+      }
+    },
+    {
+      "file": "burung-hantu-ascendant-podium.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 496662,
+      "fgCoverage": 0.5331,
+      "fgMeanLum": 0.5615,
+      "silhouetteBox": {
+        "minX": 0,
+        "minY": 230,
+        "maxX": 958,
+        "maxY": 958
+      }
+    },
+    {
+      "file": "burung-hantu-ascendant-poses-sheet.png",
+      "width": 1080,
+      "height": 1080,
+      "bytes": 754181,
+      "fgCoverage": 0.5064,
+      "fgMeanLum": 0.5603,
+      "silhouetteBox": {
+        "minX": 0,
+        "minY": 24,
+        "maxX": 1078,
+        "maxY": 1078
+      }
+    },
+    {
+      "file": "burung-hantu-ascendant-side.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 286316,
+      "fgCoverage": 0.1476,
+      "fgMeanLum": 0.6236,
+      "silhouetteBox": {
+        "minX": 210,
+        "minY": 234,
+        "maxX": 750,
+        "maxY": 752
+      }
+    },
+    {
+      "file": "burung-hantu-ascendant-three-quarter.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 393845,
+      "fgCoverage": 0.1837,
+      "fgMeanLum": 0.6884,
+      "silhouetteBox": {
+        "minX": 216,
+        "minY": 230,
+        "maxX": 834,
+        "maxY": 774
+      }
+    },
+    {
+      "file": "burung-hantu-awakened-back.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 494073,
+      "fgCoverage": 0.2529,
+      "fgMeanLum": 0.5512,
+      "silhouetteBox": {
+        "minX": 210,
+        "minY": 198,
+        "maxX": 812,
+        "maxY": 806
+      }
+    },
+    {
+      "file": "burung-hantu-awakened-front.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 448283,
+      "fgCoverage": 0.222,
+      "fgMeanLum": 0.6584,
+      "silhouetteBox": {
+        "minX": 170,
+        "minY": 206,
+        "maxX": 788,
+        "maxY": 788
+      }
+    },
+    {
+      "file": "burung-hantu-awakened-podium.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 512565,
+      "fgCoverage": 0.5446,
+      "fgMeanLum": 0.5548,
+      "silhouetteBox": {
+        "minX": 0,
+        "minY": 202,
+        "maxX": 958,
+        "maxY": 958
+      }
+    },
+    {
+      "file": "burung-hantu-awakened-poses-sheet.png",
+      "width": 1080,
+      "height": 1080,
+      "bytes": 813871,
+      "fgCoverage": 0.5358,
+      "fgMeanLum": 0.5598,
+      "silhouetteBox": {
+        "minX": 0,
+        "minY": 24,
+        "maxX": 1078,
+        "maxY": 1078
+      }
+    },
+    {
+      "file": "burung-hantu-awakened-side.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 342999,
+      "fgCoverage": 0.1837,
+      "fgMeanLum": 0.596,
+      "silhouetteBox": {
+        "minX": 208,
+        "minY": 200,
+        "maxX": 752,
+        "maxY": 780
+      }
+    },
+    {
+      "file": "burung-hantu-awakened-three-quarter.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 443070,
+      "fgCoverage": 0.218,
+      "fgMeanLum": 0.6585,
+      "silhouetteBox": {
+        "minX": 214,
+        "minY": 200,
+        "maxX": 834,
+        "maxY": 800
+      }
+    },
+    {
+      "file": "burung-hantu-evolution-sheet.png",
+      "width": 3000,
+      "height": 720,
+      "bytes": 531290,
+      "fgCoverage": 0.1073,
+      "fgMeanLum": 0.6308,
+      "silhouetteBox": {
+        "minX": 22,
+        "minY": 22,
+        "maxX": 2990,
+        "maxY": 706
+      }
+    },
+    {
+      "file": "burung-hantu-mythic-back.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 418979,
+      "fgCoverage": 0.2082,
+      "fgMeanLum": 0.6156,
+      "silhouetteBox": {
+        "minX": 208,
+        "minY": 242,
+        "maxX": 794,
+        "maxY": 772
+      }
+    },
+    {
+      "file": "burung-hantu-mythic-front.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 392393,
+      "fgCoverage": 0.1862,
+      "fgMeanLum": 0.7272,
+      "silhouetteBox": {
+        "minX": 168,
+        "minY": 244,
+        "maxX": 790,
+        "maxY": 752
+      }
+    },
+    {
+      "file": "burung-hantu-mythic-podium.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 480028,
+      "fgCoverage": 0.5056,
+      "fgMeanLum": 0.5543,
+      "silhouetteBox": {
+        "minX": 0,
+        "minY": 246,
+        "maxX": 958,
+        "maxY": 958
+      }
+    },
+    {
+      "file": "burung-hantu-mythic-poses-sheet.png",
+      "width": 1080,
+      "height": 1080,
+      "bytes": 729731,
+      "fgCoverage": 0.4604,
+      "fgMeanLum": 0.5559,
+      "silhouetteBox": {
+        "minX": 0,
+        "minY": 24,
+        "maxX": 1078,
+        "maxY": 1072
+      }
+    },
+    {
+      "file": "burung-hantu-mythic-side.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 260606,
+      "fgCoverage": 0.1324,
+      "fgMeanLum": 0.6529,
+      "silhouetteBox": {
+        "minX": 210,
+        "minY": 246,
+        "maxX": 748,
+        "maxY": 746
+      }
+    },
+    {
+      "file": "burung-hantu-mythic-three-quarter.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 385777,
+      "fgCoverage": 0.1813,
+      "fgMeanLum": 0.7184,
+      "silhouetteBox": {
+        "minX": 216,
+        "minY": 246,
+        "maxX": 828,
+        "maxY": 764
+      }
+    },
+    {
+      "file": "burung-hantu-starter-back.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 537781,
+      "fgCoverage": 0.2857,
+      "fgMeanLum": 0.4485,
+      "silhouetteBox": {
+        "minX": 206,
+        "minY": 96,
+        "maxX": 724,
+        "maxY": 852
+      }
+    },
+    {
+      "file": "burung-hantu-starter-front.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 482485,
+      "fgCoverage": 0.2498,
+      "fgMeanLum": 0.6026,
+      "silhouetteBox": {
+        "minX": 234,
+        "minY": 88,
+        "maxX": 734,
+        "maxY": 844
+      }
+    },
+    {
+      "file": "burung-hantu-starter-podium.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 545017,
+      "fgCoverage": 0.539,
+      "fgMeanLum": 0.5709,
+      "silhouetteBox": {
+        "minX": 0,
+        "minY": 104,
+        "maxX": 958,
+        "maxY": 958
+      }
+    },
+    {
+      "file": "burung-hantu-starter-poses-sheet.png",
+      "width": 1080,
+      "height": 1080,
+      "bytes": 822943,
+      "fgCoverage": 0.5206,
+      "fgMeanLum": 0.5751,
+      "silhouetteBox": {
+        "minX": 0,
+        "minY": 24,
+        "maxX": 1078,
+        "maxY": 1078
+      }
+    },
+    {
+      "file": "burung-hantu-starter-side.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 416805,
+      "fgCoverage": 0.2339,
+      "fgMeanLum": 0.5154,
+      "silhouetteBox": {
+        "minX": 250,
+        "minY": 86,
+        "maxX": 702,
+        "maxY": 842
+      }
+    },
+    {
+      "file": "burung-hantu-starter-three-quarter.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 479868,
+      "fgCoverage": 0.245,
+      "fgMeanLum": 0.6022,
+      "silhouetteBox": {
+        "minX": 218,
+        "minY": 102,
+        "maxX": 746,
+        "maxY": 850
+      }
+    },
+    {
+      "file": "burung-hantu-ultimate-back.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 405773,
+      "fgCoverage": 0.194,
+      "fgMeanLum": 0.6396,
+      "silhouetteBox": {
+        "minX": 210,
+        "minY": 264,
+        "maxX": 790,
+        "maxY": 752
+      }
+    },
+    {
+      "file": "burung-hantu-ultimate-front.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 404323,
+      "fgCoverage": 0.1792,
+      "fgMeanLum": 0.7467,
+      "silhouetteBox": {
+        "minX": 170,
+        "minY": 272,
+        "maxX": 788,
+        "maxY": 732
+      }
+    },
+    {
+      "file": "burung-hantu-ultimate-podium.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 473174,
+      "fgCoverage": 0.4569,
+      "fgMeanLum": 0.5594,
+      "silhouetteBox": {
+        "minX": 0,
+        "minY": 274,
+        "maxX": 958,
+        "maxY": 930
+      }
+    },
+    {
+      "file": "burung-hantu-ultimate-poses-sheet.png",
+      "width": 1080,
+      "height": 1080,
+      "bytes": 711742,
+      "fgCoverage": 0.4083,
+      "fgMeanLum": 0.5647,
+      "silhouetteBox": {
+        "minX": 0,
+        "minY": 24,
+        "maxX": 1078,
+        "maxY": 1044
+      }
+    },
+    {
+      "file": "burung-hantu-ultimate-side.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 245232,
+      "fgCoverage": 0.1144,
+      "fgMeanLum": 0.6776,
+      "silhouetteBox": {
+        "minX": 212,
+        "minY": 270,
+        "maxX": 746,
+        "maxY": 722
+      }
+    },
+    {
+      "file": "burung-hantu-ultimate-three-quarter.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 392842,
+      "fgCoverage": 0.1714,
+      "fgMeanLum": 0.7401,
+      "silhouetteBox": {
+        "minX": 218,
+        "minY": 280,
+        "maxX": 822,
+        "maxY": 744
+      }
+    },
+    {
+      "file": "burung-hantu-youngling-back.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 593751,
+      "fgCoverage": 0.3114,
+      "fgMeanLum": 0.4718,
+      "silhouetteBox": {
+        "minX": 204,
+        "minY": 100,
+        "maxX": 768,
+        "maxY": 858
+      }
+    },
+    {
+      "file": "burung-hantu-youngling-front.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 507681,
+      "fgCoverage": 0.2604,
+      "fgMeanLum": 0.6398,
+      "silhouetteBox": {
+        "minX": 226,
+        "minY": 90,
+        "maxX": 740,
+        "maxY": 852
+      }
+    },
+    {
+      "file": "burung-hantu-youngling-podium.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 573053,
+      "fgCoverage": 0.5583,
+      "fgMeanLum": 0.5827,
+      "silhouetteBox": {
+        "minX": 0,
+        "minY": 102,
+        "maxX": 958,
+        "maxY": 958
+      }
+    },
+    {
+      "file": "burung-hantu-youngling-poses-sheet.png",
+      "width": 1080,
+      "height": 1080,
+      "bytes": 871218,
+      "fgCoverage": 0.5492,
+      "fgMeanLum": 0.5854,
+      "silhouetteBox": {
+        "minX": 0,
+        "minY": 24,
+        "maxX": 1078,
+        "maxY": 1078
+      }
+    },
+    {
+      "file": "burung-hantu-youngling-side.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 455961,
+      "fgCoverage": 0.2567,
+      "fgMeanLum": 0.5443,
+      "silhouetteBox": {
+        "minX": 228,
+        "minY": 74,
+        "maxX": 722,
+        "maxY": 848
+      }
+    },
+    {
+      "file": "burung-hantu-youngling-three-quarter.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 520525,
+      "fgCoverage": 0.267,
+      "fgMeanLum": 0.6235,
+      "silhouetteBox": {
+        "minX": 208,
+        "minY": 102,
+        "maxX": 778,
+        "maxY": 856
+      }
+    }
+  ]
+}
