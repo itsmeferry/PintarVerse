@@ -1351,34 +1351,68 @@ export function bakeChameleonTailCoilTextures(size = 512): PbrTextureSet {
   const [roughC, rCtx] = makeCanvas(size);
   const height = new Float32Array(size * size);
 
-  aCtx.fillStyle = '#16A34A';
+  aCtx.fillStyle = "#16A34A";
   aCtx.fillRect(0, 0, size, size);
 
-  const stripeCount = 14;
-  for (let i = 0; i < stripeCount; i++) {
-    const x0 = (i / stripeCount) * size;
-    const sw = size / stripeCount;
-    const band = aCtx.createLinearGradient(x0, 0, x0 + sw, 0);
-    band.addColorStop(0.0, '#15803D');
-    band.addColorStop(0.30, '#4ADE80');
-    band.addColorStop(0.54, '#FACC15');
-    band.addColorStop(0.76, '#A3E635');
-    band.addColorStop(1.0, '#15803D');
+  // Transverse chameleon tail bands wrapping cleanly around circumference (along V / Y)
+  const bandCount = 15;
+  for (let i = 0; i < bandCount; i++) {
+    const y0 = (i / bandCount) * size;
+    const bh = size / bandCount;
+    const band = aCtx.createLinearGradient(0, y0, 0, y0 + bh);
+    band.addColorStop(0.0, "#14532D");
+    band.addColorStop(0.22, "#16A34A");
+    band.addColorStop(0.46, "#84CC16");
+    band.addColorStop(0.62, "#FACC15");
+    band.addColorStop(0.80, "#22C55E");
+    band.addColorStop(1.0, "#14532D");
     aCtx.fillStyle = band;
-    aCtx.fillRect(x0, 0, sw + 1, size);
+    aCtx.fillRect(0, y0, size, bh + 1);
   }
 
-  rCtx.fillStyle = '#ADADAD';
+  // Subtle dorsal emerald spine darkening + ventral chartreuse glow around U
+  const sideGrad = aCtx.createLinearGradient(0, 0, size, 0);
+  sideGrad.addColorStop(0.0, "rgba(250, 204, 21, 0.14)");
+  sideGrad.addColorStop(0.25, "rgba(21, 128, 61, 0.24)");
+  sideGrad.addColorStop(0.5, "rgba(250, 204, 21, 0.14)");
+  sideGrad.addColorStop(0.75, "rgba(190, 242, 100, 0.26)");
+  sideGrad.addColorStop(1.0, "rgba(250, 204, 21, 0.14)");
+  aCtx.fillStyle = sideGrad;
+  aCtx.fillRect(0, 0, size, size);
+
+  // Fine beaded pebble scales over the banded chameleon tail
+  const rows = 28;
+  const cols = 16;
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const cx = ((c + (r % 2) * 0.5) / cols) * size;
+      const cy = ((r + 0.5) / rows) * size;
+      const rad = (size / cols) * 0.36;
+      const g = aCtx.createRadialGradient(cx - rad * 0.2, cy - rad * 0.2, rad * 0.05, cx, cy, rad);
+      g.addColorStop(0, "rgba(255, 255, 255, 0.12)");
+      g.addColorStop(0.7, "rgba(22, 163, 74, 0.04)");
+      g.addColorStop(1, "rgba(6, 78, 59, 0.16)");
+      aCtx.fillStyle = g;
+      aCtx.beginPath();
+      aCtx.arc(cx, cy, rad, 0, Math.PI * 2);
+      aCtx.fill();
+    }
+  }
+
+  rCtx.fillStyle = "#A8A8A8";
   rCtx.fillRect(0, 0, size, size);
 
   for (let y = 0; y < size; y++) {
     const ny = y / size;
     for (let x = 0; x < size; x++) {
       const nx = x / size;
-      height[y * size + x] = Math.sin(nx * Math.PI * 24) * 0.055 + Math.cos(ny * Math.PI * 16) * 0.025;
+      height[y * size + x] =
+        Math.sin(ny * Math.PI * bandCount * 2) * 0.060 +
+        Math.sin(nx * Math.PI * 32) * Math.cos(ny * Math.PI * 56) * 0.032;
     }
   }
-  const normalC = heightfieldToNormalCanvas(height, size, 0.78);
+
+  const normalC = heightfieldToNormalCanvas(height, size, 0.85);
   return {
     map: finalizeTexture(albedoC, true),
     normalMap: finalizeTexture(normalC, false),
@@ -1386,9 +1420,6 @@ export function bakeChameleonTailCoilTextures(size = 512): PbrTextureSet {
   };
 }
 
-/**
- * Bakes crisp white scientist lab coat fabric (+ cyan/gold filigree for evolved stages).
- */
 export function bakeLabCoatFabricTextures(size = 512, ornateGoldFiligree = false): PbrTextureSet {
   const [albedoC, aCtx] = makeCanvas(size);
   const [roughC, rCtx] = makeCanvas(size);
