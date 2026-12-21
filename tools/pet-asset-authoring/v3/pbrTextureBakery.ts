@@ -1562,3 +1562,131 @@ export function bakeChameleonEyeTextures(size = 512): PbrTextureSet {
     roughnessMap: finalizeTexture(roughC, false),
   };
 }
+
+
+/**
+ * Bakes crisp 512x512 Science Analyzer / Holographic Tablet textures for Bunglon Sains Lv. 5–14.
+ */
+export function bakeHologramScienceTabletTextures(
+  size = 512,
+  mode: 'analyzer' | 'hologram' | 'dimensional' = 'hologram',
+): PbrTextureSet {
+  const [albedoC, aCtx] = makeCanvas(size);
+  const [emissiveC, eCtx] = makeCanvas(size);
+  const [roughC, rCtx] = makeCanvas(size);
+
+  const isHolo = mode !== 'analyzer';
+  const bgGrad = aCtx.createLinearGradient(0, 0, size, size);
+  if (mode === 'analyzer') {
+    bgGrad.addColorStop(0, '#0F172A');
+    bgGrad.addColorStop(1, '#1E293B');
+  } else if (mode === 'hologram') {
+    bgGrad.addColorStop(0, '#083344');
+    bgGrad.addColorStop(0.5, '#0E7490');
+    bgGrad.addColorStop(1, '#155E75');
+  } else {
+    bgGrad.addColorStop(0, '#0C1E4A');
+    bgGrad.addColorStop(0.5, '#0284C7');
+    bgGrad.addColorStop(1, '#0369A1');
+  }
+  aCtx.fillStyle = bgGrad;
+  aCtx.fillRect(0, 0, size, size);
+
+  eCtx.fillStyle = isHolo ? '#062B3A' : '#000000';
+  eCtx.fillRect(0, 0, size, size);
+  rCtx.fillStyle = isHolo ? '#262626' : '#525252';
+  rCtx.fillRect(0, 0, size, size);
+
+  // Subtle science grid lines
+  aCtx.strokeStyle = isHolo ? 'rgba(103, 232, 249, 0.24)' : 'rgba(56, 189, 248, 0.14)';
+  aCtx.lineWidth = Math.max(1, size * 0.004);
+  for (let i = 1; i < 10; i++) {
+    const pos = (i / 10) * size;
+    aCtx.beginPath(); aCtx.moveTo(pos, 0); aCtx.lineTo(pos, size); aCtx.stroke();
+    aCtx.beginPath(); aCtx.moveTo(0, pos); aCtx.lineTo(size, pos); aCtx.stroke();
+  }
+
+  // Outer HUD border
+  const borderCol = mode === 'dimensional' ? '#FBBF24' : '#22D3EE';
+  aCtx.strokeStyle = borderCol;
+  aCtx.lineWidth = size * 0.024;
+  aCtx.strokeRect(size * 0.04, size * 0.04, size * 0.92, size * 0.92);
+  eCtx.strokeStyle = borderCol;
+  eCtx.lineWidth = size * 0.018;
+  eCtx.strokeRect(size * 0.04, size * 0.04, size * 0.92, size * 0.92);
+
+  if (mode === 'analyzer') {
+    // Upper glowing oscilloscope graph screen + lower 3x4 keypad
+    const sx = size * 0.10, sy = size * 0.09, sw = size * 0.80, sh = size * 0.36;
+    aCtx.fillStyle = '#064E3B';
+    aCtx.beginPath(); aCtx.roundRect(sx, sy, sw, sh, 14); aCtx.fill();
+    eCtx.fillStyle = '#0EA5E9';
+    eCtx.beginPath(); eCtx.roundRect(sx + 6, sy + 6, sw - 12, sh - 12, 10); eCtx.fill();
+
+    // Waveform curve
+    for (const ctx of [aCtx, eCtx]) {
+      ctx.strokeStyle = '#67E8F9';
+      ctx.lineWidth = size * 0.015;
+      ctx.beginPath();
+      for (let i = 0; i <= 40; i++) {
+        const px = sx + 14 + (i / 40) * (sw - 28);
+        const py = sy + sh * 0.52 + Math.sin(i * 0.48) * sh * 0.24 * Math.cos(i * 0.14);
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+    }
+
+    // Tactile 3x4 scientific keypad buttons
+    const gx = size * 0.11, gy = size * 0.50, gw = size * 0.78, gh = size * 0.41;
+    const cols = 3, rows = 4;
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const bx = gx + (c / cols) * gw + 6;
+        const by = gy + (r / rows) * gh + 6;
+        const bw = gw / cols - 12;
+        const bh = gh / rows - 12;
+        const isAccent = (r === 3 && c === 2) || (r === 0 && c === 2);
+        aCtx.fillStyle = isAccent ? '#22D3EE' : '#334155';
+        aCtx.beginPath(); aCtx.roundRect(bx, by, bw, bh, 10); aCtx.fill();
+        eCtx.fillStyle = isAccent ? '#38BDF8' : '#0EA5E9';
+        eCtx.globalAlpha = isAccent ? 0.65 : 0.22;
+        eCtx.beginPath(); eCtx.roundRect(bx, by, bw, bh, 10); eCtx.fill();
+        eCtx.globalAlpha = 1;
+      }
+    }
+  } else {
+    // Glowing Hologram Atom & Molecular Orbital Graphic
+    const cx = size * 0.50, cy = size * 0.44, rad = size * 0.26;
+    for (const ctx of [aCtx, eCtx]) {
+      ctx.strokeStyle = mode === 'dimensional' ? '#BAE6FD' : '#67E8F9';
+      ctx.lineWidth = size * 0.016;
+      for (const ang of [0, Math.PI / 3, -Math.PI / 3]) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(ang);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, rad, rad * 0.36, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath();
+      ctx.arc(cx, cy, size * 0.055, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Side scientific bar readout
+      for (let b = 0; b < 4; b++) {
+        const bx = size * (0.14 + b * 0.19);
+        const bh = size * (0.07 + ((b * 7) % 3) * 0.04);
+        ctx.fillStyle = b === 2 && mode === 'dimensional' ? '#FBBF24' : '#38BDF8';
+        ctx.fillRect(bx, size * 0.87 - bh, size * 0.12, bh);
+      }
+    }
+  }
+
+  return {
+    map: finalizeTexture(albedoC, true),
+    emissiveMap: finalizeTexture(emissiveC, true),
+    roughnessMap: finalizeTexture(roughC, false),
+  };
+}
