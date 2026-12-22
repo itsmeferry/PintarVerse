@@ -2028,3 +2028,284 @@ export function bakePlasmaRibbonTexture(size = 256): PbrTextureSet {
   map.wrapT = THREE.ClampToEdgeWrapping;
   return { map, emissiveMap: map, normalMap: map, roughnessMap: map };
 }
+
+
+/**
+ * Bakes expressive warm amber-brown glossy anime eagle eyes for Garuda Cilik
+ * with crisp espresso upper lash rim, radiant honey-gold lower iris crescent,
+ * starburst striations, and double white specular sparkle catchlights.
+ */
+export function bakeGarudaAmberEyeTextures(size = 512): PbrTextureSet {
+  const [albedoC, ctx] = makeCanvas(size);
+  const [emissiveC, eCtx] = makeCanvas(size);
+
+  // Soft warm sclera with gentle top lid shadow
+  const scleraGrad = ctx.createLinearGradient(0, 0, 0, size);
+  scleraGrad.addColorStop(0.0, '#E2E8F0');
+  scleraGrad.addColorStop(0.28, '#FFFFFF');
+  scleraGrad.addColorStop(1.0, '#FFFBEB');
+  ctx.fillStyle = scleraGrad;
+  ctx.fillRect(0, 0, size, size);
+
+  const cx = size * 0.5;
+  const cy = size * 0.51;
+  const irisR = size * 0.43;
+
+  // Deep espresso outer iris rim
+  ctx.fillStyle = '#1E0E08';
+  ctx.beginPath();
+  ctx.ellipse(cx, cy, irisR * 0.98, irisR * 1.05, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Rich espresso -> warm amber -> bright golden-honey vertical iris gradient
+  const irisGrad = ctx.createLinearGradient(cx, cy - irisR, cx, cy + irisR);
+  irisGrad.addColorStop(0.0, '#2B1105');
+  irisGrad.addColorStop(0.24, '#78350F');
+  irisGrad.addColorStop(0.50, '#D97706');
+  irisGrad.addColorStop(0.76, '#F59E0B');
+  irisGrad.addColorStop(1.0, '#FEF08A');
+  ctx.fillStyle = irisGrad;
+  ctx.beginPath();
+  ctx.ellipse(cx, cy, irisR * 0.90, irisR * 0.97, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Radial iris starburst fibers
+  ctx.save();
+  ctx.translate(cx, cy);
+  for (let i = 0; i < 40; i++) {
+    const ang = (i / 40) * Math.PI * 2;
+    const len = irisR * (0.64 + (i % 3) * 0.08);
+    ctx.strokeStyle = i % 2 === 0 ? 'rgba(254, 240, 138, 0.24)' : 'rgba(69, 26, 3, 0.26)';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.moveTo(Math.cos(ang) * irisR * 0.36, Math.sin(ang) * irisR * 0.38);
+    ctx.lineTo(Math.cos(ang) * len, Math.sin(ang) * len * 1.06);
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  // Warm radiant lower-iris bounce crescent
+  const bounce = ctx.createRadialGradient(
+    cx,
+    cy + irisR * 0.48,
+    irisR * 0.05,
+    cx,
+    cy + irisR * 0.42,
+    irisR * 0.56,
+  );
+  bounce.addColorStop(0.0, 'rgba(254, 249, 195, 0.96)');
+  bounce.addColorStop(0.55, 'rgba(251, 191, 36, 0.72)');
+  bounce.addColorStop(1.0, 'rgba(217, 119, 6, 0)');
+  ctx.fillStyle = bounce;
+  ctx.beginPath();
+  ctx.ellipse(cx, cy, irisR * 0.89, irisR * 0.96, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Sharp glossy dark pupil
+  ctx.fillStyle = '#090504';
+  ctx.beginPath();
+  ctx.ellipse(cx, cy - irisR * 0.05, irisR * 0.44, irisR * 0.52, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Double crisp white anime catchlights
+  ctx.fillStyle = '#FFFFFF';
+  ctx.beginPath();
+  ctx.ellipse(cx - irisR * 0.30, cy - irisR * 0.34, irisR * 0.23, irisR * 0.25, -0.35, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.ellipse(cx + irisR * 0.27, cy + irisR * 0.30, irisR * 0.11, irisR * 0.11, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(cx - irisR * 0.08, cy + irisR * 0.44, irisR * 0.06, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Subtle warm amber emissive bounce on lower crescent
+  eCtx.fillStyle = '#000000';
+  eCtx.fillRect(0, 0, size, size);
+  const eGrad = eCtx.createRadialGradient(cx, cy + irisR * 0.40, irisR * 0.06, cx, cy + irisR * 0.28, irisR * 0.72);
+  eGrad.addColorStop(0.0, 'rgba(251, 191, 36, 0.34)');
+  eGrad.addColorStop(0.65, 'rgba(217, 119, 6, 0.12)');
+  eGrad.addColorStop(1.0, 'rgba(0, 0, 0, 0)');
+  eCtx.fillStyle = eGrad;
+  eCtx.beginPath();
+  eCtx.arc(cx, cy, irisR * 0.88, 0, Math.PI * 2);
+  eCtx.fill();
+
+  return {
+    map: finalizeTexture(albedoC, true),
+    emissiveMap: finalizeTexture(emissiveC, true),
+  };
+}
+
+/**
+ * Bakes glossy scarlet-crimson lacquered Nusantara armor plate textures
+ * with subtle brushed metallic grain and warm gold edge sheen.
+ */
+export function bakeGarudaCrimsonArmorTextures(size = 256): PbrTextureSet {
+  const [albedoC, aCtx] = makeCanvas(size);
+  const [roughC, rCtx] = makeCanvas(size);
+  const height = new Float32Array(size * size);
+
+  const grad = aCtx.createLinearGradient(0, 0, size, size);
+  grad.addColorStop(0.0, '#7F1D1D');
+  grad.addColorStop(0.32, '#B91C1C');
+  grad.addColorStop(0.62, '#DC2626');
+  grad.addColorStop(0.86, '#991B1B');
+  grad.addColorStop(1.0, '#7F1D1D');
+  aCtx.fillStyle = grad;
+  aCtx.fillRect(0, 0, size, size);
+
+  // Subtle decorative woven Nusantara diamond micro-engraving
+  aCtx.strokeStyle = 'rgba(251, 191, 36, 0.16)';
+  aCtx.lineWidth = 1.5;
+  const step = 32;
+  for (let y = 0; y <= size + step; y += step) {
+    for (let x = 0; x <= size + step; x += step) {
+      aCtx.beginPath();
+      aCtx.moveTo(x, y - step * 0.5);
+      aCtx.lineTo(x + step * 0.5, y);
+      aCtx.lineTo(x, y + step * 0.5);
+      aCtx.lineTo(x - step * 0.5, y);
+      aCtx.closePath();
+      aCtx.stroke();
+    }
+  }
+
+  const aImg = aCtx.getImageData(0, 0, size, size);
+  const rImg = rCtx.createImageData(size, size);
+  for (let y = 0; y < size; y++) {
+    const v = y / size;
+    for (let x = 0; x < size; x++) {
+      const u = x / size;
+      const brush = Math.sin(u * Math.PI * 28 + v * 5) * 0.5 + 0.5;
+      const sheen = Math.sin(v * Math.PI * 6) * 0.5 + 0.5;
+      const h = brush * 0.4 + sheen * 0.6;
+      height[y * size + x] = h;
+      const shade = 0.90 + h * 0.14;
+      const rv = Math.round((0.20 + (1 - h) * 0.14) * 255);
+      const idx = (y * size + x) * 4;
+      aImg.data[idx] = Math.min(255, Math.round(aImg.data[idx] * shade));
+      aImg.data[idx + 1] = Math.min(255, Math.round(aImg.data[idx + 1] * shade));
+      aImg.data[idx + 2] = Math.min(255, Math.round(aImg.data[idx + 2] * shade));
+      rImg.data[idx] = rv;
+      rImg.data[idx + 1] = rv;
+      rImg.data[idx + 2] = rv;
+      rImg.data[idx + 3] = 255;
+    }
+  }
+  aCtx.putImageData(aImg, 0, 0);
+  rCtx.putImageData(rImg, 0, 0);
+  const normalC = heightfieldToNormalCanvas(height, size, 0.85);
+  return {
+    map: finalizeTexture(albedoC, true),
+    normalMap: finalizeTexture(normalC, false),
+    roughnessMap: finalizeTexture(roughC, false),
+  };
+}
+
+/**
+ * Bakes fiery crimson-red & golden-cream Garuda wing/tail feather textures
+ * with crisp central rachis shaft and directional barbule ridges.
+ */
+export function bakeGarudaFeatherTextures(
+  size = 512,
+  stops: [string, string, string, string] = ['#7F1D1D', '#B91C1C', '#EF4444', '#FEF3C7'],
+): PbrTextureSet {
+  const [albedoC, aCtx] = makeCanvas(size);
+  const [roughC, rCtx] = makeCanvas(size);
+  const [emissiveC, eCtx] = makeCanvas(size);
+  const height = new Float32Array(size * size);
+
+  const grad = aCtx.createLinearGradient(0, 0, size, 0);
+  grad.addColorStop(0.0, stops[0]);
+  grad.addColorStop(0.45, stops[1]);
+  grad.addColorStop(0.80, stops[2]);
+  grad.addColorStop(1.0, stops[3]);
+  aCtx.fillStyle = grad;
+  aCtx.fillRect(0, 0, size, size);
+
+  // Diagonal feather barbules radiating from central rachis
+  for (let i = 0; i < 48; i++) {
+    const u = (i / 48) * size;
+    aCtx.strokeStyle = i % 2 === 0 ? 'rgba(255, 247, 237, 0.16)' : 'rgba(69, 10, 10, 0.14)';
+    aCtx.lineWidth = 2.2;
+    aCtx.beginPath();
+    aCtx.moveTo(u, size * 0.5);
+    aCtx.lineTo(Math.min(size, u + 42), 0);
+    aCtx.moveTo(u, size * 0.5);
+    aCtx.lineTo(Math.min(size, u + 42), size);
+    aCtx.stroke();
+  }
+
+  // Glossy golden-cream central rachis shaft
+  aCtx.strokeStyle = 'rgba(254, 243, 199, 0.62)';
+  aCtx.lineWidth = 5;
+  aCtx.beginPath();
+  aCtx.moveTo(0, size * 0.5);
+  aCtx.lineTo(size, size * 0.5);
+  aCtx.stroke();
+
+  rCtx.fillStyle = '#929292';
+  rCtx.fillRect(0, 0, size, size);
+
+  for (let y = 0; y < size; y++) {
+    const dv = Math.abs(y / size - 0.5) * 2;
+    for (let x = 0; x < size; x++) {
+      const u = x / size;
+      const barb = Math.sin((u * 40 - dv * 14) * Math.PI) * 0.18;
+      const rachis = Math.exp(-Math.pow(dv * 18, 2)) * 0.6;
+      height[y * size + x] = barb + rachis;
+    }
+  }
+
+  // Very subtle warm tip emissive sheen so feather tips read heroically against dark skies
+  eCtx.fillStyle = '#000000';
+  eCtx.fillRect(0, 0, size, size);
+  const eGrad = eCtx.createLinearGradient(0, 0, size, 0);
+  eGrad.addColorStop(0.0, 'rgba(0, 0, 0, 0)');
+  eGrad.addColorStop(0.75, 'rgba(127, 29, 29, 0.04)');
+  eGrad.addColorStop(1.0, 'rgba(220, 38, 38, 0.10)');
+  eCtx.fillStyle = eGrad;
+  eCtx.fillRect(0, 0, size, size);
+
+  const normalC = heightfieldToNormalCanvas(height, size, 0.72);
+  return {
+    map: finalizeTexture(albedoC, true),
+    normalMap: finalizeTexture(normalC, false),
+    roughnessMap: finalizeTexture(roughC, false),
+    emissiveMap: finalizeTexture(eCtx.canvas, true),
+  };
+}
+
+/**
+ * Bakes rich golden-yellow-orange eagle beak & scaled talon foot textures.
+ */
+export function bakeGarudaBeakTalonTextures(size = 256): PbrTextureSet {
+  const [albedoC, aCtx] = makeCanvas(size);
+  const [roughC, rCtx] = makeCanvas(size);
+  const height = new Float32Array(size * size);
+
+  const grad = aCtx.createLinearGradient(0, 0, 0, size);
+  grad.addColorStop(0.0, '#FEF08A');
+  grad.addColorStop(0.38, '#FACC15');
+  grad.addColorStop(0.75, '#F59E0B');
+  grad.addColorStop(1.0, '#B45309');
+  aCtx.fillStyle = grad;
+  aCtx.fillRect(0, 0, size, size);
+
+  rCtx.fillStyle = '#525252';
+  rCtx.fillRect(0, 0, size, size);
+
+  for (let y = 0; y < size; y++) {
+    const band = Math.sin((y / size) * Math.PI * 14) * 0.14;
+    for (let x = 0; x < size; x++) {
+      height[y * size + x] = band;
+    }
+  }
+  const normalC = heightfieldToNormalCanvas(height, size, 0.85);
+  return {
+    map: finalizeTexture(albedoC, true),
+    normalMap: finalizeTexture(normalC, false),
+    roughnessMap: finalizeTexture(roughC, false),
+  };
+}

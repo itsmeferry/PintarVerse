@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 2,
+  "petId": "pet_garuda_pkn",
+  "stageKey": "starter",
+  "stageLevel": 1,
+  "levelRange": [
+    1,
+    2
+  ],
+  "stageName": "Starter",
+  "revision": "garuda-cilik-starter-lv1-r1",
+  "displayName": "Garuda Cilik · Starter (Lv. 1–2)",
+  "upAxis": "+Y",
+  "forwardAxis": "+Z",
+  "unitScale": 1,
+  "groundOffset": 0,
+  "renderer": "Three.js r187 GLTFLoader + RoomEnvironment + ACESFilmicToneMapping",
+  "pipelineVersion": "v3.6.0-garuda-starter",
+  "model": "garuda-cilik-starter-lv1.glb",
+  "animations": {
+    "idle": "Idle_Grounded",
+    "blink": "Blink",
+    "headLook": "Head_Look",
+    "tail": "Tail_Sway",
+    "flap": "Wing_Flap_Grounded",
+    "fold": "Wing_Fold",
+    "happy": "Happy_Reaction",
+    "feeding": "Feeding_Reaction",
+    "walk": "Walk",
+    "evolution": "Evolution_Flourish"
+  },
+  "bounds": {
+    "min": [
+      -0.9368691388423059,
+      0.002000008439645151,
+      -0.6217324181556699
+    ],
+    "max": [
+      0.9368691388423059,
+      1.406427864199733,
+      0.43376102969050406
+    ],
+    "size": [
+      1.8737382776846119,
+      1.4044278557600878,
+      1.055493447846174
+    ]
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "validatedAt": "2026-12-22T18:03:48.179Z",
+  "renderer": "Three.js r187 GLTFLoader + RoomEnvironment + ACESFilmicToneMapping (Playwright Chromium WebGL2)",
+  "glbs": [
+    {
+      "file": "garuda-cilik-starter-lv1.glb",
+      "bytes": 11311520,
+      "sha256": "42266135823419406c9374d62588b0b2bc4d7682d2a81fa8961c8c05efc9fcd4",
+      "meshes": 14,
+      "materials": 13,
+      "textures": 27,
+      "joints": 21,
+      "vertices": 160320,
+      "triangles": 53880,
+      "multiBoneRatio": 0.6022,
+      "morphDeltaMax": 0.1843,
+      "animations": [
+        "Idle_Grounded",
+        "Blink",
+        "Head_Look",
+        "Tail_Sway",
+        "Wing_Flap_Grounded",
+        "Wing_Fold",
+        "Happy_Reaction",
+        "Feeding_Reaction",
+        "Walk",
+        "Evolution_Flourish"
+      ],
+      "bounds": {
+        "min": [
+          -0.9369,
+          0.002,
+          -0.6217
+        ],
+        "max": [
+          0.9369,
+          1.4064,
+          0.4338
+        ],
+        "size": [
+          1.8737,
+          1.4044,
+          1.0555
+        ]
+      }
+    }
+  ],
+  "pngs": [
+    {
+      "file": "garuda-cilik-starter-front.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 528531,
+      "fgCoverage": 0.2282,
+      "fgMeanLum": 0.6332,
+      "silhouetteBox": {
+        "minX": 158,
+        "minY": 204,
+        "maxX": 802,
+        "maxY": 792
+      }
+    },
+    {
+      "file": "garuda-cilik-starter-three-quarter.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 501075,
+      "fgCoverage": 0.2224,
+      "fgMeanLum": 0.6534,
+      "silhouetteBox": {
+        "minX": 216,
+        "minY": 198,
+        "maxX": 820,
+        "maxY": 800
+      }
+    },
+    {
+      "file": "garuda-cilik-starter-side.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 315296,
+      "fgCoverage": 0.1384,
+      "fgMeanLum": 0.6645,
+      "silhouetteBox": {
+        "minX": 210,
+        "minY": 200,
+        "maxX": 750,
+        "maxY": 782
+      }
+    },
+    {
+      "file": "garuda-cilik-starter-back.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 486145,
+      "fgCoverage": 0.2171,
+      "fgMeanLum": 0.5401,
+      "silhouetteBox": {
+        "minX": 186,
+        "minY": 206,
+        "maxX": 776,
+        "maxY": 806
+      }
+    },
+    {
+      "file": "garuda-cilik-starter-podium.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 571544,
+      "fgCoverage": 0.5534,
+      "fgMeanLum": 0.5533,
+      "silhouetteBox": {
+        "minX": 0,
+        "minY": 198,
+        "maxX": 958,
+        "maxY": 958
+      }
+    },
+    {
+      "file": "garuda-cilik-starter-poses-sheet.png",
+      "width": 1080,
+      "height": 1080,
+      "bytes": 845298,
+      "fgCoverage": 0.5356,
+      "fgMeanLum": 0.5559,
+      "silhouetteBox": {
+        "minX": 0,
+        "minY": 24,
+        "maxX": 1078,
+        "maxY": 1078
+      }
+    }
+  ]
+}

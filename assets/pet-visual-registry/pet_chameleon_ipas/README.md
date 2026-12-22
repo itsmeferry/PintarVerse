@@ -24,3 +24,5 @@
 - Folder: `revisions/bunglon-sains-evolution-lv1-15-r2/`
 - Ultimate Lv. 15 rebuilt (`4.9051 × 3.7414 × 3.3408 m`, `16.40 MB`, `84,652` tris, SHA-256 `f542f410d72b0364e74ac52875a708799d83f9feb65d7566f0e50f16a12f5202`) — towering scale (+86.4% taller than Mythic), grand royal scholar coat-cape, curved winged cobalt-gold pauldrons, 3-pronged diadem crown, arcane ground circle, triple halo + aura disc, cyan plasma energy ribbons, wing arcs & floating crystal shards, larger 3D atom hologram.
 - Lv. 1–14 GLBs preserved byte-for-byte from `revisions/bunglon-sains-evolution-lv1-15-r1/` (commit `aade086`).
+
+- **Owner Approval (2026-12-22):** Owner approved Lv. 1–15 `r2` (`57aad7a`) — *"Sudah ok itu yang bunglon lanjut ke pet selanjutnya terlampir"*.
