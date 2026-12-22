@@ -14,6 +14,10 @@ import {
   bakeGoldArmorTextures,
   bakeHologramScienceTabletTextures,
   bakeLabCoatFabricTextures,
+  bakePlasmaRibbonTexture,
+  bakeUltimateArcaneCircleTexture,
+  bakeUltimateHaloDiscTexture,
+  bakeUltimateRoyalCoatTextures,
 } from './pbrTextureBakery';
 import { exportSceneToGlbBuffer, renderGlbShots } from './renderHarness';
 
@@ -207,13 +211,13 @@ export const CHAMELEON_STAGE_CONFIGS: Record<ChameleonStageKey, ChameleonStageCo
     stageNum: 15,
     levelRange: [15, 15],
     stageName: 'Ultimate (Level 15 · Penguasa Pengetahuan)',
-    revisionId: 'bunglon-sains-ultimate-lv15-r1',
+    revisionId: 'bunglon-sains-ultimate-lv15-r2',
     glbFilename: 'bunglon-sains-ultimate-lv15.glb',
     shotPrefix: 'bunglon-sains-ultimate',
     displayName: 'Bunglon Sains',
-    bodyScale: 2.34,
+    bodyScale: 2.88,
     coatTier: 5,
-    coatBottomY: 0.114,
+    coatBottomY: 0.086,
     ornateGoldFiligree: true,
     royalCloakLining: true,
     goggleMode: 'lowered_visor',
@@ -224,9 +228,9 @@ export const CHAMELEON_STAGE_CONFIGS: Record<ChameleonStageKey, ChameleonStageCo
     hasPowerHose: true,
     rightHandProp: 'atom_hologram',
     wingTier: 3,
-    wingSpanLocal: 0.72,
+    wingSpanLocal: 0.66,
     haloCount: 2,
-    shotDistanceMul: 2.40,
+    shotDistanceMul: 2.34,
   },
 };
 
@@ -575,6 +579,86 @@ function buildCrystalWingBlade(
   );
 }
 
+function buildEnergyRibbon(
+  curve: THREE.CatmullRomCurve3,
+  halfWidthMax: number,
+  segments: number,
+  weightFn: (pt: THREE.Vector3) => BoneWeightSample[],
+  outwardAxis: THREE.Vector3 = new THREE.Vector3(0, 0, 1),
+  twistTurns = 0.0,
+): THREE.BufferGeometry {
+  const positions: number[] = [];
+  const uvs: number[] = [];
+  const skinIndices: number[] = [];
+  const skinWeights: number[] = [];
+  const indices: number[] = [];
+
+  for (let i = 0; i <= segments; i++) {
+    const u = i / segments;
+    const pt = curve.getPoint(u);
+    const tangent = curve.getTangent(u).normalize();
+    let side = new THREE.Vector3().crossVectors(tangent, outwardAxis);
+    if (side.lengthSq() < 1e-4) {
+      side = new THREE.Vector3().crossVectors(tangent, new THREE.Vector3(1, 0, 0));
+    }
+    side.normalize();
+    if (twistTurns !== 0) {
+      side.applyAxisAngle(tangent, u * Math.PI * 2 * twistTurns);
+    }
+    const widthProfile = Math.pow(Math.sin(u * Math.PI), 0.55);
+    const hw = halfWidthMax * (0.18 + 0.82 * widthProfile);
+
+    const p0 = pt.clone().addScaledVector(side, -hw);
+    const p1 = pt.clone().addScaledVector(side, hw);
+    positions.push(p0.x, p0.y, p0.z, p1.x, p1.y, p1.z);
+    uvs.push(u, 0, u, 1);
+
+    for (const vertPt of [p0, p1]) {
+      const wList = weightFn(vertPt).slice(0, 4);
+      let sum = wList.reduce((acc, w) => acc + w.weight, 0);
+      if (sum <= 0) sum = 1;
+      for (let k = 0; k < 4; k++) {
+        skinIndices.push(wList[k]?.boneIndex ?? 0);
+        skinWeights.push(wList[k] ? wList[k].weight / sum : 0);
+      }
+    }
+  }
+
+  for (let i = 0; i < segments; i++) {
+    const a = i * 2;
+    const b = a + 1;
+    const c = a + 2;
+    const d = a + 3;
+    indices.push(a, b, d, a, d, c);
+  }
+
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+  geo.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(skinIndices, 4));
+  geo.setAttribute('skinWeight', new THREE.Float32BufferAttribute(skinWeights, 4));
+  geo.setIndex(indices);
+  geo.computeVertexNormals();
+  return geo;
+}
+
+function buildDiamondSpark(
+  center: THREE.Vector3,
+  radius: number,
+  height: number,
+  weights: BoneWeightSample[],
+  rx = 0,
+  ry = 0,
+  rz = 0,
+): THREE.BufferGeometry {
+  const geo = new THREE.OctahedronGeometry(radius, 0);
+  geo.scale(0.68, height / Math.max(1e-4, radius), 0.68);
+  const eul = new THREE.Euler(rx, ry, rz);
+  geo.applyMatrix4(new THREE.Matrix4().makeRotationFromEuler(eul));
+  geo.translate(center.x, center.y, center.z);
+  return skinStaticGeometry(geo, weights);
+}
+
 export function buildChameleonStage(cfg: ChameleonStageConfig) {
   const s = cfg.bodyScale;
   const V = (x: number, y: number, z: number) => new THREE.Vector3(x * s, y * s, z * s);
@@ -585,7 +669,13 @@ export function buildChameleonStage(cfg: ChameleonStageConfig) {
   const skinTex = bakeChameleonScaleTextures(512, 'emerald_skin');
   const bellyTex = bakeChameleonScaleTextures(512, 'chartreuse_belly');
   const tailTex = bakeChameleonTailCoilTextures(512);
-  const coatTex = bakeLabCoatFabricTextures(512, cfg.ornateGoldFiligree);
+  const isUltimate = cfg.coatTier >= 5;
+  const coatTex = isUltimate
+    ? bakeUltimateRoyalCoatTextures(512)
+    : bakeLabCoatFabricTextures(512, cfg.ornateGoldFiligree);
+  const arcaneGroundTex = isUltimate ? bakeUltimateArcaneCircleTexture(512) : null;
+  const haloDiscTex = isUltimate ? bakeUltimateHaloDiscTexture(512) : null;
+  const plasmaRibbonTex = isUltimate ? bakePlasmaRibbonTexture(256) : null;
   const packTex = bakeChameleonBackpackTextures(512);
   const eyeTex = bakeChameleonEyeTextures(512);
   const goldTex = bakeGoldArmorTextures(256);
@@ -670,18 +760,23 @@ export function buildChameleonStage(cfg: ChameleonStageConfig) {
   const matCoat = new THREE.MeshStandardMaterial({
     name: 'Chameleon_Lab_Coat',
     map: coatTex.map,
+    emissiveMap: isUltimate ? coatTex.emissiveMap : undefined,
+    emissive: isUltimate ? '#38BDF8' : '#000000',
+    emissiveIntensity: isUltimate ? 0.55 : 0.0,
     normalMap: coatTex.normalMap,
-    normalScale: new THREE.Vector2(0.42, 0.42),
+    normalScale: new THREE.Vector2(isUltimate ? 0.55 : 0.42, isUltimate ? 0.55 : 0.42),
     roughnessMap: coatTex.roughnessMap,
-    roughness: 0.62,
-    metalness: 0.04,
+    roughness: isUltimate ? 0.52 : 0.62,
+    metalness: isUltimate ? 0.12 : 0.04,
   });
 
   const matCoatInterior = new THREE.MeshStandardMaterial({
     name: 'Chameleon_Coat_Interior',
-    color: cfg.royalCloakLining ? '#1E40AF' : '#CBD5E1',
-    roughness: cfg.royalCloakLining ? 0.48 : 0.72,
-    metalness: cfg.royalCloakLining ? 0.14 : 0.02,
+    color: isUltimate ? '#1E3A8A' : cfg.royalCloakLining ? '#1E40AF' : '#CBD5E1',
+    roughness: isUltimate ? 0.36 : cfg.royalCloakLining ? 0.48 : 0.72,
+    metalness: isUltimate ? 0.24 : cfg.royalCloakLining ? 0.14 : 0.02,
+    emissive: isUltimate ? '#1D4ED8' : '#000000',
+    emissiveIntensity: isUltimate ? 0.18 : 0.0,
   });
 
   const matShirtCyan = new THREE.MeshStandardMaterial({
@@ -853,7 +948,73 @@ export function buildChameleonStage(cfg: ChameleonStageConfig) {
   const crystalWingParts: THREE.BufferGeometry[] = [];
   const holoGlowParts: THREE.BufferGeometry[] = [];
   const holoBeamParts: THREE.BufferGeometry[] = [];
+  const matGoldGlow = isUltimate
+    ? new THREE.MeshStandardMaterial({
+        name: 'Chameleon_Gold_Energy_Glow',
+        color: '#FEF08A',
+        emissive: '#F59E0B',
+        emissiveIntensity: 0.92,
+        roughness: 0.14,
+        metalness: 0.65,
+      })
+    : null;
+
+  const matPlasmaRibbon = plasmaRibbonTex
+    ? new THREE.MeshStandardMaterial({
+        name: 'Chameleon_Plasma_Ribbon_VFX',
+        map: plasmaRibbonTex.map,
+        emissiveMap: plasmaRibbonTex.emissiveMap,
+        color: '#38BDF8',
+        emissive: '#06B6D4',
+        emissiveIntensity: 1.12,
+        roughness: 1.0,
+        metalness: 0.0,
+        transparent: true,
+        opacity: 0.88,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+      })
+    : null;
+
+  const matArcaneGround = arcaneGroundTex
+    ? new THREE.MeshStandardMaterial({
+        name: 'Chameleon_Arcane_Ground_VFX',
+        map: arcaneGroundTex.map,
+        emissiveMap: arcaneGroundTex.emissiveMap,
+        color: '#7DD3FC',
+        emissive: '#0EA5E9',
+        emissiveIntensity: 1.05,
+        roughness: 1.0,
+        metalness: 0.0,
+        transparent: true,
+        opacity: 0.92,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+      })
+    : null;
+
+  const matHaloDisc = haloDiscTex
+    ? new THREE.MeshStandardMaterial({
+        name: 'Chameleon_Halo_Aura_Disc_VFX',
+        map: haloDiscTex.map,
+        emissiveMap: haloDiscTex.emissiveMap,
+        color: '#7DD3FC',
+        emissive: '#0EA5E9',
+        emissiveIntensity: 0.92,
+        roughness: 1.0,
+        metalness: 0.0,
+        transparent: true,
+        opacity: 0.70,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+      })
+    : null;
+
   const tabletFaceParts: THREE.BufferGeometry[] = [];
+  const goldGlowParts: THREE.BufferGeometry[] = [];
+  const plasmaRibbonParts: THREE.BufferGeometry[] = [];
+  const arcaneGroundParts: THREE.BufferGeometry[] = [];
+  const haloDiscParts: THREE.BufferGeometry[] = [];
 
   const bodySpineWeights = (pt: THREE.Vector3): BoneWeightSample[] => {
     const y = pt.y / s;
@@ -1064,11 +1225,41 @@ export function buildChameleonStage(cfg: ChameleonStageConfig) {
 
   if (cfg.crestTier >= 4) {
     goldParts.push(
-      buildRoundedBox(0.044 * s, 0.048 * s, 0.022 * s, 0.008 * s, V(0, 0.792, 0.168), crestAnchorWeights, -0.32, 0, Math.PI * 0.25),
+      buildRoundedBox(0.048 * s, 0.052 * s, 0.024 * s, 0.008 * s, V(0, 0.792, 0.168), crestAnchorWeights, -0.32, 0, Math.PI * 0.25),
     );
     holoGlowParts.push(
-      buildCenteredEllipsoid(V(0, 0.794, 0.180), [0.014 * s, 0.018 * s, 0.009 * s], 8, 10, crestAnchorWeights),
+      buildCenteredEllipsoid(V(0, 0.794, 0.182), [0.016 * s, 0.020 * s, 0.010 * s], 10, 10, crestAnchorWeights),
     );
+    if (isUltimate) {
+      goldParts.push(
+        loftS(
+          [
+            { center: V(0, 0.808, 0.166), rx: 0.018, ry: 0.012, weights: crestAnchorWeights },
+            { center: V(0, 0.868, 0.172), rx: 0.011, ry: 0.008, weights: crestAnchorWeights },
+            { center: V(0, 0.908, 0.164), rx: 0.003, ry: 0.003, weights: crestAnchorWeights },
+          ],
+          { radialSegments: 8, capStart: true, capEnd: true },
+        ),
+      );
+      for (const side of [-1, 1] as const) {
+        goldParts.push(
+          loftS(
+            [
+              { center: V(side * 0.024, 0.792, 0.160), rx: 0.013, ry: 0.010, weights: crestAnchorWeights },
+              { center: V(side * 0.072, 0.822, 0.132), rx: 0.010, ry: 0.008, weights: crestAnchorWeights },
+              { center: V(side * 0.114, 0.862, 0.092), rx: 0.003, ry: 0.003, weights: crestAnchorWeights },
+            ],
+            { radialSegments: 8, capStart: true, capEnd: true },
+          ),
+        );
+        holoGlowParts.push(
+          buildDiamondSpark(V(side * 0.076, 0.828, 0.138), 0.010 * s, 0.018 * s, crestAnchorWeights, -0.2, 0, -side * 0.45),
+        );
+      }
+      goldGlowParts.push(
+        buildDiamondSpark(V(0, 0.918, 0.166), 0.012 * s, 0.022 * s, crestAnchorWeights),
+      );
+    }
   }
 
   const headOnlyWeights: BoneWeightSample[] = [{ boneIndex: idx.Head, weight: 1.0 }];
@@ -1173,6 +1364,12 @@ export function buildChameleonStage(cfg: ChameleonStageConfig) {
       goldRim.applyQuaternion(q);
       goldRim.translate(vCenter.x + eyeDir.x * 0.004 * s, vCenter.y + eyeDir.y * 0.004 * s, vCenter.z + eyeDir.z * 0.004 * s);
       goldParts.push(skinStaticGeometry(goldRim, headOnlyWeights));
+
+      const hudRing = new THREE.TorusGeometry(0.098 * s, 0.0034 * s, 10, 38);
+      hudRing.scale(1.06, 0.98, 0.85);
+      hudRing.applyQuaternion(q);
+      hudRing.translate(vCenter.x + eyeDir.x * 0.010 * s, vCenter.y + eyeDir.y * 0.010 * s, vCenter.z + eyeDir.z * 0.010 * s);
+      holoGlowParts.push(skinStaticGeometry(hudRing, headOnlyWeights));
 
       const lensGeo = new THREE.SphereGeometry(0.086 * s, 24, 18, 0, Math.PI * 2, 0, Math.PI * 0.42);
       lensGeo.scale(1.04, 0.34, 0.96);
@@ -1354,19 +1551,21 @@ export function buildChameleonStage(cfg: ChameleonStageConfig) {
   }
 
   const botY = cfg.coatBottomY;
-  const flareAdd = cfg.coatTier * 0.014;
+  const flareAdd = isUltimate ? 0.135 : cfg.coatTier * 0.014;
+  const coatOpenDeg = isUltimate ? 48 : cfg.coatTier >= 4 ? 42 : 36;
+  const coatRows = [
+    { y: 0.494 * s, zMid: 0.010 * s, rx: (isUltimate ? 0.146 : 0.138) * s, rz: (isUltimate ? 0.134 : 0.128) * s, thick: (isUltimate ? 0.022 : 0.018) * s },
+    { y: 0.425 * s, zMid: 0.004 * s, rx: (isUltimate ? 0.184 : 0.172) * s, rz: (isUltimate ? 0.162 : 0.152) * s, thick: (isUltimate ? 0.022 : 0.018) * s },
+    { y: 0.345 * s, zMid: -0.002 * s, rx: (0.182 + flareAdd * 0.35) * s, rz: (0.160 + flareAdd * 0.28) * s, thick: (isUltimate ? 0.022 : 0.018) * s },
+    { y: THREE.MathUtils.lerp(0.345, botY, 0.52) * s, zMid: (isUltimate ? -0.020 : -0.004) * s, rx: (0.186 + flareAdd * 0.82) * s, rz: (0.166 + flareAdd * 0.62) * s, thick: (isUltimate ? 0.022 : 0.018) * s },
+    { y: botY * s, zMid: (isUltimate ? -0.036 : -0.008) * s, rx: (0.190 + flareAdd * 1.48) * s, rz: (0.170 + flareAdd * 1.05) * s, thick: (isUltimate ? 0.022 : 0.018) * s },
+  ];
   coatParts.push(
     buildContinuousLabCoatShell(
-      [
-        { y: 0.494 * s, zMid: 0.010 * s, rx: 0.138 * s, rz: 0.128 * s, thick: 0.018 * s },
-        { y: 0.425 * s, zMid: 0.005 * s, rx: 0.172 * s, rz: 0.152 * s, thick: 0.018 * s },
-        { y: 0.345 * s, zMid: 0.002 * s, rx: (0.182 + flareAdd * 0.3) * s, rz: (0.160 + flareAdd * 0.25) * s, thick: 0.018 * s },
-        { y: THREE.MathUtils.lerp(0.345, botY, 0.55) * s, zMid: -0.004 * s, rx: (0.186 + flareAdd * 0.7) * s, rz: (0.166 + flareAdd * 0.55) * s, thick: 0.018 * s },
-        { y: botY * s, zMid: -0.008 * s, rx: (0.190 + flareAdd * 1.15) * s, rz: (0.170 + flareAdd * 0.85) * s, thick: 0.018 * s },
-      ],
-      34,
-      cfg.coatTier >= 4 ? 42 : 36,
-      0.006 * s,
+      coatRows,
+      isUltimate ? 44 : 34,
+      coatOpenDeg,
+      (isUltimate ? 0.013 : 0.006) * s,
       bodySpineWeights,
     ),
   );
@@ -1375,28 +1574,101 @@ export function buildChameleonStage(cfg: ChameleonStageConfig) {
     coatInnerParts.push(
       buildContinuousLabCoatShell(
         [
-          { y: 0.345 * s, zMid: 0.002 * s, rx: (0.167 + flareAdd * 0.3) * s, rz: (0.145 + flareAdd * 0.25) * s, thick: 0.006 * s },
-          { y: THREE.MathUtils.lerp(0.345, botY, 0.55) * s, zMid: -0.004 * s, rx: (0.171 + flareAdd * 0.7) * s, rz: (0.151 + flareAdd * 0.55) * s, thick: 0.006 * s },
-          { y: (botY + 0.006) * s, zMid: -0.008 * s, rx: (0.175 + flareAdd * 1.15) * s, rz: (0.155 + flareAdd * 0.85) * s, thick: 0.006 * s },
+          { y: 0.345 * s, zMid: -0.002 * s, rx: (0.167 + flareAdd * 0.35) * s, rz: (0.145 + flareAdd * 0.28) * s, thick: 0.007 * s },
+          { y: THREE.MathUtils.lerp(0.345, botY, 0.52) * s, zMid: (isUltimate ? -0.020 : -0.004) * s, rx: (0.171 + flareAdd * 0.82) * s, rz: (0.151 + flareAdd * 0.62) * s, thick: 0.007 * s },
+          { y: (botY + 0.006) * s, zMid: (isUltimate ? -0.036 : -0.008) * s, rx: (0.175 + flareAdd * 1.48) * s, rz: (0.155 + flareAdd * 1.05) * s, thick: 0.007 * s },
         ],
-        34,
-        (cfg.coatTier >= 4 ? 42 : 36) + 2,
-        0.004 * s,
+        isUltimate ? 44 : 34,
+        coatOpenDeg + 2,
+        (isUltimate ? 0.008 : 0.004) * s,
         bodySpineWeights,
         s,
       ),
     );
   }
 
+  if (isUltimate) {
+    const hemSegs = 40;
+    const hemGoldPts: THREE.Vector3[] = [];
+    const hemGlowPts: THREE.Vector3[] = [];
+    const botRow = coatRows[coatRows.length - 1];
+    const startRad = THREE.MathUtils.degToRad(coatOpenDeg);
+    const endRad = THREE.MathUtils.degToRad(360 - coatOpenDeg);
+    for (let i = 0; i <= hemSegs; i++) {
+      const u = i / hemSegs;
+      const deg = THREE.MathUtils.lerp(coatOpenDeg, 360 - coatOpenDeg, u);
+      const rad = THREE.MathUtils.lerp(startRad, endRad, u);
+      const pleat = Math.sin(u * Math.PI * 8) * 0.013 * s;
+      const angFromBack = Math.abs(deg - 180);
+      let ventLift = 0;
+      let ventFlare = 0;
+      if (angFromBack < 44) {
+        const archBell = Math.pow(Math.cos((angFromBack / 44) * Math.PI * 0.5), 1.35);
+        ventLift = archBell * Math.max(0.08 * s, 0.296 * s - botRow.y);
+        ventFlare = archBell * 0.022 * s;
+      }
+      const dirX = Math.sin(rad);
+      const dirZ = Math.cos(rad);
+      const px = dirX * (botRow.rx + pleat * 0.45 + 0.011 * s);
+      const pz = botRow.zMid + dirZ * (botRow.rz + pleat * 0.45 + 0.011 * s) - ventFlare;
+      hemGoldPts.push(new THREE.Vector3(px, botRow.y + ventLift + 0.008 * s, pz));
+      hemGlowPts.push(new THREE.Vector3(px * 0.99, botRow.y + ventLift + 0.028 * s, pz));
+    }
+    const hemGoldCurve = new THREE.CatmullRomCurve3(hemGoldPts);
+    const hemGlowCurve = new THREE.CatmullRomCurve3(hemGlowPts);
+    const hgRings = [];
+    const hcRings = [];
+    for (let i = 0; i <= 48; i++) {
+      const t = i / 48;
+      hgRings.push({ center: hemGoldCurve.getPoint(t), rx: 0.012, ry: 0.012, weights: [{ boneIndex: idx.Pelvis, weight: 0.85 }, { boneIndex: idx.Spine_01, weight: 0.15 }] });
+      hcRings.push({ center: hemGlowCurve.getPoint(t), rx: 0.006, ry: 0.006, weights: [{ boneIndex: idx.Pelvis, weight: 0.85 }, { boneIndex: idx.Spine_01, weight: 0.15 }] });
+    }
+    goldParts.push(loftS(hgRings, { radialSegments: 10, capStart: true, capEnd: true }));
+    holoGlowParts.push(loftS(hcRings, { radialSegments: 8, capStart: true, capEnd: true }));
+
+    for (const side of [-1, 1] as const) {
+      const edgeDeg = side > 0 ? coatOpenDeg : 360 - coatOpenDeg;
+      const edgeRad = THREE.MathUtils.degToRad(edgeDeg);
+      const edgePts = coatRows.map((row) =>
+        new THREE.Vector3(
+          Math.sin(edgeRad) * (row.rx + 0.010 * s),
+          row.y,
+          row.zMid + Math.cos(edgeRad) * (row.rz + 0.010 * s),
+        ),
+      );
+      const edgeCurve = new THREE.CatmullRomCurve3(edgePts);
+      const eRings = [];
+      for (let i = 0; i <= 20; i++) {
+        const t = i / 20;
+        const p = edgeCurve.getPoint(t);
+        eRings.push({
+          center: p,
+          rx: THREE.MathUtils.lerp(0.015, 0.018, t),
+          ry: 0.012,
+          weights: bodySpineWeights(p),
+        });
+      }
+      goldParts.push(loftS(eRings, { radialSegments: 10, capStart: true, capEnd: true }));
+
+      const embPos = edgeCurve.getPoint(0.74).add(V(side * 0.046, 0, -0.018));
+      goldParts.push(
+        buildRoundedBox(0.058 * s, 0.058 * s, 0.018 * s, 0.006 * s, embPos, [{ boneIndex: idx.Pelvis, weight: 0.72 }, { boneIndex: idx.Spine_01, weight: 0.28 }], 0, side * 0.78, Math.PI * 0.25),
+      );
+      holoGlowParts.push(
+        buildDiamondSpark(embPos.clone().add(V(side * 0.012, 0, 0.010)), 0.018 * s, 0.028 * s, [{ boneIndex: idx.Pelvis, weight: 0.72 }, { boneIndex: idx.Spine_01, weight: 0.28 }], 0, side * 0.78, 0),
+      );
+    }
+  }
+
   for (const side of [-1, 1] as const) {
-    const collarH = cfg.coatTier >= 4 ? 0.036 : cfg.coatTier >= 2 ? 0.014 : 0;
+    const collarH = isUltimate ? 0.078 : cfg.coatTier >= 4 ? 0.036 : cfg.coatTier >= 2 ? 0.014 : 0;
     coatParts.push(
       loftS(
         [
-          { center: V(side * 0.088, 0.496 + collarH * 0.4, 0.095), rx: 0.026, ry: 0.012, up: V(side * 0.4, 0.3, 0.85), weights: [{ boneIndex: idx.Spine_02, weight: 0.60 }, { boneIndex: idx.Neck, weight: 0.40 }] },
-          { center: V(side * 0.106, 0.450, 0.122), rx: 0.028, ry: 0.011, up: V(side * 0.45, 0.15, 0.88), weights: [{ boneIndex: idx.Spine_02, weight: 0.72 }, { boneIndex: idx.Spine_01, weight: 0.28 }] },
-          { center: V(side * 0.114, 0.388, 0.136), rx: 0.026, ry: 0.010, up: V(side * 0.45, 0.1, 0.88), weights: [{ boneIndex: idx.Spine_01, weight: 0.68 }, { boneIndex: idx.Spine_02, weight: 0.32 }] },
-          { center: V(side * 0.112, 0.335, 0.140), rx: 0.016, ry: 0.008, up: V(side * 0.45, 0.1, 0.88), weights: [{ boneIndex: idx.Spine_01, weight: 0.80 }, { boneIndex: idx.Pelvis, weight: 0.20 }] },
+          { center: V(side * 0.094, 0.496 + (isUltimate ? 0.016 : collarH * 0.4), 0.092), rx: 0.026, ry: 0.012, up: V(side * 0.4, 0.3, 0.85), weights: [{ boneIndex: idx.Spine_02, weight: 0.60 }, { boneIndex: idx.Neck, weight: 0.40 }] },
+          { center: V(side * 0.114, 0.450, 0.118), rx: 0.028, ry: 0.011, up: V(side * 0.45, 0.15, 0.88), weights: [{ boneIndex: idx.Spine_02, weight: 0.72 }, { boneIndex: idx.Spine_01, weight: 0.28 }] },
+          { center: V(side * 0.126, 0.388, 0.128), rx: 0.026, ry: 0.010, up: V(side * 0.45, 0.1, 0.88), weights: [{ boneIndex: idx.Spine_01, weight: 0.68 }, { boneIndex: idx.Spine_02, weight: 0.32 }] },
+          { center: V(side * 0.128, 0.335, 0.128), rx: 0.016, ry: 0.008, up: V(side * 0.45, 0.1, 0.88), weights: [{ boneIndex: idx.Spine_01, weight: 0.80 }, { boneIndex: idx.Pelvis, weight: 0.20 }] },
         ],
         { radialSegments: 14, capStart: true, capEnd: true },
       ),
@@ -1434,6 +1706,34 @@ export function buildChameleonStage(cfg: ChameleonStageConfig) {
         0,
       ),
     );
+
+    if (isUltimate) {
+      const collarW: BoneWeightSample[] = [{ boneIndex: idx.Neck, weight: 0.55 }, { boneIndex: idx.Spine_02, weight: 0.45 }];
+      coatInnerParts.push(
+        loftS(
+          [
+            { center: V(0, 0.506 + collarH * 0.88, -0.094 - collarH * 0.16), rx: 0.022, ry: 0.022, up: V(0, 0.6, -0.8), weights: collarW },
+            { center: V(side * 0.106, 0.508 + collarH * 0.80, -0.046), rx: 0.024, ry: 0.020, up: V(side * 0.6, 0.5, -0.6), weights: collarW },
+            { center: V(side * 0.118, 0.498 + collarH * 0.45, 0.048), rx: 0.022, ry: 0.018, up: V(side * 0.85, 0.4, 0.2), weights: collarW },
+          ],
+          { radialSegments: 12, capStart: true, capEnd: true },
+        ),
+      );
+      goldParts.push(
+        loftS(
+          [
+            { center: V(0, 0.526 + collarH, -0.106 - collarH * 0.24), rx: 0.012, ry: 0.012, weights: collarW },
+            { center: V(side * 0.114, 0.522 + collarH * 0.92, -0.056), rx: 0.012, ry: 0.012, weights: collarW },
+            { center: V(side * 0.128, 0.504 + collarH * 0.52, 0.050), rx: 0.011, ry: 0.011, weights: collarW },
+            { center: V(side * 0.102, 0.494 + collarH * 0.30, 0.104), rx: 0.010, ry: 0.010, weights: collarW },
+          ],
+          { radialSegments: 10, capStart: true, capEnd: true },
+        ),
+      );
+      holoGlowParts.push(
+        buildDiamondSpark(V(side * 0.122, 0.514 + collarH * 0.68, 0.032), 0.012 * s, 0.022 * s, collarW, 0, side * 0.6, -side * 0.3),
+      );
+    }
 
     const armBone = side < 0 ? idx.Front_Leg_L : idx.Front_Leg_R;
     const sleeveDir = new THREE.Vector3(side * 0.72, -0.64, 0.24).normalize();
@@ -1485,8 +1785,33 @@ export function buildChameleonStage(cfg: ChameleonStageConfig) {
           buildRoundedBox(0.078 * pScale * s, 0.016 * pScale * s, 0.072 * pScale * s, 0.006 * s, pCenter.clone().add(V(side * 0.012, 0.016, 0)), pW, 0, 0, -side * 0.36),
         );
         if (cfg.armorTier >= 3) {
-          potionParts.push(
-            buildCenteredEllipsoid(pCenter.clone().add(V(side * 0.025, 0.024, 0.032)), [0.012 * s, 0.016 * s, 0.009 * s], 8, 8, pW),
+          (isUltimate ? holoGlowParts : potionParts).push(
+            buildDiamondSpark(pCenter.clone().add(V(side * 0.028, 0.026, 0.036)), (isUltimate ? 0.016 : 0.012) * s, (isUltimate ? 0.026 : 0.018) * s, pW, 0, side * 0.45, -side * 0.25),
+          );
+        }
+        if (isUltimate) {
+          cobaltArmorParts.push(
+            loftS(
+              [
+                { center: pCenter.clone().add(V(side * -0.012, 0.012, 0)), rx: 0.062, ry: 0.042, weights: pW },
+                { center: pCenter.clone().add(V(side * 0.048, 0.036, -0.008)), rx: 0.052, ry: 0.026, weights: pW },
+                { center: pCenter.clone().add(V(side * 0.098, 0.068, -0.020)), rx: 0.020, ry: 0.010, weights: pW },
+              ],
+              { radialSegments: 14, capStart: true, capEnd: true },
+            ),
+          );
+          goldParts.push(
+            loftS(
+              [
+                { center: pCenter.clone().add(V(side * -0.008, 0.026, 0.004)), rx: 0.066, ry: 0.014, weights: pW },
+                { center: pCenter.clone().add(V(side * 0.052, 0.048, -0.006)), rx: 0.056, ry: 0.012, weights: pW },
+                { center: pCenter.clone().add(V(side * 0.104, 0.076, -0.020)), rx: 0.018, ry: 0.008, weights: pW },
+              ],
+              { radialSegments: 12, capStart: true, capEnd: true },
+            ),
+          );
+          holoGlowParts.push(
+            buildSkinnedTorusRing(0.0625 * s, 0.005 * s, sCuff.clone().addScaledVector(sleeveDir, -0.004 * s), 0, 0, [{ boneIndex: armBone, weight: 0.92 }, { boneIndex: idx.Spine_02, weight: 0.08 }], 1.0),
           );
         }
       }
@@ -1696,28 +2021,32 @@ export function buildChameleonStage(cfg: ChameleonStageConfig) {
       );
     }
   } else if (cfg.rightHandProp === 'atom_hologram') {
-    const emitterCenter = rightPalmRef.clone().add(V(0.006, 0.022, 0.010));
-    const atomCenter = rightPalmRef.clone().add(V(0.010, 0.145, 0.014));
+    const emitterCenter = rightPalmRef.clone().add(V(0.008, 0.024, 0.012));
+    const atomCenter = rightPalmRef.clone().add(V(0.016, 0.190, 0.018));
     goldParts.push(
-      buildSkinnedTorusRing(0.028 * s, 0.006 * s, emitterCenter, Math.PI * 0.5, 0, rightArmHandWeights, 1.0),
+      buildSkinnedTorusRing(0.034 * s, 0.007 * s, emitterCenter, Math.PI * 0.5, 0, rightArmHandWeights, 1.0),
     );
     holoGlowParts.push(
-      buildCenteredEllipsoid(emitterCenter.clone().add(V(0, 0.004, 0)), [0.022 * s, 0.008 * s, 0.022 * s], 12, 12, rightArmHandWeights),
+      buildCenteredEllipsoid(emitterCenter.clone().add(V(0, 0.004, 0)), [0.028 * s, 0.010 * s, 0.028 * s], 12, 12, rightArmHandWeights),
     );
-    const coneGeo = new THREE.CylinderGeometry(0.072 * s, 0.022 * s, 0.105 * s, 20, 1, true);
+    const coneGeo = new THREE.CylinderGeometry(0.112 * s, 0.028 * s, 0.155 * s, 24, 1, true);
     coneGeo.translate(atomCenter.x, (emitterCenter.y + atomCenter.y) * 0.5 - 0.01 * s, atomCenter.z);
     holoBeamParts.push(skinStaticGeometry(coneGeo, rightArmHandWeights));
+    const coneInner = new THREE.CylinderGeometry(0.068 * s, 0.016 * s, 0.150 * s, 20, 1, true);
+    coneInner.translate(atomCenter.x, (emitterCenter.y + atomCenter.y) * 0.5 - 0.01 * s, atomCenter.z);
+    holoBeamParts.push(skinStaticGeometry(coneInner, rightArmHandWeights));
 
     holoGlowParts.push(
-      buildCenteredEllipsoid(atomCenter, [0.022 * s, 0.022 * s, 0.022 * s], 14, 14, rightArmHandWeights),
+      buildCenteredEllipsoid(atomCenter, [0.032 * s, 0.032 * s, 0.032 * s], 16, 16, rightArmHandWeights),
+      buildSkinnedTorusRing(0.138 * s, 0.0038 * s, atomCenter, Math.PI * 0.5, 0.12, rightArmHandWeights, 1.0),
     );
     for (const [rx, ry, rz, eAngle] of [
       [0.42, 0.22, 0.12, 0.5],
       [-0.54, 0.36, 1.04, 2.2],
       [0.24, -0.42, -1.04, -1.3],
     ] as Array<[number, number, number, number]>) {
-      const orbitR = 0.092 * s;
-      const orbGeo = new THREE.TorusGeometry(orbitR, 0.0048 * s, 12, 42);
+      const orbitR = 0.128 * s;
+      const orbGeo = new THREE.TorusGeometry(orbitR, 0.0062 * s, 12, 48);
       orbGeo.scale(1.0, 0.52, 1.0);
       const eul = new THREE.Euler(rx, ry, rz);
       orbGeo.applyMatrix4(new THREE.Matrix4().makeRotationFromEuler(eul));
@@ -1725,8 +2054,18 @@ export function buildChameleonStage(cfg: ChameleonStageConfig) {
       holoGlowParts.push(skinStaticGeometry(orbGeo, rightArmHandWeights));
 
       const eLocal = new THREE.Vector3(Math.cos(eAngle) * orbitR, Math.sin(eAngle) * orbitR * 0.52, 0).applyEuler(eul);
+      goldGlowParts.push(
+        buildCenteredEllipsoid(atomCenter.clone().add(eLocal), [0.016 * s, 0.016 * s, 0.016 * s], 10, 10, rightArmHandWeights),
+      );
+    }
+    for (const [ox, oy, oz] of [
+      [0.145, 0.065, 0.04],
+      [-0.125, 0.095, -0.02],
+      [0.095, -0.085, 0.08],
+      [-0.085, 0.125, 0.06],
+    ]) {
       holoGlowParts.push(
-        buildCenteredEllipsoid(atomCenter.clone().add(eLocal), [0.012 * s, 0.012 * s, 0.012 * s], 10, 10, rightArmHandWeights),
+        buildDiamondSpark(atomCenter.clone().add(V(ox, oy, oz)), 0.012 * s, 0.022 * s, rightArmHandWeights, 0.3, 0.4, 0.2),
       );
     }
   }
@@ -1752,12 +2091,32 @@ export function buildChameleonStage(cfg: ChameleonStageConfig) {
   (cfg.ornateGoldFiligree ? cobaltArmorParts : shirtParts).push(
     buildSkinnedTorusRing(0.144 * s, 0.011 * s, V(0, 0.264, 0.005), Math.PI * 0.5, 0, [{ boneIndex: idx.Pelvis, weight: 0.65 }, { boneIndex: idx.Spine_01, weight: 0.35 }], 0.88),
   );
+  const beltW: BoneWeightSample[] = [
+    { boneIndex: idx.Pelvis, weight: 0.65 },
+    { boneIndex: idx.Spine_01, weight: 0.35 },
+  ];
   goldParts.push(
-    buildRoundedBox(0.042 * s, 0.028 * s, 0.015 * s, 0.005 * s, V(0, 0.262, 0.130), [
-      { boneIndex: idx.Pelvis, weight: 0.65 },
-      { boneIndex: idx.Spine_01, weight: 0.35 },
-    ]),
+    buildRoundedBox((isUltimate ? 0.056 : 0.042) * s, (isUltimate ? 0.038 : 0.028) * s, 0.016 * s, 0.005 * s, V(0, 0.262, 0.130), beltW),
   );
+  if (isUltimate) {
+    holoGlowParts.push(
+      buildDiamondSpark(V(0, 0.262, 0.145), 0.015 * s, 0.024 * s, beltW),
+    );
+    cobaltArmorParts.push(
+      buildRoundedBox(0.084 * s, 0.072 * s, 0.016 * s, 0.006 * s, V(0, 0.220, 0.140), beltW, -0.10, 0, 0),
+    );
+    goldParts.push(
+      buildRoundedBox(0.090 * s, 0.015 * s, 0.018 * s, 0.004 * s, V(0, 0.186, 0.144), beltW, -0.10, 0, 0),
+    );
+    for (const side of [-1, 1] as const) {
+      cobaltArmorParts.push(
+        buildRoundedBox(0.020 * s, 0.076 * s, 0.088 * s, 0.006 * s, V(side * 0.148, 0.218, 0.010), beltW, 0, 0, side * 0.14),
+      );
+      goldParts.push(
+        buildRoundedBox(0.022 * s, 0.014 * s, 0.094 * s, 0.004 * s, V(side * 0.153, 0.182, 0.010), beltW, 0, 0, side * 0.14),
+      );
+    }
+  }
 
   for (const side of [-1, 1] as const) {
     const legBone = side < 0 ? idx.Hind_Leg_L : idx.Hind_Leg_R;
@@ -1807,19 +2166,28 @@ export function buildChameleonStage(cfg: ChameleonStageConfig) {
     );
 
     if (cfg.bootsTier >= 1) {
-      const cuffTop = cfg.bootsTier >= 3 ? 0.108 : 0.088;
+      const cuffTop = isUltimate ? 0.142 : cfg.bootsTier >= 3 ? 0.108 : 0.088;
       cobaltArmorParts.push(
         loftS(
           [
-            { center: V(side * 0.108, cuffTop, 0.017), rx: 0.049, ry: 0.048, weights: footWeights },
-            { center: V(side * 0.108, 0.046, 0.020), rx: 0.049, ry: 0.049, weights: footWeights },
+            { center: V(side * 0.108, cuffTop, 0.017), rx: isUltimate ? 0.054 : 0.049, ry: isUltimate ? 0.052 : 0.048, weights: footWeights },
+            { center: V(side * 0.108, 0.046, 0.020), rx: isUltimate ? 0.053 : 0.049, ry: isUltimate ? 0.053 : 0.049, weights: footWeights },
           ],
-          { radialSegments: 16, capStart: true, capEnd: true },
+          { radialSegments: 18, capStart: true, capEnd: true },
         ),
       );
       goldParts.push(
-        buildSkinnedTorusRing(0.0495 * s, 0.0058 * s, V(side * 0.108, cuffTop, 0.017), Math.PI * 0.5, 0, footWeights, 0.96),
+        buildSkinnedTorusRing((isUltimate ? 0.055 : 0.0495) * s, (isUltimate ? 0.0075 : 0.0058) * s, V(side * 0.108, cuffTop, 0.017), Math.PI * 0.5, 0, footWeights, 0.96),
       );
+      if (isUltimate) {
+        goldParts.push(
+          buildRoundedBox(0.044 * s, 0.038 * s, 0.018 * s, 0.005 * s, V(side * 0.108, cuffTop + 0.006, 0.068), footWeights, -0.18, 0, Math.PI * 0.25),
+          buildRoundedBox(0.058 * s, 0.014 * s, 0.026 * s, 0.005 * s, V(side * 0.108, 0.042, 0.068), footWeights),
+        );
+        holoGlowParts.push(
+          buildDiamondSpark(V(side * 0.108, cuffTop + 0.006, 0.080), 0.010 * s, 0.016 * s, footWeights),
+        );
+      }
     }
 
     for (const [dx, dz] of [
@@ -1936,7 +2304,7 @@ export function buildChameleonStage(cfg: ChameleonStageConfig) {
   }
 
   if (cfg.wingTier > 0 && matCrystalWing) {
-    const bladeCount = cfg.wingTier === 1 ? 3 : cfg.wingTier === 2 ? 5 : 6;
+    const bladeCount = cfg.wingTier === 1 ? 3 : cfg.wingTier === 2 ? 5 : 7;
     const span = cfg.wingSpanLocal;
     for (const side of [-1, 1] as const) {
       const bRoot = side < 0 ? idx.Wing_Root_L : idx.Wing_Root_R;
@@ -1944,8 +2312,12 @@ export function buildChameleonStage(cfg: ChameleonStageConfig) {
       const bTip = side < 0 ? idx.Wing_Tip_L : idx.Wing_Tip_R;
 
       const rootPos = V(side * 0.115, 0.450, -0.175);
-      const midPos = V(side * (0.115 + span * 0.52), 0.560 + cfg.wingTier * 0.04, -0.215);
-      const tipPos = V(side * (0.115 + span), 0.675 + cfg.wingTier * 0.07, -0.245);
+      const midPos = isUltimate
+        ? V(side * (0.115 + span * 0.48), 0.720, -0.228)
+        : V(side * (0.115 + span * 0.52), 0.560 + cfg.wingTier * 0.04, -0.215);
+      const tipPos = isUltimate
+        ? V(side * (0.115 + span * 0.86), 1.025, -0.268)
+        : V(side * (0.115 + span), 0.675 + cfg.wingTier * 0.07, -0.245);
 
       const sparW = (u: number): BoneWeightSample[] => {
         if (u < 0.45) return [{ boneIndex: bRoot, weight: 1 - u / 0.45 }, { boneIndex: bMid, weight: u / 0.45 }];
@@ -1977,14 +2349,41 @@ export function buildChameleonStage(cfg: ChameleonStageConfig) {
       for (let b = 0; b < bladeCount; b++) {
         const frac = b / (bladeCount - 1);
         const anchor = rootPos.clone().lerp(midPos, THREE.MathUtils.lerp(0.28, 0.92, 1 - frac * 0.72));
-        const outX = side * THREE.MathUtils.lerp(span * 1.15, span * 0.48, frac);
-        const outY = THREE.MathUtils.lerp(0.36 + cfg.wingTier * 0.05, -0.02, Math.pow(frac, 1.1));
+        const outX = isUltimate
+          ? side * THREE.MathUtils.lerp(span * 0.92, span * 0.42, frac)
+          : side * THREE.MathUtils.lerp(span * 1.15, span * 0.48, frac);
+        const outY = isUltimate
+          ? THREE.MathUtils.lerp(0.68, 0.06, Math.pow(frac, 1.05))
+          : THREE.MathUtils.lerp(0.36 + cfg.wingTier * 0.05, -0.02, Math.pow(frac, 1.1));
         const outZ = THREE.MathUtils.lerp(-0.10, -0.06, frac);
         const bladeTip = rootPos.clone().add(V(outX, outY, outZ));
-        const bWidth = THREE.MathUtils.lerp(0.058, 0.036, frac) * (1 + cfg.wingTier * 0.14) * s;
-        const bThick = 0.014 * s;
+        const bWidth = THREE.MathUtils.lerp(0.058, 0.036, frac) * (isUltimate ? 1.54 : 1 + cfg.wingTier * 0.14) * s;
+        const bThick = (isUltimate ? 0.018 : 0.014) * s;
         const bw = sparW(THREE.MathUtils.clamp(1 - frac * 0.68, 0.15, 0.95));
         crystalWingParts.push(buildCrystalWingBlade(anchor, bladeTip, bWidth, bThick, new THREE.Vector3(0, 0.2, 1), bw));
+      }
+
+      if (isUltimate) {
+        const arcCurve = new THREE.CatmullRomCurve3([
+          V(side * 0.14, 0.46, -0.19),
+          V(side * 0.48, 0.72, -0.25),
+          V(side * 0.78, 1.08, -0.28),
+          V(side * 0.56, 1.24, -0.21),
+          V(side * 0.24, 1.14, -0.12),
+        ]);
+        plasmaRibbonParts.push(
+          buildEnergyRibbon(arcCurve, 0.072 * s, 32, () => [{ boneIndex: bMid, weight: 0.65 }, { boneIndex: bTip, weight: 0.35 }], new THREE.Vector3(0, 0, 1)),
+        );
+        for (const [sx, sy, sz, szR, shH] of [
+          [0.74, 1.06, -0.26, 0.022, 0.058],
+          [0.82, 0.88, -0.24, 0.018, 0.048],
+          [0.68, 0.66, -0.22, 0.015, 0.040],
+          [0.58, 1.16, -0.20, 0.014, 0.036],
+        ]) {
+          crystalWingParts.push(
+            buildDiamondSpark(V(side * sx, sy, sz), szR * s, shH * s, [{ boneIndex: bTip, weight: 0.72 }, { boneIndex: bMid, weight: 0.28 }], 0.15, side * 0.35, -side * 0.48),
+          );
+        }
       }
     }
   }
@@ -1994,21 +2393,125 @@ export function buildChameleonStage(cfg: ChameleonStageConfig) {
       { boneIndex: idx.Spine_02, weight: 0.72 },
       { boneIndex: idx.Neck, weight: 0.28 },
     ];
+    const haloCenter = isUltimate ? V(0, 0.68, -0.26) : V(0, 0.62, -0.24);
     const haloConfigs =
       cfg.haloCount === 1
-        ? [{ center: V(0, 0.62, -0.24), rad: 0.39 * s, tube: 0.0065 * s, rx: -0.12, ry: 0.0, rz: 0.0, nodes: 3 }]
+        ? [{ center: haloCenter, rad: 0.39 * s, tube: 0.0065 * s, rx: -0.12, ry: 0.0, rz: 0.0, nodes: 3, isGold: false }]
         : [
-            { center: V(0, 0.62, -0.24), rad: 0.45 * s, tube: 0.0065 * s, rx: -0.14, ry: 0.22, rz: 0.14, nodes: 4 },
-            { center: V(0, 0.62, -0.24), rad: 0.40 * s, tube: 0.0058 * s, rx: 0.14, ry: -0.24, rz: -0.16, nodes: 3 },
+            { center: haloCenter, rad: 0.56 * s, tube: 0.009 * s, rx: -0.06, ry: 0.0, rz: 0.0, nodes: 6, isGold: false },
+            { center: haloCenter, rad: 0.49 * s, tube: 0.0075 * s, rx: -0.16, ry: 0.24, rz: 0.16, nodes: 4, isGold: true },
+            { center: haloCenter, rad: 0.43 * s, tube: 0.0068 * s, rx: 0.16, ry: -0.26, rz: -0.18, nodes: 4, isGold: false },
           ];
     for (const hc of haloConfigs) {
-      holoGlowParts.push(buildSkinnedTorusRing(hc.rad, hc.tube, hc.center, hc.rx, hc.ry, haloWeights, 1.0, Math.PI * 2, hc.rz));
+      (hc.isGold && matGoldGlow ? goldGlowParts : holoGlowParts).push(
+        buildSkinnedTorusRing(hc.rad, hc.tube, hc.center, hc.rx, hc.ry, haloWeights, 1.0, Math.PI * 2, hc.rz),
+      );
       const eul = new THREE.Euler(hc.rx, hc.ry, hc.rz);
       for (let n = 0; n < hc.nodes; n++) {
         const ang = (n / hc.nodes) * Math.PI * 2 + 0.4;
         const p = new THREE.Vector3(Math.cos(ang) * hc.rad, Math.sin(ang) * hc.rad, 0).applyEuler(eul).add(hc.center);
-        goldParts.push(buildCenteredEllipsoid(p, [0.015 * s, 0.015 * s, 0.015 * s], 8, 8, haloWeights));
+        if (isUltimate) {
+          (hc.isGold ? holoGlowParts : goldGlowParts).push(
+            buildDiamondSpark(p, 0.018 * s, 0.032 * s, haloWeights, hc.rx, hc.ry, ang),
+          );
+        } else {
+          goldParts.push(buildCenteredEllipsoid(p, [0.015 * s, 0.015 * s, 0.015 * s], 8, 8, haloWeights));
+        }
       }
+    }
+
+    if (isUltimate && matHaloDisc) {
+      const discGeo = new THREE.CircleGeometry(0.58 * s, 64);
+      discGeo.translate(haloCenter.x, haloCenter.y, haloCenter.z - 0.02 * s);
+      haloDiscParts.push(skinStaticGeometry(discGeo, haloWeights));
+    }
+  }
+
+  if (isUltimate) {
+    const groundW: BoneWeightSample[] = [
+      { boneIndex: idx.Root, weight: 0.84 },
+      { boneIndex: idx.Pelvis, weight: 0.16 },
+    ];
+    if (matArcaneGround) {
+      const circleGeo = new THREE.CircleGeometry(0.58 * s, 72);
+      circleGeo.rotateX(-Math.PI / 2);
+      circleGeo.translate(0, 0.024 * s, 0.01 * s);
+      arcaneGroundParts.push(skinStaticGeometry(circleGeo, groundW));
+    }
+    holoGlowParts.push(
+      buildSkinnedTorusRing(0.54 * s, 0.008 * s, V(0, 0.028, 0.01), Math.PI / 2, 0, groundW, 1.0),
+    );
+    goldGlowParts.push(
+      buildSkinnedTorusRing(0.49 * s, 0.006 * s, V(0, 0.034, 0.01), Math.PI / 2, 0, groundW, 1.0),
+    );
+
+    for (let i = 0; i < 10; i++) {
+      const a = (i / 10) * Math.PI * 2 + 0.25;
+      const rad = i % 2 === 0 ? 0.50 : 0.42;
+      const py = 0.08 + (i % 4) * 0.11;
+      const spPos = V(Math.cos(a) * rad, py, Math.sin(a) * rad - 0.02);
+      (i % 2 === 0 ? holoGlowParts : goldGlowParts).push(
+        buildDiamondSpark(spPos, (i % 2 === 0 ? 0.016 : 0.013) * s, (i % 2 === 0 ? 0.034 : 0.026) * s, groundW, 0.15, a, 0),
+      );
+    }
+
+    const ribbonDefs: Array<{ pts: Array<[number, number, number]>; w: number; axis: [number, number, number] }> = [
+      {
+        pts: [
+          [-0.42, 0.08, 0.20],
+          [-0.50, 0.26, -0.04],
+          [-0.32, 0.50, -0.34],
+          [0.08, 0.72, -0.38],
+          [0.44, 0.90, -0.18],
+          [0.34, 1.08, 0.06],
+        ],
+        w: 0.068,
+        axis: [0, 0.4, 1],
+      },
+      {
+        pts: [
+          [0.46, 0.10, 0.16],
+          [0.52, 0.30, -0.12],
+          [0.24, 0.52, -0.44],
+          [-0.22, 0.68, -0.38],
+          [-0.48, 0.88, -0.12],
+          [-0.32, 1.10, 0.08],
+        ],
+        w: 0.064,
+        axis: [0, 0.4, 1],
+      },
+      {
+        pts: [
+          [-0.38, 0.18, -0.28],
+          [-0.44, 0.38, -0.44],
+          [-0.14, 0.62, -0.46],
+          [0.28, 0.76, -0.38],
+          [0.52, 0.54, -0.14],
+          [0.42, 0.26, 0.16],
+        ],
+        w: 0.056,
+        axis: [0, 1, 0.3],
+      },
+    ];
+    for (const rd of ribbonDefs) {
+      const c = new THREE.CatmullRomCurve3(rd.pts.map(([x, y, z]) => V(x, y, z)));
+      plasmaRibbonParts.push(
+        buildEnergyRibbon(c, rd.w * s, 40, bodySpineWeights, new THREE.Vector3(...rd.axis)),
+      );
+    }
+
+    for (const [fx, fy, fz, rad, h, isGold] of [
+      [-0.46, 0.58, 0.14, 0.018, 0.036, true],
+      [0.48, 0.66, 0.10, 0.018, 0.036, false],
+      [-0.38, 0.86, 0.18, 0.015, 0.030, false],
+      [0.36, 0.94, 0.14, 0.015, 0.030, true],
+      [0.02, 0.36, -0.50, 0.018, 0.036, false],
+      [-0.16, 0.44, -0.46, 0.014, 0.028, true],
+      [0.16, 0.48, -0.44, 0.014, 0.028, false],
+    ] as Array<[number, number, number, number, number, boolean]>) {
+      (isGold ? goldGlowParts : holoGlowParts).push(
+        buildDiamondSpark(V(fx, fy, fz), rad * s, h * s, [{ boneIndex: idx.Spine_02, weight: 0.68 }, { boneIndex: idx.Pelvis, weight: 0.32 }], 0.2, 0.5, 0.15),
+      );
     }
   }
 
@@ -2150,6 +2653,10 @@ export function buildChameleonStage(cfg: ChameleonStageConfig) {
   attachMesh('Chameleon_Science_Tablet_Face_Mesh', tabletFaceParts, matTabletScreen);
   attachMesh('Chameleon_Holo_Glow_Mesh', holoGlowParts, matHoloGlow);
   attachMesh('Chameleon_Holo_Beam_Mesh', holoBeamParts, matHoloBeam);
+  attachMesh('Chameleon_Gold_Glow_Mesh', goldGlowParts, matGoldGlow);
+  attachMesh('Chameleon_Plasma_Ribbons_Mesh', plasmaRibbonParts, matPlasmaRibbon);
+  attachMesh('Chameleon_Arcane_Ground_Mesh', arcaneGroundParts, matArcaneGround);
+  attachMesh('Chameleon_Halo_Disc_Mesh', haloDiscParts, matHaloDisc);
 
   const pelvisBase = worldPos.Pelvis.clone();
   const qTrack = (boneName: ChameleonBoneName, times: number[], eulerXYZ: Array<[number, number, number]>) => {

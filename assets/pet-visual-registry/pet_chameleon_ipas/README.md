@@ -19,3 +19,8 @@
 - `bunglon-sains-starter-lv1-r2`: Refined Stage 1 Starter Lv. 1–2 (`6.81 MB`, `0.6444m W × 0.9545m H × 0.7372m D`, SHA-256 `ee67db9847c1ef050fa84cd26f08d9b75976154a3dc4028c262102f762a81cdb`). Preserved immutable (`73f3f5a`).
 - `bunglon-sains-starter-lv1-r3`: Seamless pelvis-anchored tail root emerging through tailored shorts collar & arched lab-coat back vent (`6.98 MB`, `0.6444m W × 0.9545m H × 0.7053m D`, `minY = 0.0018m`, `101,635` verts / `36,544` tris, SHA-256 `ca8c233fe00a3ea3af11660a8679aed3b638ab9c53e69545d86244469382ef81`). Approved by owner (`c773c1d` / `d85d001`).
 - `bunglon-sains-evolution-lv1-15-r1`: Complete 6-stage real-scale evolution suite Lv. 1–15 (`0.64×0.98×0.71m` Starter → `4.43×2.60×1.74m` Ultimate, 6/6 distinct SHA-256 GLBs, monotonic growth verified, 21 joints, 10 animation clips, Blink morph target, `3000×720` evolution sheet). Awaiting owner approval. Physical Android runtime testing has not yet been performed.
+
+## Evolution Suite Lv. 1–15 `r2` (Ultimate Upgrade)
+- Folder: `revisions/bunglon-sains-evolution-lv1-15-r2/`
+- Ultimate Lv. 15 rebuilt (`4.9051 × 3.7414 × 3.3408 m`, `16.40 MB`, `84,652` tris, SHA-256 `f542f410d72b0364e74ac52875a708799d83f9feb65d7566f0e50f16a12f5202`) — towering scale (+86.4% taller than Mythic), grand royal scholar coat-cape, curved winged cobalt-gold pauldrons, 3-pronged diadem crown, arcane ground circle, triple halo + aura disc, cyan plasma energy ribbons, wing arcs & floating crystal shards, larger 3D atom hologram.
+- Lv. 1–14 GLBs preserved byte-for-byte from `revisions/bunglon-sains-evolution-lv1-15-r1/` (commit `aade086`).

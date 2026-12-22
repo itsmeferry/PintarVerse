@@ -1690,3 +1690,341 @@ export function bakeHologramScienceTabletTextures(
     roughnessMap: finalizeTexture(roughC, false),
   };
 }
+
+/**
+ * Bakes royal Ultimate scholar trench-coat textures with ornate cobalt-gold borders,
+ * geometric diamond filigree, and glowing cyan science-circuit runes.
+ */
+export function bakeUltimateRoyalCoatTextures(size = 512): PbrTextureSet {
+  const [albedoC, aCtx] = makeCanvas(size);
+  const [emissiveC, eCtx] = makeCanvas(size);
+  const [roughC, rCtx] = makeCanvas(size);
+  const height = new Float32Array(size * size);
+
+  const grad = aCtx.createLinearGradient(0, 0, 0, size);
+  grad.addColorStop(0.0, '#FFFFFF');
+  grad.addColorStop(0.58, '#F8FAFC');
+  grad.addColorStop(0.84, '#E0F2FE');
+  grad.addColorStop(1.0, '#DBEAFE');
+  aCtx.fillStyle = grad;
+  aCtx.fillRect(0, 0, size, size);
+
+  eCtx.fillStyle = '#000000';
+  eCtx.fillRect(0, 0, size, size);
+
+  for (let i = 1; i < 8; i++) {
+    const px = (i / 8) * size;
+    aCtx.strokeStyle = 'rgba(29, 78, 216, 0.14)';
+    aCtx.lineWidth = Math.max(1.5, size * 0.004);
+    aCtx.beginPath();
+    aCtx.moveTo(px, 0);
+    aCtx.lineTo(px, size);
+    aCtx.stroke();
+  }
+
+  // Deep royal-cobalt lower band
+  aCtx.fillStyle = '#1E3A8A';
+  aCtx.fillRect(0, size * 0.84, size, size * 0.16);
+
+  // Radiant cyan circuit band running inside cobalt hem
+  aCtx.fillStyle = '#06B6D4';
+  aCtx.fillRect(0, size * 0.895, size, size * 0.036);
+  eCtx.fillStyle = '#22D3EE';
+  eCtx.fillRect(0, size * 0.895, size, size * 0.036);
+
+  // Gleaming metallic gold upper & lower hem trims
+  const goldGrad = aCtx.createLinearGradient(0, size * 0.80, 0, size * 0.99);
+  goldGrad.addColorStop(0.0, '#FEF08A');
+  goldGrad.addColorStop(0.35, '#F59E0B');
+  goldGrad.addColorStop(0.75, '#D97706');
+  goldGrad.addColorStop(1.0, '#FDE047');
+  aCtx.fillStyle = goldGrad;
+  aCtx.fillRect(0, size * 0.808, size, size * 0.034);
+  aCtx.fillRect(0, size * 0.962, size, size * 0.038);
+
+  // Ornate gold & glowing cyan diamond filigree motifs along coat skirt
+  const motifs = 8;
+  for (let i = 0; i < motifs; i++) {
+    const cx = ((i + 0.5) / motifs) * size;
+    const cy = size * 0.72;
+    const dw = size * 0.034;
+    const dh = size * 0.056;
+
+    aCtx.strokeStyle = '#F59E0B';
+    aCtx.lineWidth = size * 0.009;
+    aCtx.beginPath();
+    aCtx.moveTo(cx, cy - dh);
+    aCtx.lineTo(cx + dw, cy);
+    aCtx.lineTo(cx, cy + dh);
+    aCtx.lineTo(cx - dw, cy);
+    aCtx.closePath();
+    aCtx.stroke();
+
+    aCtx.fillStyle = '#38BDF8';
+    aCtx.beginPath();
+    aCtx.moveTo(cx, cy - dh * 0.52);
+    aCtx.lineTo(cx + dw * 0.52, cy);
+    aCtx.lineTo(cx, cy + dh * 0.52);
+    aCtx.lineTo(cx - dw * 0.52, cy);
+    aCtx.closePath();
+    aCtx.fill();
+
+    eCtx.fillStyle = '#67E8F9';
+    eCtx.beginPath();
+    eCtx.moveTo(cx, cy - dh * 0.52);
+    eCtx.lineTo(cx + dw * 0.52, cy);
+    eCtx.lineTo(cx, cy + dh * 0.52);
+    eCtx.lineTo(cx - dw * 0.52, cy);
+    eCtx.closePath();
+    eCtx.fill();
+
+    aCtx.strokeStyle = 'rgba(14, 165, 233, 0.52)';
+    aCtx.lineWidth = size * 0.005;
+    aCtx.beginPath();
+    aCtx.moveTo(cx, cy - dh - size * 0.01);
+    aCtx.lineTo(cx, cy - dh - size * 0.13);
+    aCtx.stroke();
+
+    eCtx.strokeStyle = '#0EA5E9';
+    eCtx.lineWidth = size * 0.004;
+    eCtx.beginPath();
+    eCtx.moveTo(cx, cy - dh - size * 0.01);
+    eCtx.lineTo(cx, cy - dh - size * 0.11);
+    eCtx.stroke();
+  }
+
+  // Vertical ornate royal-cobalt & gold front lapel borders
+  const bW = size * 0.055;
+  for (const bx of [0, size - bW]) {
+    aCtx.fillStyle = '#1E3A8A';
+    aCtx.fillRect(bx, 0, bW, size);
+    const gx = bx === 0 ? bW - size * 0.018 : bx;
+    aCtx.fillStyle = '#F59E0B';
+    aCtx.fillRect(gx, 0, size * 0.018, size);
+    const cx = bx === 0 ? size * 0.018 : size - size * 0.028;
+    aCtx.fillStyle = '#38BDF8';
+    aCtx.fillRect(cx, size * 0.06, size * 0.010, size * 0.82);
+    eCtx.fillStyle = '#38BDF8';
+    eCtx.fillRect(cx, size * 0.06, size * 0.010, size * 0.82);
+  }
+
+  rCtx.fillStyle = '#C8C8C8';
+  rCtx.fillRect(0, 0, size, size);
+  rCtx.fillStyle = '#484848';
+  rCtx.fillRect(0, size * 0.808, size, size * 0.034);
+  rCtx.fillRect(0, size * 0.962, size, size * 0.038);
+
+  for (let y = 0; y < size; y++) {
+    const ny = y / size;
+    for (let x = 0; x < size; x++) {
+      const nx = x / size;
+      height[y * size + x] =
+        Math.sin(nx * Math.PI * 38) * 0.026 +
+        Math.cos(ny * Math.PI * 38) * 0.026 +
+        (ny > 0.808 && ny < 0.842 ? 0.14 : 0) +
+        (ny > 0.962 ? 0.14 : 0);
+    }
+  }
+  const normalC = heightfieldToNormalCanvas(height, size, 0.7);
+  return {
+    map: finalizeTexture(albedoC, true),
+    emissiveMap: finalizeTexture(emissiveC, true),
+    normalMap: finalizeTexture(normalC, false),
+    roughnessMap: finalizeTexture(roughC, false),
+  };
+}
+
+/**
+ * Bakes a transparent glowing cyan/gold arcane-science floor circle texture.
+ */
+export function bakeUltimateArcaneCircleTexture(size = 512): PbrTextureSet {
+  const [albedoC, aCtx] = makeCanvas(size);
+  const cx = size * 0.5;
+  const cy = size * 0.5;
+  const rMax = size * 0.47;
+
+  aCtx.clearRect(0, 0, size, size);
+
+  const glow = aCtx.createRadialGradient(cx, cy, rMax * 0.06, cx, cy, rMax * 0.96);
+  glow.addColorStop(0.0, 'rgba(14, 165, 233, 0.08)');
+  glow.addColorStop(0.55, 'rgba(6, 182, 212, 0.24)');
+  glow.addColorStop(0.76, 'rgba(34, 211, 238, 0.52)');
+  glow.addColorStop(0.85, 'rgba(251, 191, 36, 0.62)');
+  glow.addColorStop(0.93, 'rgba(14, 165, 233, 0.22)');
+  glow.addColorStop(1.0, 'rgba(14, 165, 233, 0.0)');
+  aCtx.fillStyle = glow;
+  aCtx.beginPath();
+  aCtx.arc(cx, cy, rMax, 0, Math.PI * 2);
+  aCtx.fill();
+
+  const drawRing = (r: number, lw: number, color: string, dash: number[] = []) => {
+    aCtx.save();
+    aCtx.strokeStyle = color;
+    aCtx.lineWidth = lw;
+    aCtx.setLineDash(dash);
+    aCtx.beginPath();
+    aCtx.arc(cx, cy, r, 0, Math.PI * 2);
+    aCtx.stroke();
+    aCtx.restore();
+  };
+
+  drawRing(rMax * 0.94, size * 0.012, 'rgba(186, 230, 253, 0.95)');
+  drawRing(rMax * 0.87, size * 0.014, 'rgba(252, 211, 77, 0.96)');
+  drawRing(rMax * 0.78, size * 0.008, 'rgba(103, 232, 249, 0.85)', [size * 0.025, size * 0.014]);
+  drawRing(rMax * 0.62, size * 0.009, 'rgba(56, 189, 248, 0.88)');
+  drawRing(rMax * 0.38, size * 0.007, 'rgba(252, 211, 77, 0.75)', [size * 0.016, size * 0.012]);
+
+  for (const rot of [0, Math.PI / 6]) {
+    aCtx.save();
+    aCtx.translate(cx, cy);
+    aCtx.rotate(rot);
+    aCtx.strokeStyle = rot === 0 ? 'rgba(103, 232, 249, 0.72)' : 'rgba(253, 224, 71, 0.58)';
+    aCtx.lineWidth = size * 0.006;
+    aCtx.beginPath();
+    for (let i = 0; i < 6; i++) {
+      const a = (i / 6) * Math.PI * 2;
+      const px = Math.cos(a) * rMax * 0.78;
+      const py = Math.sin(a) * rMax * 0.78;
+      if (i === 0) aCtx.moveTo(px, py);
+      else aCtx.lineTo(px, py);
+    }
+    aCtx.closePath();
+    aCtx.stroke();
+    aCtx.restore();
+  }
+
+  for (let i = 0; i < 24; i++) {
+    const a = (i / 24) * Math.PI * 2;
+    const major = i % 2 === 0;
+    const r0 = rMax * (major ? 0.81 : 0.89);
+    const r1 = rMax * 0.94;
+    aCtx.strokeStyle = major ? 'rgba(254, 240, 138, 0.95)' : 'rgba(125, 211, 252, 0.82)';
+    aCtx.lineWidth = size * (major ? 0.007 : 0.004);
+    aCtx.beginPath();
+    aCtx.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0);
+    aCtx.lineTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1);
+    aCtx.stroke();
+
+    if (i % 4 === 0) {
+      const nx = cx + Math.cos(a) * rMax * 0.87;
+      const ny = cy + Math.sin(a) * rMax * 0.87;
+      const sr = size * 0.018;
+      aCtx.fillStyle = '#FFFFFF';
+      aCtx.beginPath();
+      aCtx.moveTo(nx, ny - sr);
+      aCtx.lineTo(nx + sr * 0.65, ny);
+      aCtx.lineTo(nx, ny + sr);
+      aCtx.lineTo(nx - sr * 0.65, ny);
+      aCtx.closePath();
+      aCtx.fill();
+    }
+  }
+
+  const map = finalizeTexture(albedoC, true);
+  map.wrapS = THREE.ClampToEdgeWrapping;
+  map.wrapT = THREE.ClampToEdgeWrapping;
+  return { map, emissiveMap: map, normalMap: map, roughnessMap: map };
+}
+
+/**
+ * Bakes a soft luminous celestial cyan-gold aura disc texture for behind Ultimate's shoulders.
+ */
+export function bakeUltimateHaloDiscTexture(size = 512): PbrTextureSet {
+  const [albedoC, aCtx] = makeCanvas(size);
+  const cx = size * 0.5;
+  const cy = size * 0.5;
+  const rMax = size * 0.48;
+
+  aCtx.clearRect(0, 0, size, size);
+
+  const radGrad = aCtx.createRadialGradient(cx, cy, rMax * 0.04, cx, cy, rMax);
+  radGrad.addColorStop(0.0, 'rgba(224, 242, 254, 0.34)');
+  radGrad.addColorStop(0.42, 'rgba(103, 232, 249, 0.22)');
+  radGrad.addColorStop(0.72, 'rgba(14, 165, 233, 0.14)');
+  radGrad.addColorStop(0.86, 'rgba(251, 191, 36, 0.24)');
+  radGrad.addColorStop(0.95, 'rgba(56, 189, 248, 0.06)');
+  radGrad.addColorStop(1.0, 'rgba(56, 189, 248, 0.0)');
+  aCtx.fillStyle = radGrad;
+  aCtx.beginPath();
+  aCtx.arc(cx, cy, rMax, 0, Math.PI * 2);
+  aCtx.fill();
+
+  aCtx.strokeStyle = 'rgba(224, 242, 254, 0.85)';
+  aCtx.lineWidth = size * 0.008;
+  aCtx.beginPath();
+  aCtx.arc(cx, cy, rMax * 0.88, 0, Math.PI * 2);
+  aCtx.stroke();
+
+  aCtx.save();
+  aCtx.strokeStyle = 'rgba(252, 211, 77, 0.82)';
+  aCtx.lineWidth = size * 0.007;
+  aCtx.setLineDash([size * 0.032, size * 0.016]);
+  aCtx.beginPath();
+  aCtx.arc(cx, cy, rMax * 0.78, 0, Math.PI * 2);
+  aCtx.stroke();
+  aCtx.restore();
+
+  for (let i = 0; i < 16; i++) {
+    const a = (i / 16) * Math.PI * 2;
+    const major = i % 2 === 0;
+    const r0 = rMax * (major ? 0.62 : 0.74);
+    const r1 = rMax * (major ? 0.96 : 0.88);
+    aCtx.strokeStyle = major ? 'rgba(254, 249, 195, 0.82)' : 'rgba(125, 211, 252, 0.58)';
+    aCtx.lineWidth = size * (major ? 0.006 : 0.004);
+    aCtx.beginPath();
+    aCtx.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0);
+    aCtx.lineTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1);
+    aCtx.stroke();
+  }
+
+  for (const rot of [0, Math.PI / 3, -Math.PI / 3]) {
+    aCtx.save();
+    aCtx.translate(cx, cy);
+    aCtx.rotate(rot);
+    aCtx.strokeStyle = 'rgba(186, 230, 253, 0.48)';
+    aCtx.lineWidth = size * 0.005;
+    aCtx.beginPath();
+    aCtx.ellipse(0, 0, rMax * 0.72, rMax * 0.28, 0, 0, Math.PI * 2);
+    aCtx.stroke();
+    aCtx.restore();
+  }
+
+  const map = finalizeTexture(albedoC, true);
+  map.wrapS = THREE.ClampToEdgeWrapping;
+  map.wrapT = THREE.ClampToEdgeWrapping;
+  return { map, emissiveMap: map, normalMap: map, roughnessMap: map };
+}
+
+/**
+ * Bakes a glowing white-cyan-aqua plasma energy ribbon texture with smooth soft alpha falloff.
+ */
+export function bakePlasmaRibbonTexture(size = 256): PbrTextureSet {
+  const [albedoC, aCtx] = makeCanvas(size);
+  aCtx.clearRect(0, 0, size, size);
+
+  const img = aCtx.createImageData(size, size);
+  for (let y = 0; y < size; y++) {
+    const v = y / (size - 1);
+    const across = Math.max(0, 1 - Math.abs(v * 2 - 1));
+    const core = Math.pow(across, 3.2);
+    const halo = Math.pow(across, 1.15);
+    for (let x = 0; x < size; x++) {
+      const u = x / (size - 1);
+      const along = Math.pow(Math.sin(u * Math.PI), 0.72);
+      const shimmer = 0.85 + 0.15 * Math.sin(u * Math.PI * 12 + v * 6);
+      const alpha = Math.min(1, halo * along * shimmer * 0.96);
+
+      const idx = (y * size + x) * 4;
+      img.data[idx] = Math.min(255, Math.round(6 + core * 185));
+      img.data[idx + 1] = Math.min(255, Math.round(182 + core * 73));
+      img.data[idx + 2] = Math.min(255, Math.round(245 + core * 10));
+      img.data[idx + 3] = Math.round(alpha * 245);
+    }
+  }
+  aCtx.putImageData(img, 0, 0);
+
+  const map = finalizeTexture(albedoC, true);
+  map.wrapS = THREE.ClampToEdgeWrapping;
+  map.wrapT = THREE.ClampToEdgeWrapping;
+  return { map, emissiveMap: map, normalMap: map, roughnessMap: map };
+}

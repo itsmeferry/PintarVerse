@@ -1,0 +1,863 @@
+{
+  "validatedAt": "2026-12-22T05:58:33.778Z",
+  "revision": "bunglon-sains-evolution-lv1-15-r2",
+  "renderer": "Three.js r187 GLTFLoader + RoomEnvironment + ACESFilmicToneMapping (Playwright Chromium WebGL2)",
+  "rebuiltStages": [
+    "ultimate"
+  ],
+  "preservedStagesFromR1": [
+    "starter",
+    "youngling",
+    "awakened",
+    "ascendant",
+    "mythic"
+  ],
+  "distinctSha256Count": 6,
+  "monotonicGrowthVerified": true,
+  "stageMetrics": [
+    {
+      "level": 1,
+      "key": "starter",
+      "glb": "bunglon-sains-starter-lv1.glb",
+      "boundsSize": [
+        0.6444,
+        0.9774,
+        0.7053
+      ],
+      "boundsMinY": 0.0018,
+      "boundsMaxY": 0.9792
+    },
+    {
+      "level": 3,
+      "key": "youngling",
+      "glb": "bunglon-sains-youngling-lv3.glb",
+      "boundsSize": [
+        0.7787,
+        1.1549,
+        0.8121
+      ],
+      "boundsMinY": 0.0021,
+      "boundsMaxY": 1.157
+    },
+    {
+      "level": 5,
+      "key": "awakened",
+      "glb": "bunglon-sains-awakened-lv5.glb",
+      "boundsSize": [
+        0.919,
+        1.3612,
+        0.9465
+      ],
+      "boundsMinY": 0.0024,
+      "boundsMaxY": 1.3636
+    },
+    {
+      "level": 8,
+      "key": "ascendant",
+      "glb": "bunglon-sains-ascendant-lv8.glb",
+      "boundsSize": [
+        1.9239,
+        1.6296,
+        1.1538
+      ],
+      "boundsMinY": 0.0028,
+      "boundsMaxY": 1.6324
+    },
+    {
+      "level": 11,
+      "key": "mythic",
+      "glb": "bunglon-sains-mythic-lv11.glb",
+      "boundsSize": [
+        3.0338,
+        2.0076,
+        1.3969
+      ],
+      "boundsMinY": 0.0034,
+      "boundsMaxY": 2.0109
+    },
+    {
+      "level": 15,
+      "key": "ultimate",
+      "glb": "bunglon-sains-ultimate-lv15.glb",
+      "boundsSize": [
+        4.9051,
+        3.7414,
+        3.3408
+      ],
+      "boundsMinY": 0.0053,
+      "boundsMaxY": 3.7467
+    }
+  ],
+  "glbs": [
+    {
+      "level": 1,
+      "key": "starter",
+      "file": "bunglon-sains-starter-lv1.glb",
+      "bytes": 7610476,
+      "sha256": "0d00619f23dd8c5752396d37542a4bdc9b2c6b610e29b01455d359969bec2776",
+      "meshes": 18,
+      "materials": 17,
+      "textures": 21,
+      "joints": 21,
+      "vertices": 105451,
+      "triangles": 37816,
+      "multiBoneRatio": 0.6399,
+      "morphDeltaMax": 0.8328,
+      "animations": [
+        "Idle_Grounded",
+        "Blink",
+        "Head_Look",
+        "Tail_Sway",
+        "Wing_Flap_Grounded",
+        "Wing_Fold",
+        "Happy_Reaction",
+        "Feeding_Reaction",
+        "Walk",
+        "Evolution_Flourish"
+      ],
+      "bounds": {
+        "min": [
+          -0.3202,
+          0.0018,
+          -0.4573
+        ],
+        "max": [
+          0.3241,
+          0.9792,
+          0.248
+        ],
+        "size": [
+          0.6444,
+          0.9774,
+          0.7053
+        ]
+      }
+    },
+    {
+      "level": 3,
+      "key": "youngling",
+      "file": "bunglon-sains-youngling-lv3.glb",
+      "bytes": 8242636,
+      "sha256": "c397e2fcb956de6489949e51db04faa352fbc97523b15f876d5cf0f45671eeed",
+      "meshes": 20,
+      "materials": 19,
+      "textures": 21,
+      "joints": 21,
+      "vertices": 116592,
+      "triangles": 41684,
+      "multiBoneRatio": 0.6744,
+      "morphDeltaMax": 0.9577,
+      "animations": [
+        "Idle_Grounded",
+        "Blink",
+        "Head_Look",
+        "Tail_Sway",
+        "Wing_Flap_Grounded",
+        "Wing_Fold",
+        "Happy_Reaction",
+        "Feeding_Reaction",
+        "Walk",
+        "Evolution_Flourish"
+      ],
+      "bounds": {
+        "min": [
+          -0.3683,
+          0.0021,
+          -0.5269
+        ],
+        "max": [
+          0.4104,
+          1.157,
+          0.2852
+        ],
+        "size": [
+          0.7787,
+          1.1549,
+          0.8121
+        ]
+      }
+    },
+    {
+      "level": 5,
+      "key": "awakened",
+      "file": "bunglon-sains-awakened-lv5.glb",
+      "bytes": 9748676,
+      "sha256": "a85699ca60434cb2aea575fd7a49e05f2b5456bd5de57d0d60c481959d36999e",
+      "meshes": 22,
+      "materials": 21,
+      "textures": 24,
+      "joints": 21,
+      "vertices": 140933,
+      "triangles": 49634,
+      "multiBoneRatio": 0.6366,
+      "morphDeltaMax": 1.0992,
+      "animations": [
+        "Idle_Grounded",
+        "Blink",
+        "Head_Look",
+        "Tail_Sway",
+        "Wing_Flap_Grounded",
+        "Wing_Fold",
+        "Happy_Reaction",
+        "Feeding_Reaction",
+        "Walk",
+        "Evolution_Flourish"
+      ],
+      "bounds": {
+        "min": [
+          -0.4236,
+          0.0024,
+          -0.606
+        ],
+        "max": [
+          0.4955,
+          1.3636,
+          0.3405
+        ],
+        "size": [
+          0.919,
+          1.3612,
+          0.9465
+        ]
+      }
+    },
+    {
+      "level": 8,
+      "key": "ascendant",
+      "file": "bunglon-sains-ascendant-lv8.glb",
+      "bytes": 10448376,
+      "sha256": "d4f380c65b68dcb33c94a44cb04e330134858b516fb53b1cff892d858266e81c",
+      "meshes": 23,
+      "materials": 22,
+      "textures": 26,
+      "joints": 21,
+      "vertices": 148561,
+      "triangles": 52176,
+      "multiBoneRatio": 0.6553,
+      "morphDeltaMax": 1.2825,
+      "animations": [
+        "Idle_Grounded",
+        "Blink",
+        "Head_Look",
+        "Tail_Sway",
+        "Wing_Flap_Grounded",
+        "Wing_Fold",
+        "Happy_Reaction",
+        "Feeding_Reaction",
+        "Walk",
+        "Evolution_Flourish"
+      ],
+      "bounds": {
+        "min": [
+          -0.9619,
+          0.0028,
+          -0.7084
+        ],
+        "max": [
+          0.9619,
+          1.6324,
+          0.4455
+        ],
+        "size": [
+          1.9239,
+          1.6296,
+          1.1538
+        ]
+      }
+    },
+    {
+      "level": 11,
+      "key": "mythic",
+      "file": "bunglon-sains-mythic-lv11.glb",
+      "bytes": 11344260,
+      "sha256": "cd0de83eead5af71b67c69c4fdc226230248d3af03b22ef2a3a2a929b3e3beaa",
+      "meshes": 23,
+      "materials": 22,
+      "textures": 26,
+      "joints": 21,
+      "vertices": 164581,
+      "triangles": 57516,
+      "multiBoneRatio": 0.6888,
+      "morphDeltaMax": 1.5406,
+      "animations": [
+        "Idle_Grounded",
+        "Blink",
+        "Head_Look",
+        "Tail_Sway",
+        "Wing_Flap_Grounded",
+        "Wing_Fold",
+        "Happy_Reaction",
+        "Feeding_Reaction",
+        "Walk",
+        "Evolution_Flourish"
+      ],
+      "bounds": {
+        "min": [
+          -1.5169,
+          0.0034,
+          -0.8526
+        ],
+        "max": [
+          1.5169,
+          2.0109,
+          0.5444
+        ],
+        "size": [
+          3.0338,
+          2.0076,
+          1.3969
+        ]
+      }
+    },
+    {
+      "level": 15,
+      "key": "ultimate",
+      "file": "bunglon-sains-ultimate-lv15.glb",
+      "bytes": 16401688,
+      "sha256": "f542f410d72b0364e74ac52875a708799d83f9feb65d7566f0e50f16a12f5202",
+      "meshes": 27,
+      "materials": 26,
+      "textures": 27,
+      "joints": 21,
+      "vertices": 245721,
+      "triangles": 84652,
+      "multiBoneRatio": 0.7495,
+      "morphDeltaMax": 2.3984,
+      "animations": [
+        "Idle_Grounded",
+        "Blink",
+        "Head_Look",
+        "Tail_Sway",
+        "Wing_Flap_Grounded",
+        "Wing_Fold",
+        "Happy_Reaction",
+        "Feeding_Reaction",
+        "Walk",
+        "Evolution_Flourish"
+      ],
+      "bounds": {
+        "min": [
+          -2.4526,
+          0.0053,
+          -1.6416
+        ],
+        "max": [
+          2.4526,
+          3.7467,
+          1.6992
+        ],
+        "size": [
+          4.9051,
+          3.7414,
+          3.3408
+        ]
+      }
+    }
+  ],
+  "pngs": [
+    {
+      "file": "bunglon-sains-ascendant-back.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 388295,
+      "fgCoverage": 0.1928,
+      "fgMeanLum": 0.6453,
+      "silhouetteBox": {
+        "minX": 216,
+        "minY": 184,
+        "maxX": 790,
+        "maxY": 820
+      }
+    },
+    {
+      "file": "bunglon-sains-ascendant-front.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 390578,
+      "fgCoverage": 0.1849,
+      "fgMeanLum": 0.7301,
+      "silhouetteBox": {
+        "minX": 176,
+        "minY": 180,
+        "maxX": 782,
+        "maxY": 806
+      }
+    },
+    {
+      "file": "bunglon-sains-ascendant-podium.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 450741,
+      "fgCoverage": 0.4851,
+      "fgMeanLum": 0.5755,
+      "silhouetteBox": {
+        "minX": 0,
+        "minY": 186,
+        "maxX": 958,
+        "maxY": 958
+      }
+    },
+    {
+      "file": "bunglon-sains-ascendant-poses-sheet.png",
+      "width": 1080,
+      "height": 1080,
+      "bytes": 730614,
+      "fgCoverage": 0.4769,
+      "fgMeanLum": 0.5779,
+      "silhouetteBox": {
+        "minX": 0,
+        "minY": 24,
+        "maxX": 1078,
+        "maxY": 1078
+      }
+    },
+    {
+      "file": "bunglon-sains-ascendant-side.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 333757,
+      "fgCoverage": 0.1538,
+      "fgMeanLum": 0.6848,
+      "silhouetteBox": {
+        "minX": 222,
+        "minY": 180,
+        "maxX": 738,
+        "maxY": 800
+      }
+    },
+    {
+      "file": "bunglon-sains-ascendant-three-quarter.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 379580,
+      "fgCoverage": 0.1749,
+      "fgMeanLum": 0.7308,
+      "silhouetteBox": {
+        "minX": 228,
+        "minY": 184,
+        "maxX": 822,
+        "maxY": 816
+      }
+    },
+    {
+      "file": "bunglon-sains-awakened-back.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 319513,
+      "fgCoverage": 0.1473,
+      "fgMeanLum": 0.6235,
+      "silhouetteBox": {
+        "minX": 216,
+        "minY": 140,
+        "maxX": 644,
+        "maxY": 806
+      }
+    },
+    {
+      "file": "bunglon-sains-awakened-front.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 335505,
+      "fgCoverage": 0.1548,
+      "fgMeanLum": 0.7228,
+      "silhouetteBox": {
+        "minX": 258,
+        "minY": 138,
+        "maxX": 712,
+        "maxY": 804
+      }
+    },
+    {
+      "file": "bunglon-sains-awakened-podium.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 438460,
+      "fgCoverage": 0.3971,
+      "fgMeanLum": 0.6067,
+      "silhouetteBox": {
+        "minX": 54,
+        "minY": 144,
+        "maxX": 904,
+        "maxY": 958
+      }
+    },
+    {
+      "file": "bunglon-sains-awakened-poses-sheet.png",
+      "width": 1080,
+      "height": 1080,
+      "bytes": 670824,
+      "fgCoverage": 0.3828,
+      "fgMeanLum": 0.6008,
+      "silhouetteBox": {
+        "minX": 26,
+        "minY": 24,
+        "maxX": 1040,
+        "maxY": 1078
+      }
+    },
+    {
+      "file": "bunglon-sains-awakened-side.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 315188,
+      "fgCoverage": 0.1386,
+      "fgMeanLum": 0.6647,
+      "silhouetteBox": {
+        "minX": 240,
+        "minY": 140,
+        "maxX": 686,
+        "maxY": 802
+      }
+    },
+    {
+      "file": "bunglon-sains-awakened-three-quarter.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 328473,
+      "fgCoverage": 0.1456,
+      "fgMeanLum": 0.7195,
+      "silhouetteBox": {
+        "minX": 234,
+        "minY": 140,
+        "maxX": 646,
+        "maxY": 806
+      }
+    },
+    {
+      "file": "bunglon-sains-mythic-back.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 335175,
+      "fgCoverage": 0.1585,
+      "fgMeanLum": 0.6606,
+      "silhouetteBox": {
+        "minX": 198,
+        "minY": 246,
+        "maxX": 780,
+        "maxY": 774
+      }
+    },
+    {
+      "file": "bunglon-sains-mythic-front.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 332904,
+      "fgCoverage": 0.1522,
+      "fgMeanLum": 0.7352,
+      "silhouetteBox": {
+        "minX": 166,
+        "minY": 242,
+        "maxX": 794,
+        "maxY": 758
+      }
+    },
+    {
+      "file": "bunglon-sains-mythic-podium.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 414538,
+      "fgCoverage": 0.47,
+      "fgMeanLum": 0.5496,
+      "silhouetteBox": {
+        "minX": 0,
+        "minY": 246,
+        "maxX": 958,
+        "maxY": 958
+      }
+    },
+    {
+      "file": "bunglon-sains-mythic-poses-sheet.png",
+      "width": 1080,
+      "height": 1080,
+      "bytes": 648695,
+      "fgCoverage": 0.43,
+      "fgMeanLum": 0.5515,
+      "silhouetteBox": {
+        "minX": 0,
+        "minY": 24,
+        "maxX": 1078,
+        "maxY": 1072
+      }
+    },
+    {
+      "file": "bunglon-sains-mythic-side.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 257362,
+      "fgCoverage": 0.1169,
+      "fgMeanLum": 0.6943,
+      "silhouetteBox": {
+        "minX": 214,
+        "minY": 242,
+        "maxX": 746,
+        "maxY": 750
+      }
+    },
+    {
+      "file": "bunglon-sains-mythic-three-quarter.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 322300,
+      "fgCoverage": 0.1467,
+      "fgMeanLum": 0.7332,
+      "silhouetteBox": {
+        "minX": 218,
+        "minY": 244,
+        "maxX": 820,
+        "maxY": 768
+      }
+    },
+    {
+      "file": "bunglon-sains-starter-back.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 332321,
+      "fgCoverage": 0.1579,
+      "fgMeanLum": 0.6254,
+      "silhouetteBox": {
+        "minX": 232,
+        "minY": 136,
+        "maxX": 654,
+        "maxY": 816
+      }
+    },
+    {
+      "file": "bunglon-sains-starter-front.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 335075,
+      "fgCoverage": 0.1667,
+      "fgMeanLum": 0.7352,
+      "silhouetteBox": {
+        "minX": 258,
+        "minY": 132,
+        "maxX": 702,
+        "maxY": 814
+      }
+    },
+    {
+      "file": "bunglon-sains-starter-podium.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 451490,
+      "fgCoverage": 0.4659,
+      "fgMeanLum": 0.6121,
+      "silhouetteBox": {
+        "minX": 0,
+        "minY": 138,
+        "maxX": 958,
+        "maxY": 958
+      }
+    },
+    {
+      "file": "bunglon-sains-starter-poses-sheet.png",
+      "width": 1080,
+      "height": 1080,
+      "bytes": 733814,
+      "fgCoverage": 0.4545,
+      "fgMeanLum": 0.6118,
+      "silhouetteBox": {
+        "minX": 2,
+        "minY": 24,
+        "maxX": 1076,
+        "maxY": 1078
+      }
+    },
+    {
+      "file": "bunglon-sains-starter-side.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 330756,
+      "fgCoverage": 0.1524,
+      "fgMeanLum": 0.6645,
+      "silhouetteBox": {
+        "minX": 252,
+        "minY": 134,
+        "maxX": 700,
+        "maxY": 808
+      }
+    },
+    {
+      "file": "bunglon-sains-starter-three-quarter.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 342709,
+      "fgCoverage": 0.1646,
+      "fgMeanLum": 0.7279,
+      "silhouetteBox": {
+        "minX": 226,
+        "minY": 136,
+        "maxX": 656,
+        "maxY": 814
+      }
+    },
+    {
+      "file": "bunglon-sains-ultimate-back.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 544423,
+      "fgCoverage": 0.2083,
+      "fgMeanLum": 0.75,
+      "silhouetteBox": {
+        "minX": 204,
+        "minY": 206,
+        "maxX": 810,
+        "maxY": 818
+      }
+    },
+    {
+      "file": "bunglon-sains-ultimate-front.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 510105,
+      "fgCoverage": 0.1738,
+      "fgMeanLum": 0.7465,
+      "silhouetteBox": {
+        "minX": 164,
+        "minY": 216,
+        "maxX": 794,
+        "maxY": 800
+      }
+    },
+    {
+      "file": "bunglon-sains-ultimate-podium.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 634928,
+      "fgCoverage": 0.5296,
+      "fgMeanLum": 0.547,
+      "silhouetteBox": {
+        "minX": 0,
+        "minY": 190,
+        "maxX": 958,
+        "maxY": 958
+      }
+    },
+    {
+      "file": "bunglon-sains-ultimate-poses-sheet.png",
+      "width": 1080,
+      "height": 1080,
+      "bytes": 958100,
+      "fgCoverage": 0.4982,
+      "fgMeanLum": 0.5415,
+      "silhouetteBox": {
+        "minX": 0,
+        "minY": 24,
+        "maxX": 1078,
+        "maxY": 1078
+      }
+    },
+    {
+      "file": "bunglon-sains-ultimate-side.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 368094,
+      "fgCoverage": 0.1328,
+      "fgMeanLum": 0.7524,
+      "silhouetteBox": {
+        "minX": 206,
+        "minY": 214,
+        "maxX": 756,
+        "maxY": 796
+      }
+    },
+    {
+      "file": "bunglon-sains-ultimate-three-quarter.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 505107,
+      "fgCoverage": 0.1751,
+      "fgMeanLum": 0.7548,
+      "silhouetteBox": {
+        "minX": 212,
+        "minY": 206,
+        "maxX": 836,
+        "maxY": 812
+      }
+    },
+    {
+      "file": "bunglon-sains-youngling-back.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 323058,
+      "fgCoverage": 0.1489,
+      "fgMeanLum": 0.6325,
+      "silhouetteBox": {
+        "minX": 222,
+        "minY": 138,
+        "maxX": 648,
+        "maxY": 810
+      }
+    },
+    {
+      "file": "bunglon-sains-youngling-front.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 326513,
+      "fgCoverage": 0.1558,
+      "fgMeanLum": 0.74,
+      "silhouetteBox": {
+        "minX": 256,
+        "minY": 136,
+        "maxX": 704,
+        "maxY": 808
+      }
+    },
+    {
+      "file": "bunglon-sains-youngling-podium.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 444505,
+      "fgCoverage": 0.4284,
+      "fgMeanLum": 0.6144,
+      "silhouetteBox": {
+        "minX": 26,
+        "minY": 140,
+        "maxX": 932,
+        "maxY": 958
+      }
+    },
+    {
+      "file": "bunglon-sains-youngling-poses-sheet.png",
+      "width": 1080,
+      "height": 1080,
+      "bytes": 693474,
+      "fgCoverage": 0.4148,
+      "fgMeanLum": 0.6085,
+      "silhouetteBox": {
+        "minX": 24,
+        "minY": 24,
+        "maxX": 1056,
+        "maxY": 1078
+      }
+    },
+    {
+      "file": "bunglon-sains-youngling-side.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 320015,
+      "fgCoverage": 0.1418,
+      "fgMeanLum": 0.6711,
+      "silhouetteBox": {
+        "minX": 246,
+        "minY": 138,
+        "maxX": 692,
+        "maxY": 804
+      }
+    },
+    {
+      "file": "bunglon-sains-youngling-three-quarter.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 328645,
+      "fgCoverage": 0.1513,
+      "fgMeanLum": 0.7328,
+      "silhouetteBox": {
+        "minX": 228,
+        "minY": 138,
+        "maxX": 650,
+        "maxY": 810
+      }
+    }
+  ]
+}
