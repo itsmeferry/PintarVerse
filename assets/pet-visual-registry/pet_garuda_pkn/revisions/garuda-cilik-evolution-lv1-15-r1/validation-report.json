@@ -1,0 +1,357 @@
+{
+  "validatedAt": "2026-12-23T10:57:08.399392Z",
+  "revision": "garuda-cilik-evolution-lv1-15-r1",
+  "renderer": "Three.js r187 GLTFLoader + RoomEnvironment + ACESFilmicToneMapping (Playwright Chromium WebGL2)",
+  "preservedStagesFromStarterR1": [
+    "starter"
+  ],
+  "rebuiltStages": [
+    "youngling",
+    "awakened",
+    "ascendant",
+    "mythic",
+    "ultimate"
+  ],
+  "distinctSha256Count": 6,
+  "monotonicGrowthVerified": true,
+  "stageMetrics": [
+    {
+      "level": 1,
+      "key": "starter",
+      "glb": "garuda-cilik-starter-lv1.glb",
+      "boundsSize": [
+        1.8737,
+        1.4044,
+        1.0555
+      ],
+      "boundsMinY": 0.002,
+      "boundsMaxY": 1.4064
+    },
+    {
+      "level": 3,
+      "key": "youngling",
+      "glb": "garuda-cilik-youngling-lv3.glb",
+      "boundsSize": [
+        2.3202,
+        1.7219,
+        1.2455
+      ],
+      "boundsMinY": 0.0024,
+      "boundsMaxY": 1.7243
+    },
+    {
+      "level": 5,
+      "key": "awakened",
+      "glb": "garuda-cilik-awakened-lv5.glb",
+      "boundsSize": [
+        2.8156,
+        2.0904,
+        1.4566
+      ],
+      "boundsMinY": 0.0028,
+      "boundsMaxY": 2.0932
+    },
+    {
+      "level": 8,
+      "key": "ascendant",
+      "glb": "garuda-cilik-ascendant-lv8.glb",
+      "boundsSize": [
+        3.4553,
+        2.5441,
+        1.7099
+      ],
+      "boundsMinY": 0.0032,
+      "boundsMaxY": 2.5473
+    },
+    {
+      "level": 11,
+      "key": "mythic",
+      "glb": "garuda-cilik-mythic-lv11.glb",
+      "boundsSize": [
+        4.6463,
+        3.3316,
+        2.0265
+      ],
+      "boundsMinY": 0.0038,
+      "boundsMaxY": 3.3354
+    },
+    {
+      "level": 15,
+      "key": "ultimate",
+      "glb": "garuda-cilik-ultimate-lv15.glb",
+      "boundsSize": [
+        7.3154,
+        5.0776,
+        4.8208
+      ],
+      "boundsMinY": 0.0052,
+      "boundsMaxY": 5.0828
+    }
+  ],
+  "glbs": [
+    {
+      "file": "garuda-cilik-starter-lv1.glb",
+      "bytes": 11311520,
+      "sha256": "42266135823419406c9374d62588b0b2bc4d7682d2a81fa8961c8c05efc9fcd4",
+      "meshes": 14,
+      "materials": 13,
+      "textures": 27,
+      "joints": 21,
+      "vertices": 160320,
+      "triangles": 53880,
+      "multiBoneRatio": 0.6022,
+      "morphDeltaMax": 0.1843,
+      "animations": [
+        "Idle_Grounded",
+        "Blink",
+        "Head_Look",
+        "Tail_Sway",
+        "Wing_Flap_Grounded",
+        "Wing_Fold",
+        "Happy_Reaction",
+        "Feeding_Reaction",
+        "Walk",
+        "Evolution_Flourish"
+      ],
+      "bounds": {
+        "min": [
+          -0.9369,
+          0.002,
+          -0.6217
+        ],
+        "max": [
+          0.9369,
+          1.4064,
+          0.4338
+        ],
+        "size": [
+          1.8737,
+          1.4044,
+          1.0555
+        ]
+      },
+      "level": 1,
+      "key": "starter"
+    },
+    {
+      "file": "garuda-cilik-youngling-lv3.glb",
+      "bytes": 11452828,
+      "sha256": "6aa1645b4bea8362a1b3abdce4f98329fa1f157f1e8676512226b218984aa959",
+      "meshes": 14,
+      "materials": 13,
+      "textures": 27,
+      "joints": 21,
+      "vertices": 162840,
+      "triangles": 54720,
+      "multiBoneRatio": 0.5985,
+      "morphDeltaMax": 0.2175,
+      "animations": [
+        "Idle_Grounded",
+        "Blink",
+        "Head_Look",
+        "Tail_Sway",
+        "Wing_Flap_Grounded",
+        "Wing_Fold",
+        "Happy_Reaction",
+        "Feeding_Reaction",
+        "Walk",
+        "Evolution_Flourish"
+      ],
+      "bounds": {
+        "min": [
+          -1.1601,
+          0.0024,
+          -0.7336
+        ],
+        "max": [
+          1.1601,
+          1.7243,
+          0.5118
+        ],
+        "size": [
+          2.3202,
+          1.7219,
+          1.2455
+        ]
+      },
+      "level": 3,
+      "key": "youngling"
+    },
+    {
+      "file": "garuda-cilik-awakened-lv5.glb",
+      "bytes": 11727432,
+      "sha256": "540c00498fccf963080b3bb95d2f3b775cae7f5b4c3f2effac1e9868db199aae",
+      "meshes": 16,
+      "materials": 14,
+      "textures": 27,
+      "joints": 21,
+      "vertices": 167483,
+      "triangles": 57320,
+      "multiBoneRatio": 0.5981,
+      "morphDeltaMax": 0.2544,
+      "animations": [
+        "Idle_Grounded",
+        "Blink",
+        "Head_Look",
+        "Tail_Sway",
+        "Wing_Flap_Grounded",
+        "Wing_Fold",
+        "Happy_Reaction",
+        "Feeding_Reaction",
+        "Walk",
+        "Evolution_Flourish"
+      ],
+      "bounds": {
+        "min": [
+          -1.4078,
+          0.0028,
+          -0.858
+        ],
+        "max": [
+          1.4078,
+          2.0932,
+          0.5986
+        ],
+        "size": [
+          2.8156,
+          2.0904,
+          1.4566
+        ]
+      },
+      "level": 5,
+      "key": "awakened"
+    },
+    {
+      "file": "garuda-cilik-ascendant-lv8.glb",
+      "bytes": 12870188,
+      "sha256": "feb5c94ec9696521fc2755f200aeea8e63fee963bb50e02491d764f3bbfb0e4e",
+      "meshes": 17,
+      "materials": 15,
+      "textures": 27,
+      "joints": 21,
+      "vertices": 187968,
+      "triangles": 63096,
+      "multiBoneRatio": 0.6355,
+      "morphDeltaMax": 0.2986,
+      "animations": [
+        "Idle_Grounded",
+        "Blink",
+        "Head_Look",
+        "Tail_Sway",
+        "Wing_Flap_Grounded",
+        "Wing_Fold",
+        "Happy_Reaction",
+        "Feeding_Reaction",
+        "Walk",
+        "Evolution_Flourish"
+      ],
+      "bounds": {
+        "min": [
+          -1.7276,
+          0.0032,
+          -1.0072
+        ],
+        "max": [
+          1.7276,
+          2.5473,
+          0.7027
+        ],
+        "size": [
+          3.4553,
+          2.5441,
+          1.7099
+        ]
+      },
+      "level": 8,
+      "key": "ascendant"
+    },
+    {
+      "file": "garuda-cilik-mythic-lv11.glb",
+      "bytes": 13482888,
+      "sha256": "2d9949e7b7ed53b1351cad666c6fe92269ee6f601b16ee5cf58ad2a61e84f4e1",
+      "meshes": 17,
+      "materials": 15,
+      "textures": 27,
+      "joints": 21,
+      "vertices": 198912,
+      "triangles": 66744,
+      "multiBoneRatio": 0.6175,
+      "morphDeltaMax": 0.3539,
+      "animations": [
+        "Idle_Grounded",
+        "Blink",
+        "Head_Look",
+        "Tail_Sway",
+        "Wing_Flap_Grounded",
+        "Wing_Fold",
+        "Happy_Reaction",
+        "Feeding_Reaction",
+        "Walk",
+        "Evolution_Flourish"
+      ],
+      "bounds": {
+        "min": [
+          -2.3231,
+          0.0038,
+          -1.1937
+        ],
+        "max": [
+          2.3231,
+          3.3354,
+          0.8328
+        ],
+        "size": [
+          4.6463,
+          3.3316,
+          2.0265
+        ]
+      },
+      "level": 11,
+      "key": "mythic"
+    },
+    {
+      "file": "garuda-cilik-ultimate-lv15.glb",
+      "bytes": 14863680,
+      "sha256": "349d3c0f321cfeebf93b7500f4d9d9f6cf1710116d5f10a2c88df9651a74942a",
+      "meshes": 22,
+      "materials": 18,
+      "textures": 30,
+      "joints": 21,
+      "vertices": 210923,
+      "triangles": 72216,
+      "multiBoneRatio": 0.6356,
+      "morphDeltaMax": 0.483,
+      "animations": [
+        "Idle_Grounded",
+        "Blink",
+        "Head_Look",
+        "Tail_Sway",
+        "Wing_Flap_Grounded",
+        "Wing_Fold",
+        "Happy_Reaction",
+        "Feeding_Reaction",
+        "Walk",
+        "Evolution_Flourish"
+      ],
+      "bounds": {
+        "min": [
+          -3.6577,
+          0.0052,
+          -2.358
+        ],
+        "max": [
+          3.6577,
+          5.0828,
+          2.4628
+        ],
+        "size": [
+          7.3154,
+          5.0776,
+          4.8208
+        ]
+      },
+      "level": 15,
+      "key": "ultimate"
+    }
+  ]
+}

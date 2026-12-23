@@ -2309,3 +2309,155 @@ export function bakeGarudaBeakTalonTextures(size = 256): PbrTextureSet {
     roughnessMap: finalizeTexture(roughC, false),
   };
 }
+
+
+/**
+ * Bakes a radiant golden-amber Nusantara solar halo sunburst disc texture
+ * fading strictly to alpha=0 before the edge (safe for CircleGeometry on dark podiums).
+ */
+export function bakeGarudaSolarHaloTexture(size = 512): PbrTextureSet {
+  const [c, ctx] = makeCanvas(size);
+  const cx = size * 0.5;
+  const cy = size * 0.5;
+  ctx.clearRect(0, 0, size, size);
+
+  // Soft warm radial solar glow fading cleanly to 0 at r = 0.47 * size
+  const rad = ctx.createRadialGradient(cx, cy, size * 0.04, cx, cy, size * 0.47);
+  rad.addColorStop(0.0, 'rgba(254, 249, 195, 0.72)');
+  rad.addColorStop(0.32, 'rgba(251, 191, 36, 0.42)');
+  rad.addColorStop(0.62, 'rgba(245, 158, 11, 0.22)');
+  rad.addColorStop(0.84, 'rgba(217, 119, 6, 0.08)');
+  rad.addColorStop(1.0, 'rgba(0, 0, 0, 0.0)');
+  ctx.fillStyle = rad;
+  ctx.beginPath();
+  ctx.arc(cx, cy, size * 0.47, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Crisp double concentric golden sacred rings
+  ctx.strokeStyle = 'rgba(254, 240, 138, 0.92)';
+  ctx.lineWidth = size * 0.016;
+  ctx.beginPath();
+  ctx.arc(cx, cy, size * 0.36, 0, Math.PI * 2);
+  ctx.stroke();
+
+  ctx.strokeStyle = 'rgba(251, 191, 36, 0.75)';
+  ctx.lineWidth = size * 0.008;
+  ctx.beginPath();
+  ctx.arc(cx, cy, size * 0.415, 0, Math.PI * 2);
+  ctx.stroke();
+
+  // 16 subtle golden sunburst rays between inner & outer ring
+  ctx.save();
+  ctx.translate(cx, cy);
+  for (let i = 0; i < 16; i++) {
+    const a = (i / 16) * Math.PI * 2;
+    const len = i % 2 === 0 ? size * 0.445 : size * 0.395;
+    ctx.strokeStyle = i % 2 === 0 ? 'rgba(254, 249, 195, 0.78)' : 'rgba(251, 191, 36, 0.48)';
+    ctx.lineWidth = i % 2 === 0 ? size * 0.009 : size * 0.005;
+    ctx.beginPath();
+    ctx.moveTo(Math.cos(a) * size * 0.25, Math.sin(a) * size * 0.25);
+    ctx.lineTo(Math.cos(a) * len, Math.sin(a) * len);
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  const map = finalizeTexture(c, true);
+  map.wrapS = THREE.ClampToEdgeWrapping;
+  map.wrapT = THREE.ClampToEdgeWrapping;
+  return { map, emissiveMap: map, normalMap: map, roughnessMap: map };
+}
+
+/**
+ * Bakes a sacred golden-crimson Nusantara mandala floor arcane circle texture
+ * fading strictly to alpha=0 before the edge (safe for CircleGeometry).
+ */
+export function bakeGarudaArcaneFloorTexture(size = 512): PbrTextureSet {
+  const [c, ctx] = makeCanvas(size);
+  const cx = size * 0.5;
+  const cy = size * 0.5;
+  ctx.clearRect(0, 0, size, size);
+
+  const glow = ctx.createRadialGradient(cx, cy, size * 0.08, cx, cy, size * 0.48);
+  glow.addColorStop(0.0, 'rgba(251, 191, 36, 0.14)');
+  glow.addColorStop(0.60, 'rgba(245, 158, 11, 0.26)');
+  glow.addColorStop(0.82, 'rgba(220, 38, 38, 0.14)');
+  glow.addColorStop(1.0, 'rgba(0, 0, 0, 0.0)');
+  ctx.fillStyle = glow;
+  ctx.beginPath();
+  ctx.arc(cx, cy, size * 0.48, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Concentric geometric rings
+  const rings = [
+    { r: 0.43, w: 0.015, col: 'rgba(254, 240, 138, 0.92)' },
+    { r: 0.37, w: 0.008, col: 'rgba(251, 191, 36, 0.80)' },
+    { r: 0.29, w: 0.009, col: 'rgba(245, 158, 11, 0.72)' },
+  ];
+  for (const rg of rings) {
+    ctx.strokeStyle = rg.col;
+    ctx.lineWidth = size * rg.w;
+    ctx.beginPath();
+    ctx.arc(cx, cy, size * rg.r, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+
+  // 8-point Nusantara star geometry (two rotated squares)
+  ctx.save();
+  ctx.translate(cx, cy);
+  for (const rot of [0, Math.PI / 4]) {
+    ctx.save();
+    ctx.rotate(rot);
+    const s = size * 0.265;
+    ctx.strokeStyle = 'rgba(254, 243, 199, 0.74)';
+    ctx.lineWidth = size * 0.009;
+    ctx.strokeRect(-s, -s, s * 2, s * 2);
+    ctx.restore();
+  }
+
+  // 16 tick glyphs between outer rings
+  for (let i = 0; i < 16; i++) {
+    const a = (i / 16) * Math.PI * 2;
+    ctx.strokeStyle = i % 2 === 0 ? 'rgba(254, 240, 138, 0.88)' : 'rgba(239, 68, 68, 0.65)';
+    ctx.lineWidth = size * (i % 2 === 0 ? 0.010 : 0.006);
+    ctx.beginPath();
+    ctx.moveTo(Math.cos(a) * size * 0.375, Math.sin(a) * size * 0.375);
+    ctx.lineTo(Math.cos(a) * size * 0.422, Math.sin(a) * size * 0.422);
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  const map = finalizeTexture(c, true);
+  map.wrapS = THREE.ClampToEdgeWrapping;
+  map.wrapT = THREE.ClampToEdgeWrapping;
+  return { map, emissiveMap: map, normalMap: map, roughnessMap: map };
+}
+
+/**
+ * Bakes a molten golden-amber energy ribbon texture for Ultimate spiraling flame trails.
+ */
+export function bakeGarudaGoldRibbonTexture(size = 256): PbrTextureSet {
+  const [c, ctx] = makeCanvas(size);
+  const img = ctx.createImageData(size, size);
+  for (let y = 0; y < size; y++) {
+    const v = y / (size - 1);
+    const dist = Math.abs(v - 0.5) * 2;
+    const core = Math.exp(-Math.pow(dist * 3.1, 2));
+    const halo = Math.exp(-Math.pow(dist * 1.45, 2));
+    for (let x = 0; x < size; x++) {
+      const u = x / (size - 1);
+      const along = Math.pow(Math.sin(u * Math.PI), 0.72);
+      const shimmer = 0.84 + 0.16 * Math.sin(u * Math.PI * 10 + v * 5);
+      const alpha = Math.min(1, halo * along * shimmer * 0.94);
+      const idx = (y * size + x) * 4;
+      img.data[idx] = 255;
+      img.data[idx + 1] = Math.min(255, Math.round(165 + core * 88));
+      img.data[idx + 2] = Math.min(255, Math.round(28 + core * 192));
+      img.data[idx + 3] = Math.round(alpha * 240);
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+  const map = finalizeTexture(c, true);
+  map.wrapS = THREE.ClampToEdgeWrapping;
+  map.wrapT = THREE.ClampToEdgeWrapping;
+  return { map, emissiveMap: map, normalMap: map, roughnessMap: map };
+}

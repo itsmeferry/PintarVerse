@@ -13,6 +13,9 @@ import {
   bakeGarudaBeakTalonTextures,
   bakeGarudaCrimsonArmorTextures,
   bakeGarudaFeatherTextures,
+  bakeGarudaArcaneFloorTexture,
+  bakeGarudaGoldRibbonTexture,
+  bakeGarudaSolarHaloTexture,
   bakeGoldArmorTextures,
 } from './pbrTextureBakery';
 import { exportSceneToGlbBuffer, renderGlbShots } from './renderHarness';
@@ -86,10 +89,10 @@ export const GARUDA_STAGE_CONFIGS: Record<GarudaStageKey, GarudaStageConfig> = {
     shotPrefix: 'garuda-cilik-youngling',
     displayName: 'Garuda Cilik · Youngling (Lv. 3–4)',
     bodyScale: 1.18,
-    wingSpanMul: 1.14,
-    crestMul: 1.12,
+    wingSpanMul: 1.05,
+    crestMul: 1.04,
     armorTier: 1,
-    shotDistanceMul: 2.44,
+    shotDistanceMul: 2.38,
   },
   awakened: {
     key: 'awakened',
@@ -101,10 +104,10 @@ export const GARUDA_STAGE_CONFIGS: Record<GarudaStageKey, GarudaStageConfig> = {
     shotPrefix: 'garuda-cilik-awakened',
     displayName: 'Garuda Cilik · Awakened (Lv. 5–7)',
     bodyScale: 1.38,
-    wingSpanMul: 1.26,
-    crestMul: 1.22,
+    wingSpanMul: 1.09,
+    crestMul: 1.08,
     armorTier: 2,
-    shotDistanceMul: 2.52,
+    shotDistanceMul: 2.40,
   },
   ascendant: {
     key: 'ascendant',
@@ -116,10 +119,10 @@ export const GARUDA_STAGE_CONFIGS: Record<GarudaStageKey, GarudaStageConfig> = {
     shotPrefix: 'garuda-cilik-ascendant',
     displayName: 'Garuda Cilik · Ascendant (Lv. 8–10)',
     bodyScale: 1.62,
-    wingSpanMul: 1.38,
-    crestMul: 1.32,
+    wingSpanMul: 1.14,
+    crestMul: 1.12,
     armorTier: 3,
-    shotDistanceMul: 2.62,
+    shotDistanceMul: 2.44,
   },
   mythic: {
     key: 'mythic',
@@ -130,11 +133,11 @@ export const GARUDA_STAGE_CONFIGS: Record<GarudaStageKey, GarudaStageConfig> = {
     glbFilename: 'garuda-cilik-mythic-lv11.glb',
     shotPrefix: 'garuda-cilik-mythic',
     displayName: 'Garuda Cilik · Mythic (Lv. 11–14)',
-    bodyScale: 1.90,
-    wingSpanMul: 1.50,
-    crestMul: 1.45,
+    bodyScale: 1.92,
+    wingSpanMul: 1.18,
+    crestMul: 1.16,
     armorTier: 4,
-    shotDistanceMul: 2.75,
+    shotDistanceMul: 2.48,
   },
   ultimate: {
     key: 'ultimate',
@@ -145,11 +148,11 @@ export const GARUDA_STAGE_CONFIGS: Record<GarudaStageKey, GarudaStageConfig> = {
     glbFilename: 'garuda-cilik-ultimate-lv15.glb',
     shotPrefix: 'garuda-cilik-ultimate',
     displayName: 'Garuda Cilik · Ultimate (Lv. 15)',
-    bodyScale: 2.55,
-    wingSpanMul: 1.72,
-    crestMul: 1.62,
+    bodyScale: 2.62,
+    wingSpanMul: 1.24,
+    crestMul: 1.20,
     armorTier: 5,
-    shotDistanceMul: 2.95,
+    shotDistanceMul: 2.52,
   },
 };
 
@@ -1543,6 +1546,587 @@ function buildGarudaStage(cfg: GarudaStageConfig): {
     );
   }
 
+
+  // =========================================================
+  // 5B. TIERED EVOLUTION UPGRADES (Lv. 3 Youngling -> Lv. 15 Ultimate)
+  // =========================================================
+  const T = cfg.armorTier;
+  const solarGoldParts: THREE.BufferGeometry[] = [];
+  const capeParts: THREE.BufferGeometry[] = [];
+  const capeTrimParts: THREE.BufferGeometry[] = [];
+
+  if (T >= 1) {
+    // --- Youngling (Lv. 3-4): Winged diadem curls, shoulder crests, royal apron diamond, shin guard fins ---
+    for (const sgn of [-1, 1] as const) {
+      // Swept gold wing-curls flanking forehead diadem
+      goldParts.push(
+        buildFeatherBlade(
+          v(sgn * 0.21, 1.025, 0.21),
+          v(sgn * 0.34, 1.13, 0.08),
+          0.056 * S,
+          0.024 * S,
+          0.16,
+          new THREE.Vector3(0, 0.3, 1),
+          [bw('Head', 1.0)],
+          [bw('Head', 1.0)],
+          sgn * 0.05,
+          12,
+          0.12,
+        ),
+      );
+      // Shoulder pauldron upward golden crest + cyan gem stud
+      const armBone: GarudaBoneName = sgn > 0 ? 'Front_Leg_L' : 'Front_Leg_R';
+      goldParts.push(
+        buildFeatherBlade(
+          v(sgn * 0.20, 0.59, 0.03),
+          v(sgn * 0.32, 0.67, -0.02),
+          0.068 * S,
+          0.026 * S,
+          0.14,
+          new THREE.Vector3(0, 0.25, 1),
+          [bw('Spine_02', 0.55), bw(armBone, 0.45)],
+          [bw('Spine_02', 0.40), bw(armBone, 0.60)],
+          0,
+          12,
+          0.14,
+        ),
+      );
+      gemParts.push(buildDiamondGem(0.020 * S, 0.038 * S, v(sgn * 0.268, 0.562, 0.072), [0, sgn * 0.45, 0], [bw('Spine_02', 0.5), bw(armBone, 0.5)]));
+      // Ankle guard outer golden feather fin
+      const hindBone: GarudaBoneName = sgn > 0 ? 'Hind_Leg_L' : 'Hind_Leg_R';
+      goldParts.push(
+        buildFeatherBlade(
+          v(sgn * 0.148, 0.115, 0.015),
+          v(sgn * 0.228, 0.185, -0.045),
+          0.052 * S,
+          0.020 * S,
+          0.12,
+          new THREE.Vector3(0, 0.2, 1),
+          [bw(hindBone, 1.0)],
+          [bw(hindBone, 1.0)],
+          0,
+          10,
+          0.12,
+        ),
+      );
+    }
+    // Extended royal front apron tip + golden diamond badge
+    gemParts.push(buildDiamondGem(0.022 * S, 0.046 * S, v(0, 0.275, 0.228), [0, 0, 0], [bw('Pelvis', 1.0)]));
+  }
+
+  if (T >= 2) {
+    // --- Awakened (Lv. 5-7): 3-prong crown spikes, winged pauldrons, chest star rays, back waist banner, wing trim ---
+    for (const sgn of [-1, 1] as const) {
+      // Side crown spikes flanking forehead diadem
+      goldParts.push(
+        loftS(
+          [
+            { center: v(sgn * 0.115, 1.03, 0.305), rx: 0.034, ry: 0.022, forward: new THREE.Vector3(sgn * 0.32, 1, -0.22), weights: [bw('Head', 1.0)] },
+            { center: v(sgn * 0.165, 1.135, 0.278), rx: 0.024, ry: 0.016, forward: new THREE.Vector3(sgn * 0.38, 1, -0.26), weights: [bw('Head', 1.0)] },
+            { center: v(sgn * 0.205, 1.215, 0.245), rx: 0.008, ry: 0.008, forward: new THREE.Vector3(sgn * 0.42, 1, -0.30), weights: [bw('Head', 1.0)] },
+          ],
+          { radialSegments: 10, capStart: true, capEnd: true },
+        ),
+      );
+      redArmorParts.push(
+        buildEllipsoid(0.022 * S, 0.036 * S, 0.014 * S, [sgn * 0.145 * S, 1.085 * S, 0.302 * S], [bw('Head', 1.0)], 10, 8),
+      );
+      // Forearm wrist bracer fins
+      const armBone: GarudaBoneName = sgn > 0 ? 'Front_Leg_L' : 'Front_Leg_R';
+      goldParts.push(
+        buildFeatherBlade(
+          v(sgn * 0.305, 0.39, 0.135),
+          v(sgn * 0.385, 0.455, 0.065),
+          0.056 * S,
+          0.022 * S,
+          0.14,
+          new THREE.Vector3(0, 0.2, 1),
+          [bw(armBone, 1.0)],
+          [bw(armBone, 1.0)],
+          0,
+          10,
+          0.10,
+        ),
+      );
+      // Golden leading-edge wing trim arch along upper wing covert ridge
+      const wRoot: GarudaBoneName = sgn > 0 ? 'Wing_Root_L' : 'Wing_Root_R';
+      const wMid: GarudaBoneName = sgn > 0 ? 'Wing_Mid_L' : 'Wing_Mid_R';
+      const wTip: GarudaBoneName = sgn > 0 ? 'Wing_Tip_L' : 'Wing_Tip_R';
+      goldParts.push(
+        loftS(
+          [
+            { center: v(sgn * 0.17, 0.56, -0.072), rx: 0.030, ry: 0.024, forward: new THREE.Vector3(sgn * 0.72, 0.52, -0.20), weights: [bw(wRoot, 0.72), bw('Spine_02', 0.28)] },
+            { center: v(sgn * 0.32 * W, 0.69 * W, -0.125), rx: 0.028, ry: 0.022, forward: new THREE.Vector3(sgn * 0.70, 0.65, -0.18), weights: [bw(wRoot, 0.42), bw(wMid, 0.58)] },
+            { center: v(sgn * 0.45 * W, 0.80 * W, -0.168), rx: 0.020, ry: 0.016, forward: new THREE.Vector3(sgn * 0.62, 0.72, -0.15), weights: [bw(wMid, 0.72), bw(wTip, 0.28)] },
+            { center: v(sgn * 0.52 * W, 0.90 * W, -0.190), rx: 0.010, ry: 0.010, forward: new THREE.Vector3(sgn * 0.55, 0.82, -0.12), weights: [bw(wMid, 0.22), bw(wTip, 0.78)] },
+          ],
+          { radialSegments: 12, capStart: true, capEnd: true },
+        ),
+      );
+    }
+
+    // Golden Nusantara star sunburst rays behind chest shield gem
+    const rayCount = T >= 5 ? 8 : 4;
+    for (let i = 0; i < rayCount; i++) {
+      const a = (i / rayCount) * Math.PI * 2 + Math.PI / 4;
+      const rLen = T >= 5 ? 0.145 : 0.118;
+      goldParts.push(
+        buildFeatherBlade(
+          v(Math.cos(a) * 0.055, 0.515 + Math.sin(a) * 0.055, 0.228),
+          v(Math.cos(a) * rLen, 0.515 + Math.sin(a) * rLen, 0.220),
+          0.036 * S,
+          0.018 * S,
+          0.05,
+          new THREE.Vector3(0, 0, 1),
+          [bw('Spine_02', 0.70), bw('Spine_01', 0.30)],
+          [bw('Spine_02', 0.70), bw('Spine_01', 0.30)],
+          0,
+          10,
+          0.06,
+        ),
+      );
+    }
+
+    // Heroic back waist crimson-and-gold half-cape banner (safely above/behind tail!)
+    if (T === 2) {
+      capeParts.push(
+        buildFeatherBlade(
+          v(0, 0.42, -0.155),
+          v(0, 0.26, -0.44),
+          0.28 * S,
+          0.026 * S,
+          0.16,
+          new THREE.Vector3(0, 0.88, 0.46),
+          [bw('Pelvis', 0.70), bw('Spine_01', 0.30)],
+          [bw('Tail_01', 0.45), bw('Pelvis', 0.55)],
+          0,
+          14,
+          0.32,
+        ),
+      );
+      capeTrimParts.push(
+        buildScaledTorus(
+          0.125 * S,
+          0.012 * S,
+          v(0, 0.34, -0.28),
+          [Math.PI / 2 - 0.5, 0, 0],
+          [bw('Pelvis', 0.72), bw('Tail_01', 0.28)],
+          [1.22, 1.0, 0.45],
+        ),
+      );
+    }
+  }
+
+  if (T >= 3) {
+    // --- Ascendant (Lv. 8-10): 5-point crown, armored knee greaves, full flowing royal cape, golden halo ring ---
+    for (const sgn of [-1, 1] as const) {
+      // Second taller tier outer crown wing spikes
+      goldParts.push(
+        buildFeatherBlade(
+          v(sgn * 0.19, 1.03, 0.23),
+          v(sgn * 0.36, 1.24, 0.08),
+          0.068 * S,
+          0.028 * S,
+          0.18,
+          new THREE.Vector3(0, 0.28, 1),
+          [bw('Head', 1.0)],
+          [bw('Head', 1.0)],
+          sgn * 0.04,
+          12,
+          0.09,
+        ),
+      );
+      // Armored double-layered sweeping winged pauldrons
+      const armBone: GarudaBoneName = sgn > 0 ? 'Front_Leg_L' : 'Front_Leg_R';
+      redArmorParts.push(
+        buildFeatherBlade(
+          v(sgn * 0.21, 0.60, 0.02),
+          v(sgn * 0.42, 0.73, -0.05),
+          0.115 * S,
+          0.042 * S,
+          0.14,
+          new THREE.Vector3(0, 0.25, 1),
+          [bw('Spine_02', 0.55), bw(armBone, 0.45)],
+          [bw(armBone, 0.65), bw('Spine_02', 0.35)],
+          sgn * 0.04,
+          14,
+          0.14,
+        ),
+      );
+      goldParts.push(
+        buildFeatherBlade(
+          v(sgn * 0.22, 0.62, 0.04),
+          v(sgn * 0.40, 0.77, -0.02),
+          0.072 * S,
+          0.026 * S,
+          0.16,
+          new THREE.Vector3(0, 0.25, 1),
+          [bw('Spine_02', 0.55), bw(armBone, 0.45)],
+          [bw(armBone, 0.65), bw('Spine_02', 0.35)],
+          sgn * 0.04,
+          12,
+          0.10,
+        ),
+      );
+      // Full armored knee-high crimson-and-gold greaves
+      const hindBone: GarudaBoneName = sgn > 0 ? 'Hind_Leg_L' : 'Hind_Leg_R';
+      const fx = sgn * 0.115;
+      redArmorParts.push(
+        loftS(
+          [
+            { center: v(fx, 0.255, 0.022), rx: 0.076, ry: 0.072, forward: new THREE.Vector3(0, -1, 0.05), weights: [bw(hindBone, 0.85), bw('Pelvis', 0.15)] },
+            { center: v(fx, 0.175, 0.024), rx: 0.064, ry: 0.060, forward: new THREE.Vector3(0, -1, 0.06), weights: [bw(hindBone, 0.95), bw('Pelvis', 0.05)] },
+            { center: v(fx, 0.105, 0.020), rx: 0.050, ry: 0.048, forward: new THREE.Vector3(0, -1, 0.08), weights: [bw(hindBone, 1.0)] },
+          ],
+          { radialSegments: 14, capStart: true, capEnd: true },
+        ),
+      );
+      goldParts.push(
+        buildScaledTorus(0.074 * S, 0.015 * S, v(fx, 0.255, 0.024), [Math.PI / 2, 0, 0], [bw(hindBone, 0.85), bw('Pelvis', 0.15)], [1.0, 1.0, 1.0]),
+      );
+      gemParts.push(buildDiamondGem(0.020 * S, 0.042 * S, v(fx, 0.215, 0.095), [0, 0, 0], [bw(hindBone, 0.92), bw('Pelvis', 0.08)]));
+
+      // Lush curved golden solar feather accent hugging outer wing primaries (Ascendant+)
+      const wMid: GarudaBoneName = sgn > 0 ? 'Wing_Mid_L' : 'Wing_Mid_R';
+      const wTip: GarudaBoneName = sgn > 0 ? 'Wing_Tip_L' : 'Wing_Tip_R';
+      solarGoldParts.push(
+        buildFeatherBlade(
+          v(sgn * 0.40 * W, 0.76 * W, -0.215),
+          v(sgn * 0.84 * W, 1.28 * W, -0.335),
+          0.165 * S,
+          0.042 * S,
+          0.10,
+          new THREE.Vector3(sgn * -0.12, 0.06, 1),
+          [bw(wMid, 0.5), bw(wTip, 0.5)],
+          [bw(wTip, 1.0)],
+          sgn * 0.045,
+          14,
+          0.12,
+        ),
+      );
+    }
+
+    // Flowing royal crimson-and-gold cape anchored behind shoulders & sweeping cleanly past tail
+    const capeWidthMul = T >= 5 ? 1.38 : T >= 4 ? 1.18 : 1.0;
+    const capeLenMul = T >= 5 ? 1.16 : T >= 4 ? 1.08 : 1.0;
+    // Left, Center, Right cascading royal mantle panels draping gracefully down!
+    const capePanels = [
+      { ang: 0, w: 0.42 * capeWidthMul, zDrop: -0.34 * capeLenMul, yDrop: 0.06, layerOff: -0.018 },
+      { ang: 0.42, w: 0.30 * capeWidthMul, zDrop: -0.30 * capeLenMul, yDrop: 0.10, layerOff: 0.0 },
+      { ang: -0.42, w: 0.30 * capeWidthMul, zDrop: -0.30 * capeLenMul, yDrop: 0.10, layerOff: 0.0 },
+    ];
+    for (const cp of capePanels) {
+      const rx = Math.sin(cp.ang) * 0.15 * capeWidthMul;
+      const tx = Math.sin(cp.ang) * 0.40 * capeWidthMul;
+      const tz = -0.185 + cp.zDrop * Math.cos(cp.ang * 0.5) + cp.layerOff;
+      const nrm = new THREE.Vector3(Math.sin(cp.ang) * 0.22, 0.55, -0.82);
+      // Outer crimson royal mantle panel offset rearward with matched arch to avoid z-fighting
+      capeParts.push(
+        buildFeatherBlade(
+          v(rx, 0.56, -0.185 + cp.layerOff),
+          v(tx, cp.yDrop, tz - 0.022),
+          cp.w * S,
+          0.032 * S,
+          0.14,
+          nrm,
+          [bw('Spine_02', 0.72), bw('Neck', 0.28)],
+          [bw('Pelvis', 0.55), bw('Tail_01', 0.45)],
+          0,
+          16,
+          0.48,
+        ),
+      );
+      // Slightly wider & longer solid gold border sheet tucked forward (+0.022 along Z, same arch)
+      // so the back shows clean crimson velvet framed by crisp gold side & hem borders with zero striping
+      capeTrimParts.push(
+        buildFeatherBlade(
+          v(rx, 0.558, -0.163 + cp.layerOff),
+          v(tx * 1.02, cp.yDrop - 0.032, tz),
+          (cp.w + 0.068) * S,
+          0.030 * S,
+          0.14,
+          nrm,
+          [bw('Spine_02', 0.72), bw('Neck', 0.28)],
+          [bw('Pelvis', 0.55), bw('Tail_01', 0.45)],
+          0,
+          16,
+          0.52,
+        ),
+      );
+    }
+    // High golden shoulder clasp collar holding the royal cape
+    capeTrimParts.push(
+      buildScaledTorus(0.188 * S, 0.022 * S, v(0, 0.595, -0.02), [Math.PI / 2 - 0.14, 0, 0], [bw('Spine_02', 0.8), bw('Neck', 0.2)], [1.14, 1.04, 1.0]),
+    );
+
+    // Floating Golden Solar Halo Ring behind head/upper wings (Ascendant+)
+    const haloR = T >= 5 ? 0.78 : T >= 4 ? 0.70 : 0.60;
+    const haloY = T >= 5 ? 1.02 : T >= 4 ? 0.98 : 0.95;
+    const haloTube = T >= 5 ? 0.032 : T >= 4 ? 0.026 : 0.020;
+    solarGoldParts.push(
+      buildScaledTorus(haloR * S, haloTube * S, v(0, haloY, -0.33), [0.08, 0, 0], [bw('Spine_02', 0.78), bw('Neck', 0.22)], [1.0, 1.0, 0.85]),
+    );
+  }
+
+  if (T >= 4) {
+    // --- Mythic (Lv. 11-14): Heavy hero gauntlets, outer winged crown, dual halo ring, 8 floating energy shards ---
+    for (const sgn of [-1, 1] as const) {
+      const armBone: GarudaBoneName = sgn > 0 ? 'Front_Leg_L' : 'Front_Leg_R';
+      // Bulky heroic armored forearm gauntlets with glowing cyan power knuckles!
+      redArmorParts.push(
+        loftS(
+          [
+            { center: v(sgn * 0.275, 0.44, 0.105), rx: 0.072, ry: 0.068, forward: new THREE.Vector3(sgn * 0.45, -0.65, 0.55), weights: [bw(armBone, 1.0)] },
+            { center: v(sgn * 0.305, 0.365, 0.155), rx: 0.088, ry: 0.082, forward: new THREE.Vector3(sgn * 0.25, -0.7, 0.65), weights: [bw(armBone, 1.0)] },
+            { center: v(sgn * 0.295, 0.315, 0.185), rx: 0.078, ry: 0.068, forward: new THREE.Vector3(sgn * 0.1, -0.75, 0.65), weights: [bw(armBone, 1.0)] },
+          ],
+          { radialSegments: 16, capStart: true, capEnd: true },
+        ),
+      );
+      goldParts.push(
+        buildScaledTorus(0.082 * S, 0.018 * S, v(sgn * 0.295, 0.405, 0.132), [Math.PI / 2 - 0.55, 0, -sgn * 0.25], [bw(armBone, 1.0)], [1.0, 1.0, 1.0]),
+      );
+      gemParts.push(buildDiamondGem(0.026 * S, 0.052 * S, v(sgn * 0.318, 0.355, 0.228), [0, sgn * 0.35, 0], [bw(armBone, 1.0)]));
+      // Twin outer royal crown side gems
+      gemParts.push(buildDiamondGem(0.022 * S, 0.044 * S, v(sgn * 0.165, 1.052, 0.298), [0.1, sgn * 0.32, 0], [bw('Head', 1.0)]));
+      // Extra glowing golden wing shards floating beside wings
+      const wMid: GarudaBoneName = sgn > 0 ? 'Wing_Mid_L' : 'Wing_Mid_R';
+      const wTip: GarudaBoneName = sgn > 0 ? 'Wing_Tip_L' : 'Wing_Tip_R';
+      const shardCount = T >= 5 ? 6 : 4;
+      for (let k = 0; k < shardCount; k++) {
+        const frac = k / Math.max(1, shardCount - 1);
+        const sx = sgn * (0.86 + Math.sin(frac * Math.PI) * 0.16 + (T >= 5 ? 0.08 : 0)) * W;
+        const sy = 0.62 + frac * 0.88 * W;
+        const sz = -0.26 - frac * 0.12;
+        solarGoldParts.push(
+          buildDiamondGem(
+            (T >= 5 ? 0.052 : 0.038) * S,
+            (T >= 5 ? 0.22 : 0.16) * S,
+            v(sx, sy, sz),
+            [0.12, sgn * 0.25, sgn * (-0.52 + frac * 0.42)],
+            [bw(frac > 0.45 ? wTip : wMid, 1.0)],
+          ),
+        );
+      }
+    }
+    // Inner glowing solar ring forming double halo (Mythic+)
+    solarGoldParts.push(
+      buildScaledTorus((T >= 5 ? 0.60 : 0.52) * S, (T >= 5 ? 0.022 : 0.016) * S, v(0, T >= 5 ? 1.02 : 0.98, -0.34), [0.08, 0, 0], [bw('Spine_02', 0.8), bw('Neck', 0.2)], [1.0, 1.0, 0.85]),
+    );
+  }
+
+  if (T >= 5) {
+    // --- Ultimate (Lv. 15 Sovereign Guardian of Nusantara!): Standing high collar, 7-point Sun Crown, massive shoulder wing-shields, triple wing flares! ---
+    // Standing high royal sovereign collar behind head/neck
+    for (let i = -3; i <= 3; i++) {
+      const ang = i * 0.34;
+      const sx = Math.sin(ang) * 0.22;
+      const sz = -Math.cos(ang) * 0.18 - 0.03;
+      const collarStagger = (Math.abs(i) % 2) * -0.012;
+      const collarNrm = new THREE.Vector3(Math.sin(ang), 0.18, -Math.cos(ang));
+      const collarTipY = 0.88 + (1 - Math.abs(i) / 3) * 0.12;
+      // Outer crimson collar blade offset rearward with matched arch
+      capeParts.push(
+        buildFeatherBlade(
+          v(sx, 0.60, sz - 0.024 + collarStagger),
+          v(sx * 1.55, collarTipY, sz - 0.144 + collarStagger),
+          0.145 * S,
+          0.030 * S,
+          0.18,
+          collarNrm,
+          [bw('Spine_02', 0.7), bw('Neck', 0.3)],
+          [bw('Neck', 0.7), bw('Spine_02', 0.3)],
+          0,
+          12,
+          0.26,
+        ),
+      );
+      // Solid gold rim sheet cleanly separated forward (+0.022) so rear shows zero z-fighting
+      capeTrimParts.push(
+        buildFeatherBlade(
+          v(sx * 1.02, 0.60, sz - 0.002 + collarStagger),
+          v(sx * 1.58, collarTipY + 0.024, sz - 0.122 + collarStagger),
+          0.178 * S,
+          0.028 * S,
+          0.18,
+          collarNrm,
+          [bw('Spine_02', 0.7), bw('Neck', 0.3)],
+          [bw('Neck', 0.7), bw('Spine_02', 0.3)],
+          0,
+          12,
+          0.28,
+        ),
+      );
+    }
+
+    // 7-point Supreme Sun Crown central flame peak + upper sovereign arch
+    solarGoldParts.push(
+      buildFeatherBlade(
+        v(0, 1.09, 0.32),
+        v(0, 1.36, 0.24),
+        0.095 * S,
+        0.032 * S,
+        0.16,
+        new THREE.Vector3(0, 0.2, 1),
+        [bw('Head', 1.0)],
+        [bw('Head', 1.0)],
+        0,
+        12,
+        0.08,
+      ),
+    );
+    for (const sgn of [-1, 1] as const) {
+      // Colossal triple golden shoulder blades
+      const armBone: GarudaBoneName = sgn > 0 ? 'Front_Leg_L' : 'Front_Leg_R';
+      solarGoldParts.push(
+        buildFeatherBlade(
+          v(sgn * 0.25, 0.64, 0.02),
+          v(sgn * 0.56, 0.88, -0.06),
+          0.112 * S,
+          0.032 * S,
+          0.16,
+          new THREE.Vector3(0, 0.24, 1),
+          [bw('Spine_02', 0.55), bw(armBone, 0.45)],
+          [bw(armBone, 0.65), bw('Spine_02', 0.35)],
+          sgn * 0.05,
+          12,
+          0.10,
+        ),
+      );
+      // Giant sovereign solar wing flare primaries
+      const wMid: GarudaBoneName = sgn > 0 ? 'Wing_Mid_L' : 'Wing_Mid_R';
+      const wTip: GarudaBoneName = sgn > 0 ? 'Wing_Tip_L' : 'Wing_Tip_R';
+      solarGoldParts.push(
+        buildFeatherBlade(
+          v(sgn * 0.38 * W, 0.68 * W, -0.21),
+          v(sgn * 0.96 * W, 1.14 * W, -0.31),
+          0.175 * S,
+          0.040 * S,
+          0.10,
+          new THREE.Vector3(sgn * -0.12, 0.06, 1),
+          [bw(wMid, 0.5), bw(wTip, 0.5)],
+          [bw(wTip, 1.0)],
+          sgn * 0.04,
+          14,
+          0.13,
+        ),
+      );
+      solarGoldParts.push(
+        buildFeatherBlade(
+          v(sgn * 0.32 * W, 0.56 * W, -0.19),
+          v(sgn * 0.94 * W, 0.88 * W, -0.27),
+          0.165 * S,
+          0.038 * S,
+          0.09,
+          new THREE.Vector3(sgn * -0.12, 0.06, 1),
+          [bw(wMid, 0.6), bw(wTip, 0.4)],
+          [bw(wTip, 0.7), bw(wMid, 0.3)],
+          sgn * 0.035,
+          14,
+          0.14,
+        ),
+      );
+    }
+
+    // 3 Spiraling molten golden-amber energy ribbons encircling the sovereign Garuda!
+    const ribbonTex = bakeGarudaGoldRibbonTexture(256);
+    const ribbonMat = new THREE.MeshStandardMaterial({
+      name: 'Garuda_Ultimate_Ribbon',
+      map: ribbonTex.map,
+      emissiveMap: ribbonTex.emissiveMap,
+      emissive: new THREE.Color('#F59E0B'),
+      emissiveIntensity: 1.55,
+      transparent: true,
+      alphaTest: 0.02,
+      roughness: 1.0,
+      metalness: 0.0,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+    });
+    for (let r = 0; r < 3; r++) {
+      const baseAng = (r / 3) * Math.PI * 2;
+      const pts: THREE.Vector3[] = [];
+      for (let i = 0; i <= 20; i++) {
+        const t = i / 20;
+        const ang = baseAng + t * Math.PI * 2.15;
+        const rad = (0.58 + Math.sin(t * Math.PI) * 0.28) * S;
+        const yy = (0.14 + t * 1.18) * S;
+        pts.push(new THREE.Vector3(Math.cos(ang) * rad, yy, Math.sin(ang) * rad * 0.86));
+      }
+      const curve = new THREE.CatmullRomCurve3(pts);
+      const tGeo = new THREE.TubeGeometry(curve, 36, 0.028 * S, 8, false);
+      skinStaticGeometry(tGeo, [bw('Spine_01', 0.55), bw('Pelvis', 0.45)]);
+      rootGroup.add(makeSkinnedMesh(`Garuda_Solar_Ribbon_${r}`, tGeo, ribbonMat, skeleton, false));
+    }
+
+    // Radiant CircleGeometry Sunburst Aura Disc behind upper body/wings (zero square edges!)
+    const auraTex = bakeGarudaSolarHaloTexture(512);
+    const auraMat = new THREE.MeshStandardMaterial({
+      name: 'Garuda_Solar_Halo_Disc',
+      map: auraTex.map,
+      emissiveMap: auraTex.emissiveMap,
+      emissive: new THREE.Color('#FBBF24'),
+      emissiveIntensity: 1.35,
+      transparent: true,
+      alphaTest: 0.01,
+      roughness: 1.0,
+      metalness: 0.0,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+    });
+    const haloDiscGeo = new THREE.CircleGeometry(0.92 * S, 48);
+    haloDiscGeo.translate(0, 1.02 * S, -0.38 * S);
+    skinStaticGeometry(haloDiscGeo, [bw('Spine_02', 0.78), bw('Neck', 0.22)]);
+    rootGroup.add(makeSkinnedMesh('Garuda_Solar_Halo_Disc', haloDiscGeo, auraMat, skeleton, false));
+
+    // Sacred Golden Nusantara Floor Mandala Circle (CircleGeometry strictly flat at y=0.006*S!)
+    const floorTex = bakeGarudaArcaneFloorTexture(512);
+    const floorMat = new THREE.MeshStandardMaterial({
+      name: 'Garuda_Mandala_Floor',
+      map: floorTex.map,
+      emissiveMap: floorTex.emissiveMap,
+      emissive: new THREE.Color('#F59E0B'),
+      emissiveIntensity: 1.25,
+      transparent: true,
+      alphaTest: 0.01,
+      roughness: 1.0,
+      metalness: 0.0,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+    });
+    const floorGeo = new THREE.CircleGeometry(0.92 * S, 64);
+    floorGeo.rotateX(-Math.PI / 2);
+    floorGeo.translate(0, 0.006 * S, 0.02 * S);
+    skinStaticGeometry(floorGeo, [bw('Root', 1.0)]);
+    rootGroup.add(makeSkinnedMesh('Garuda_Mandala_Floor', floorGeo, floorMat, skeleton, false));
+  }
+
+  if (solarGoldParts.length > 0) {
+    const solarMat = new THREE.MeshStandardMaterial({
+      name: 'Garuda_Solar_Gold_Emissive',
+      map: goldTex.map,
+      emissive: new THREE.Color('#F59E0B'),
+      emissiveIntensity: T >= 5 ? 1.35 : 0.85,
+      roughness: 0.16,
+      metalness: 0.85,
+    });
+    rootGroup.add(makeSkinnedMesh('Garuda_Solar_Gold_VFX', mergeSkinnedGeometries(solarGoldParts), solarMat, skeleton, false));
+  }
+  if (capeParts.length > 0) {
+    const capeMat = new THREE.MeshStandardMaterial({
+      name: 'Garuda_Royal_Cape_Crimson',
+      map: redArmorTex.map,
+      normalMap: redArmorTex.normalMap,
+      normalScale: new THREE.Vector2(0.4, 0.4),
+      roughness: 0.46,
+      metalness: 0.22,
+    });
+    rootGroup.add(makeSkinnedMesh('Garuda_Royal_Cape', mergeSkinnedGeometries(capeParts), capeMat, skeleton));
+  }
+  if (capeTrimParts.length > 0) {
+    rootGroup.add(makeSkinnedMesh('Garuda_Royal_Cape_Trim_Gold', mergeSkinnedGeometries(capeTrimParts), goldMat, skeleton));
+  }
+
   rootGroup.add(makeSkinnedMesh('Garuda_Armor_Gold', mergeSkinnedGeometries(goldParts), goldMat, skeleton));
   rootGroup.add(makeSkinnedMesh('Garuda_Armor_Crimson', mergeSkinnedGeometries(redArmorParts), redArmorMat, skeleton));
   rootGroup.add(makeSkinnedMesh('Garuda_Gems_Cyan', mergeSkinnedGeometries(gemParts), cyanGemMat, skeleton, false));
@@ -1701,7 +2285,7 @@ export function registerGarudaStageEntry(stageKey: GarudaStageKey) {
         unitScale: 1.0,
         groundOffset: 0.0,
         renderer: 'Three.js r187 GLTFLoader + RoomEnvironment + ACESFilmicToneMapping',
-        pipelineVersion: 'v3.6.0-garuda-starter',
+        pipelineVersion: 'v3.6.1-garuda-evolution',
         model: cfg.glbFilename,
         animations: {
           idle: 'Idle_Grounded',

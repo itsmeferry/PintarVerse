@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "petId": "pet_garuda_pkn",
+  "revision": "garuda-cilik-evolution-lv1-15-r1",
+  "displayName": "Garuda Cilik",
+  "forwardAxis": "+Z",
+  "unitScale": 1,
+  "groundOffset": 0,
+  "sourceCommit": "8ae0d2c",
+  "notes": "Complete Lv. 1-15 evolution suite. Starter Lv. 1-2 preserved byte-for-byte from garuda-cilik-starter-lv1-r1 (8ae0d2c). Lv. 3-15 built individually (one GLB per Playwright invocation) with monotonic W/H/D growth, zero rear cape z-fighting, golden solar halo, mandala floor circle, flame ribbons, floating energy shards, 7-point sun crown, and heroic gauntlets on Ultimate Lv. 15.",
+  "stages": {
+    "1": {
+      "model": "garuda-cilik-starter-lv1.glb"
+    },
+    "3": {
+      "model": "garuda-cilik-youngling-lv3.glb"
+    },
+    "5": {
+      "model": "garuda-cilik-awakened-lv5.glb"
+    },
+    "8": {
+      "model": "garuda-cilik-ascendant-lv8.glb"
+    },
+    "11": {
+      "model": "garuda-cilik-mythic-lv11.glb"
+    },
+    "15": {
+      "model": "garuda-cilik-ultimate-lv15.glb"
+    }
+  },
+  "animations": {
+    "idle": "Idle_Grounded",
+    "blink": "Blink",
+    "headLook": "Head_Look",
+    "tail": "Tail_Sway",
+    "flap": "Wing_Flap_Grounded",
+    "fold": "Wing_Fold",
+    "happy": "Happy_Reaction",
+    "feeding": "Feeding_Reaction",
+    "walk": "Walk",
+    "evolution": "Evolution_Flourish"
+  }
+}
