@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 2,
+  "petId": "pet_fox_eng",
+  "stageKey": "starter",
+  "stageLevel": 1,
+  "levelRange": [
+    1,
+    2
+  ],
+  "stageName": "Starter",
+  "revision": "rubah-cendekia-starter-lv1-r1",
+  "displayName": "Rubah Cendekia · Starter (Lv. 1–2)",
+  "upAxis": "+Y",
+  "forwardAxis": "+Z",
+  "unitScale": 1,
+  "groundOffset": 0,
+  "renderer": "Three.js r187 GLTFLoader + RoomEnvironment + ACESFilmicToneMapping",
+  "pipelineVersion": "v3.7.0-rubah-cendekia",
+  "model": "rubah-cendekia-starter-lv1.glb",
+  "animations": {
+    "idle": "Idle_Grounded",
+    "blink": "Blink",
+    "headLook": "Head_Look",
+    "tail": "Tail_Sway",
+    "flap": "Wing_Flap_Grounded",
+    "fold": "Wing_Fold",
+    "happy": "Happy_Reaction",
+    "feeding": "Feeding_Reaction",
+    "walk": "Walk",
+    "evolution": "Evolution_Flourish"
+  },
+  "bounds": {
+    "min": [
+      -0.2935894727706909,
+      0.0019999983068555716,
+      -0.6886449887083468
+    ],
+    "max": [
+      0.2935894727706909,
+      1.0767223978042604,
+      0.5040000033378601
+    ],
+    "size": [
+      0.5871789455413818,
+      1.074722399497405,
+      1.192644992046207
+    ]
+  }
+}

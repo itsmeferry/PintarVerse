@@ -2461,3 +2461,282 @@ export function bakeGarudaGoldRibbonTexture(size = 256): PbrTextureSet {
   map.wrapT = THREE.ClampToEdgeWrapping;
   return { map, emissiveMap: map, normalMap: map, roughnessMap: map };
 }
+
+// =========================================================================
+// RUBAH CENDEKIA (pet_fox_eng) PBR TEXTURE BAKERS
+// =========================================================================
+
+export type FoxFurVariant = 'orange' | 'cream' | 'tail' | 'ear_outer' | 'ear_inner';
+
+/**
+ * Bakes plush stylized fox fur PBR textures (albedo, normal, roughness) for Rubah Cendekia.
+ * Tail variant blends fiery orange base -> scalloped zigzag cream tip along V (0=root, 1=tip).
+ */
+export function bakeFoxFurTextures(size = 512, variant: FoxFurVariant = 'orange'): PbrTextureSet {
+  const [cCol, ctxCol] = makeCanvas(size);
+  const [cNrm, ctxNrm] = makeCanvas(size);
+  const [cRgh, ctxRgh] = makeCanvas(size);
+  const col = ctxCol.createImageData(size, size);
+  const rgh = ctxRgh.createImageData(size, size);
+  const heights = new Float32Array(size * size);
+
+  const hash = (a: number, b: number) => {
+    const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453123;
+    return s - Math.floor(s);
+  };
+  const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+  const smoothstep = (e0: number, e1: number, x: number) => {
+    const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0)));
+    return t * t * (3 - 2 * t);
+  };
+
+  for (let y = 0; y < size; y++) {
+    // v = 0 at top of canvas (glTF flipY=false -> UV v=0 root, v=1 tip)
+    const v = y / (size - 1);
+    for (let x = 0; x < size; x++) {
+      const u = x / (size - 1);
+      // Directional silky fur tuft waves running along V
+      // Very soft painterly velvety fur variation (avoids harsh ribbed stripes!)
+      const softA = Math.sin(u * Math.PI * 16 + Math.sin(v * Math.PI * 4) * 0.9);
+      const softB = Math.cos(u * Math.PI * 32 + v * 8 + hash(Math.floor(u * 12), Math.floor(v * 6)) * 2.5);
+      const macro = Math.sin(v * Math.PI) * 0.35 + Math.cos(u * Math.PI * 2) * 0.15;
+      const tuft = 0.52 + 0.14 * softA + 0.10 * softB + 0.16 * macro;
+      const micro = hash(x, y) * 0.04;
+      const f = Math.max(0, Math.min(1, tuft * 0.92 + micro));
+      heights[y * size + x] = f;
+
+      let r = 242;
+      let g = 112;
+      let b = 32;
+      let roughVal = 0.78 + (1 - f) * 0.12;
+
+      if (variant === 'orange') {
+        // Warm vibrant fox amber-orange with cozy golden tuft sheen
+        r = lerp(222, 252, f * 0.85 + 0.15 * Math.sin(v * Math.PI));
+        g = lerp(84, 138, f * 0.78 + 0.10 * Math.sin(v * Math.PI));
+        b = lerp(18, 48, f * 0.65);
+      } else if (variant === 'cream') {
+        // Soft fluffy ivory-cream fur
+        r = lerp(236, 255, f);
+        g = lerp(216, 245, f);
+        b = lerp(192, 232, f);
+        roughVal = 0.82 + (1 - f) * 0.10;
+      } else if (variant === 'tail') {
+        // Fiery orange root transitioning across a jagged fluffy zig-zag tuft edge to snowy cream tip
+        const zigzag = 0.055 * Math.sin(u * Math.PI * 8) + 0.025 * Math.cos(u * Math.PI * 16);
+        const creamBlend = smoothstep(0.56 + zigzag, 0.68 + zigzag, v);
+        const orR = lerp(196, 250, f * 0.8 + v * 0.2);
+        const orG = lerp(68, 128, f * 0.75 + v * 0.18);
+        const orB = lerp(16, 44, f * 0.6);
+        const crR = lerp(238, 255, f);
+        const crG = lerp(224, 248, f);
+        const crB = lerp(206, 238, f);
+        r = lerp(orR, crR, creamBlend);
+        g = lerp(orG, crG, creamBlend);
+        b = lerp(orB, crB, creamBlend);
+      } else if (variant === 'ear_outer') {
+        // Warm fox orange base blending to rich dark espresso-russet tip
+        const tipBlend = smoothstep(0.56, 0.90, v);
+        const orR = lerp(216, 250, f);
+        const orG = lerp(78, 134, f);
+        const orB = lerp(20, 44, f);
+        r = lerp(orR, lerp(58, 88, f), tipBlend);
+        g = lerp(orG, lerp(28, 44, f), tipBlend);
+        b = lerp(orB, lerp(22, 34, f), tipBlend);
+      } else if (variant === 'ear_inner') {
+        // Warm cream interior fading to soft peach-pink lower hollow
+        const pinkBlend = smoothstep(0.10, 0.78, 1 - v);
+        r = lerp(255, 245, pinkBlend) * (0.94 + f * 0.06);
+        g = lerp(244, 198, pinkBlend) * (0.94 + f * 0.06);
+        b = lerp(232, 186, pinkBlend) * (0.94 + f * 0.06);
+        roughVal = 0.86;
+      }
+
+      const idx = (y * size + x) * 4;
+      col.data[idx] = Math.max(0, Math.min(255, Math.round(r)));
+      col.data[idx + 1] = Math.max(0, Math.min(255, Math.round(g)));
+      col.data[idx + 2] = Math.max(0, Math.min(255, Math.round(b)));
+      col.data[idx + 3] = 255;
+
+      const rv = Math.max(0, Math.min(255, Math.round(roughVal * 255)));
+      rgh.data[idx] = rv;
+      rgh.data[idx + 1] = rv;
+      rgh.data[idx + 2] = rv;
+      rgh.data[idx + 3] = 255;
+    }
+  }
+  ctxCol.putImageData(col, 0, 0);
+  ctxRgh.putImageData(rgh, 0, 0);
+
+  const nrm = ctxNrm.createImageData(size, size);
+  const strength = variant === 'ear_inner' ? 0.5 : 0.85;
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      const xl = (x - 1 + size) % size;
+      const xr = (x + 1) % size;
+      const yu = Math.max(0, y - 1);
+      const yd = Math.min(size - 1, y + 1);
+      const dx = (heights[y * size + xl] - heights[y * size + xr]) * strength;
+      const dy = (heights[yu * size + x] - heights[yd * size + x]) * strength;
+      const invLen = 1 / Math.hypot(dx, dy, 1);
+      const idx = (y * size + x) * 4;
+      nrm.data[idx] = Math.round((dx * invLen * 0.5 + 0.5) * 255);
+      nrm.data[idx + 1] = Math.round((dy * invLen * 0.5 + 0.5) * 255);
+      nrm.data[idx + 2] = Math.round((invLen * 0.5 + 0.5) * 255);
+      nrm.data[idx + 3] = 255;
+    }
+  }
+  ctxNrm.putImageData(nrm, 0, 0);
+
+  const map = finalizeTexture(cCol, true);
+  const normalMap = finalizeTexture(cNrm, false);
+  const roughnessMap = finalizeTexture(cRgh, false);
+  if (variant === 'tail' || variant === 'ear_outer' || variant === 'ear_inner') {
+    map.wrapT = THREE.ClampToEdgeWrapping;
+    normalMap.wrapT = THREE.ClampToEdgeWrapping;
+    roughnessMap.wrapT = THREE.ClampToEdgeWrapping;
+  }
+  return { map, normalMap, roughnessMap };
+}
+
+/**
+ * Bakes big glossy expressive dark-chocolate & warm amber anime eyes for Rubah Cendekia.
+ * Pair with UV v flip (1.0 - v) so flipY=false puts dark lash shadow on TOP and glowing amber crescent on BOTTOM.
+ */
+export function bakeFoxEyeTextures(size = 512): PbrTextureSet {
+  const [cCol, ctx] = makeCanvas(size);
+  const cx = size * 0.5;
+  const cy = size * 0.5;
+  const rSclera = size * 0.44;
+
+  // Warm clean sclera backdrop
+  const scleraGrad = ctx.createRadialGradient(cx, cy, size * 0.14, cx, cy, size * 0.52);
+  scleraGrad.addColorStop(0, '#FFFFFF');
+  scleraGrad.addColorStop(0.75, '#F9F5F0');
+  scleraGrad.addColorStop(1, '#E2D8D0');
+  ctx.fillStyle = scleraGrad;
+  ctx.fillRect(0, 0, size, size);
+
+  // Outer iris ring (deep warm espresso chocolate)
+  const rIris = size * 0.34;
+  ctx.save();
+  ctx.beginPath();
+  ctx.ellipse(cx, cy + size * 0.015, rIris * 0.96, rIris * 1.06, 0, 0, Math.PI * 2);
+  ctx.fillStyle = '#24120B';
+  ctx.fill();
+  ctx.clip();
+
+  // Inner warm chestnut -> bright honey-amber glowing lower crescent
+  const irisGrad = ctx.createLinearGradient(cx, cy - rIris, cx, cy + rIris);
+  irisGrad.addColorStop(0.0, '#1B0B06');
+  irisGrad.addColorStop(0.38, '#4E220D');
+  irisGrad.addColorStop(0.68, '#B85418');
+  irisGrad.addColorStop(0.88, '#F59E0B');
+  irisGrad.addColorStop(1.0, '#FDE047');
+  ctx.beginPath();
+  ctx.ellipse(cx, cy + size * 0.03, rIris * 0.84, rIris * 0.92, 0, 0, Math.PI * 2);
+  ctx.fillStyle = irisGrad;
+  ctx.fill();
+
+  // Large dark expressive pupil
+  ctx.beginPath();
+  ctx.ellipse(cx, cy - size * 0.01, rIris * 0.54, rIris * 0.62, 0, 0, Math.PI * 2);
+  ctx.fillStyle = '#0D0705';
+  ctx.fill();
+
+  // Soft golden inner rim light along lower bottom iris
+  ctx.beginPath();
+  ctx.ellipse(cx, cy + rIris * 0.52, rIris * 0.58, rIris * 0.24, 0, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(255, 226, 130, 0.55)';
+  ctx.fill();
+
+  // Top soft lash cast shadow
+  const topShadow = ctx.createLinearGradient(cx, cy - rIris, cx, cy - rIris * 0.15);
+  topShadow.addColorStop(0, 'rgba(18, 8, 4, 0.72)');
+  topShadow.addColorStop(1, 'rgba(18, 8, 4, 0.0)');
+  ctx.fillStyle = topShadow;
+  ctx.fillRect(cx - rIris, cy - rIris * 1.15, rIris * 2, rIris * 1.05);
+
+  // Crisp twin cartoon specular sparkles (upper-left big + lower-right dot)
+  ctx.fillStyle = '#FFFFFF';
+  ctx.beginPath();
+  ctx.ellipse(cx - rIris * 0.34, cy - rIris * 0.32, rIris * 0.24, rIris * 0.20, -0.35, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(cx + rIris * 0.30, cy + rIris * 0.30, rIris * 0.095, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(cx - rIris * 0.10, cy + rIris * 0.42, rIris * 0.048, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+
+  // Subtle dark outer limbal ring for pop
+  ctx.beginPath();
+  ctx.ellipse(cx, cy + size * 0.015, rIris * 0.96, rIris * 1.06, 0, 0, Math.PI * 2);
+  ctx.lineWidth = size * 0.018;
+  ctx.strokeStyle = '#1E0E08';
+  ctx.stroke();
+
+  // Tiny soft upper sclera shadow border
+  const rimGrad = ctx.createRadialGradient(cx, cy, rSclera * 0.85, cx, cy, rSclera * 1.2);
+  rimGrad.addColorStop(0, 'rgba(255,255,255,0)');
+  rimGrad.addColorStop(1, 'rgba(60,30,20,0.22)');
+  ctx.fillStyle = rimGrad;
+  ctx.fillRect(0, 0, size, size);
+
+  const [cRgh, ctxRgh] = makeCanvas(size);
+  ctxRgh.fillStyle = '#181818';
+  ctxRgh.fillRect(0, 0, size, size);
+  const [cNrm, ctxNrm] = makeCanvas(size);
+  ctxNrm.fillStyle = '#8080FF';
+  ctxNrm.fillRect(0, 0, size, size);
+
+  const map = finalizeTexture(cCol, true);
+  map.wrapS = THREE.ClampToEdgeWrapping;
+  map.wrapT = THREE.ClampToEdgeWrapping;
+  return {
+    map,
+    normalMap: finalizeTexture(cNrm, false),
+    roughnessMap: finalizeTexture(cRgh, false),
+  };
+}
+
+/**
+ * Bakes woven crimson-red cloth PBR texture with delicate golden thread sheen for the fox cub scarf.
+ */
+export function bakeFoxScarfTextures(size = 256): PbrTextureSet {
+  const [cCol, ctxCol] = makeCanvas(size);
+  const [cNrm, ctxNrm] = makeCanvas(size);
+  const [cRgh, ctxRgh] = makeCanvas(size);
+  const col = ctxCol.createImageData(size, size);
+  const nrm = ctxNrm.createImageData(size, size);
+  const rgh = ctxRgh.createImageData(size, size);
+
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      const weave = 0.5 + 0.25 * Math.sin(x * 0.9) * Math.sin(y * 0.9) + 0.25 * Math.cos((x + y) * 0.45);
+      const idx = (y * size + x) * 4;
+      col.data[idx] = Math.round(178 + weave * 28);
+      col.data[idx + 1] = Math.round(22 + weave * 18);
+      col.data[idx + 2] = Math.round(26 + weave * 18);
+      col.data[idx + 3] = 255;
+      nrm.data[idx] = Math.round(128 + Math.cos(x * 0.9) * 18);
+      nrm.data[idx + 1] = Math.round(128 + Math.cos(y * 0.9) * 18);
+      nrm.data[idx + 2] = 248;
+      nrm.data[idx + 3] = 255;
+      const rv = Math.round(175 + (1 - weave) * 45);
+      rgh.data[idx] = rv;
+      rgh.data[idx + 1] = rv;
+      rgh.data[idx + 2] = rv;
+      rgh.data[idx + 3] = 255;
+    }
+  }
+  ctxCol.putImageData(col, 0, 0);
+  ctxNrm.putImageData(nrm, 0, 0);
+  ctxRgh.putImageData(rgh, 0, 0);
+  return {
+    map: finalizeTexture(cCol, true),
+    normalMap: finalizeTexture(cNrm, false),
+    roughnessMap: finalizeTexture(cRgh, false),
+  };
+}
