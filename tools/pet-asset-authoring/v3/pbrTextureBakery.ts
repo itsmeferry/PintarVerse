@@ -2740,3 +2740,158 @@ export function bakeFoxScarfTextures(size = 256): PbrTextureSet {
     roughnessMap: finalizeTexture(cRgh, false),
   };
 }
+
+export function bakeFoxScholarCapeTextures(size = 512, ornate = false): PbrTextureSet {
+  const [cCol, ctxCol] = makeCanvas(size);
+  const [cNrm, ctxNrm] = makeCanvas(size);
+  const [cRgh, ctxRgh] = makeCanvas(size);
+
+  const grad = ctxCol.createLinearGradient(0, 0, 0, size);
+  if (ornate) {
+    grad.addColorStop(0.0, '#1E40AF');
+    grad.addColorStop(0.45, '#1D4ED8');
+    grad.addColorStop(0.85, '#172554');
+    grad.addColorStop(1.0, '#312E81');
+  } else {
+    grad.addColorStop(0.0, '#1D4ED8');
+    grad.addColorStop(0.65, '#1E3A8A');
+    grad.addColorStop(1.0, '#172554');
+  }
+  ctxCol.fillStyle = grad;
+  ctxCol.fillRect(0, 0, size, size);
+
+  ctxCol.strokeStyle = 'rgba(147, 197, 253, 0.08)';
+  ctxCol.lineWidth = 1;
+  for (let i = 0; i < size; i += 6) {
+    ctxCol.beginPath();
+    ctxCol.moveTo(0, i);
+    ctxCol.lineTo(size, i);
+    ctxCol.stroke();
+  }
+
+  const borderW = ornate ? size * 0.095 : size * 0.065;
+  ctxCol.strokeStyle = ornate ? '#FACC15' : '#EAB308';
+  ctxCol.lineWidth = ornate ? 12 : 8;
+  ctxCol.strokeRect(borderW * 0.4, borderW * 0.4, size - borderW * 0.8, size - borderW * 0.8);
+
+  ctxCol.strokeStyle = ornate ? '#FDE047' : '#F59E0B';
+  ctxCol.lineWidth = ornate ? 4 : 2.5;
+  ctxCol.strokeRect(borderW * 0.95, borderW * 0.95, size - borderW * 1.9, size - borderW * 1.9);
+
+  if (ornate) {
+    ctxCol.fillStyle = 'rgba(254, 240, 138, 0.78)';
+    const pts = [
+      [0.24, 0.25], [0.76, 0.24], [0.36, 0.48], [0.64, 0.50],
+      [0.22, 0.68], [0.50, 0.72], [0.78, 0.66], [0.50, 0.32],
+    ];
+    for (const [px, py] of pts) {
+      const cx = px * size;
+      const cy = py * size;
+      ctxCol.beginPath();
+      ctxCol.moveTo(cx, cy - 12);
+      ctxCol.lineTo(cx + 3.5, cy - 3.5);
+      ctxCol.lineTo(cx + 12, cy);
+      ctxCol.lineTo(cx + 3.5, cy + 3.5);
+      ctxCol.lineTo(cx, cy + 12);
+      ctxCol.lineTo(cx - 3.5, cy + 3.5);
+      ctxCol.lineTo(cx - 12, cy);
+      ctxCol.lineTo(cx - 3.5, cy - 3.5);
+      ctxCol.closePath();
+      ctxCol.fill();
+    }
+    ctxCol.strokeStyle = 'rgba(56, 189, 248, 0.7)';
+    ctxCol.lineWidth = 3;
+    for (let x = size * 0.14; x < size * 0.86; x += size * 0.12) {
+      const cy = size * 0.84;
+      ctxCol.beginPath();
+      ctxCol.moveTo(x, cy - 14);
+      ctxCol.lineTo(x + 12, cy);
+      ctxCol.lineTo(x, cy + 14);
+      ctxCol.lineTo(x - 12, cy);
+      ctxCol.closePath();
+      ctxCol.stroke();
+    }
+  }
+
+  const nrm = ctxNrm.createImageData(size, size);
+  const rgh = ctxRgh.createImageData(size, size);
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      const w = Math.sin(x * 0.8) * Math.sin(y * 0.8);
+      const idx = (y * size + x) * 4;
+      nrm.data[idx] = Math.round(128 + w * 14);
+      nrm.data[idx + 1] = Math.round(128 + Math.cos(y * 0.8) * 14);
+      nrm.data[idx + 2] = 248;
+      nrm.data[idx + 3] = 255;
+      const rv = Math.round(158 + (1 - w * 0.5) * 32);
+      rgh.data[idx] = rv;
+      rgh.data[idx + 1] = rv;
+      rgh.data[idx + 2] = rv;
+      rgh.data[idx + 3] = 255;
+    }
+  }
+  ctxNrm.putImageData(nrm, 0, 0);
+  ctxRgh.putImageData(rgh, 0, 0);
+
+  return {
+    map: finalizeTexture(cCol, true),
+    normalMap: finalizeTexture(cNrm, false),
+    roughnessMap: finalizeTexture(cRgh, false),
+  };
+}
+
+export function bakeFoxArcaneFloorTexture(size = 512): PbrTextureSet {
+  const [c, ctx] = makeCanvas(size);
+  const cx = size * 0.5;
+  const cy = size * 0.5;
+  ctx.clearRect(0, 0, size, size);
+
+  const glow = ctx.createRadialGradient(cx, cy, size * 0.06, cx, cy, size * 0.48);
+  glow.addColorStop(0.0, 'rgba(254, 240, 138, 0.28)');
+  glow.addColorStop(0.45, 'rgba(250, 204, 21, 0.22)');
+  glow.addColorStop(0.76, 'rgba(56, 189, 248, 0.24)');
+  glow.addColorStop(1.0, 'rgba(0, 0, 0, 0.0)');
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, size, size);
+
+  const rings = [
+    { r: 0.45, w: 6, col: 'rgba(253, 224, 71, 0.95)' },
+    { r: 0.41, w: 2.5, col: 'rgba(125, 211, 252, 0.85)' },
+    { r: 0.34, w: 5, col: 'rgba(250, 204, 21, 0.92)' },
+    { r: 0.22, w: 3, col: 'rgba(56, 189, 248, 0.82)' },
+  ];
+  for (const rg of rings) {
+    ctx.strokeStyle = rg.col;
+    ctx.lineWidth = rg.w;
+    ctx.beginPath();
+    ctx.arc(cx, cy, size * rg.r, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+
+  ctx.strokeStyle = 'rgba(254, 249, 195, 0.88)';
+  ctx.lineWidth = 3.5;
+  for (let rot = 0; rot < 2; rot++) {
+    ctx.beginPath();
+    for (let i = 0; i < 4; i++) {
+      const a = (i * Math.PI) / 2 + rot * (Math.PI / 4);
+      const px = cx + Math.cos(a) * size * 0.41;
+      const py = cy + Math.sin(a) * size * 0.41;
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+    ctx.stroke();
+  }
+
+  ctx.strokeStyle = 'rgba(253, 224, 71, 0.9)';
+  ctx.lineWidth = 3;
+  for (let i = 0; i < 16; i++) {
+    const a = (i * Math.PI * 2) / 16;
+    ctx.beginPath();
+    ctx.moveTo(cx + Math.cos(a) * size * 0.355, cy + Math.sin(a) * size * 0.355);
+    ctx.lineTo(cx + Math.cos(a) * size * 0.395, cy + Math.sin(a) * size * 0.395);
+    ctx.stroke();
+  }
+
+  return { map: finalizeTexture(c, true) };
+}

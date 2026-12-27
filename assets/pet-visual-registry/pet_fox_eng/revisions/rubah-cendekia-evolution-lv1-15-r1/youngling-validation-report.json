@@ -1,0 +1,134 @@
+{
+  "validatedAt": "2026-12-27T02:05:03.442Z",
+  "renderer": "Three.js r187 GLTFLoader + RoomEnvironment + ACESFilmicToneMapping (Playwright Chromium WebGL2)",
+  "glbs": [
+    {
+      "file": "rubah-cendekia-youngling-lv3.glb",
+      "bytes": 8570040,
+      "sha256": "4e1beabd8fa6f2b216b08a9b1af2d22ce29c0c6f78c916a3fb9dcf7b70d706cc",
+      "meshes": 14,
+      "materials": 13,
+      "textures": 26,
+      "joints": 21,
+      "vertices": 67502,
+      "triangles": 23772,
+      "multiBoneRatio": 0.3908,
+      "morphDeltaMax": 0.1866,
+      "animations": [
+        "Idle_Grounded",
+        "Blink",
+        "Head_Look",
+        "Tail_Sway",
+        "Wing_Flap_Grounded",
+        "Wing_Fold",
+        "Happy_Reaction",
+        "Feeding_Reaction",
+        "Walk",
+        "Evolution_Flourish"
+      ],
+      "bounds": {
+        "min": [
+          -0.3406,
+          0.0023,
+          -0.8467
+        ],
+        "max": [
+          0.3406,
+          1.2496,
+          0.5846
+        ],
+        "size": [
+          0.6811,
+          1.2472,
+          1.4314
+        ]
+      }
+    }
+  ],
+  "pngs": [
+    {
+      "file": "rubah-cendekia-youngling-front.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 321921,
+      "fgCoverage": 0.1773,
+      "fgMeanLum": 0.7098,
+      "silhouetteBox": {
+        "minX": 212,
+        "minY": 152,
+        "maxX": 748,
+        "maxY": 832
+      }
+    },
+    {
+      "file": "rubah-cendekia-youngling-three-quarter.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 374214,
+      "fgCoverage": 0.2112,
+      "fgMeanLum": 0.7295,
+      "silhouetteBox": {
+        "minX": 216,
+        "minY": 162,
+        "maxX": 742,
+        "maxY": 838
+      }
+    },
+    {
+      "file": "rubah-cendekia-youngling-side.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 370539,
+      "fgCoverage": 0.2372,
+      "fgMeanLum": 0.6862,
+      "silhouetteBox": {
+        "minX": 148,
+        "minY": 148,
+        "maxX": 812,
+        "maxY": 824
+      }
+    },
+    {
+      "file": "rubah-cendekia-youngling-back.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 352403,
+      "fgCoverage": 0.2397,
+      "fgMeanLum": 0.6673,
+      "silhouetteBox": {
+        "minX": 218,
+        "minY": 146,
+        "maxX": 740,
+        "maxY": 844
+      }
+    },
+    {
+      "file": "rubah-cendekia-youngling-podium.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 408944,
+      "fgCoverage": 0.5334,
+      "fgMeanLum": 0.609,
+      "silhouetteBox": {
+        "minX": 0,
+        "minY": 168,
+        "maxX": 958,
+        "maxY": 958
+      }
+    },
+    {
+      "file": "rubah-cendekia-youngling-poses-sheet.png",
+      "width": 1080,
+      "height": 1080,
+      "bytes": 654772,
+      "fgCoverage": 0.5152,
+      "fgMeanLum": 0.6043,
+      "silhouetteBox": {
+        "minX": 0,
+        "minY": 24,
+        "maxX": 1078,
+        "maxY": 1078
+      }
+    }
+  ]
+}

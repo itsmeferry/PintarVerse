@@ -3,8 +3,8 @@
 - Pet ID: `pet_fox_eng`
 - Display name: Rubah Cendekia
 - Subject: Bahasa Inggris
-- Visual status: **Starter Lv. 1–2 (`rubah-cendekia-starter-lv1-r1`) built & rendered; awaiting owner approval before Lv. 3–15**
-- Approval status: **pending owner approval (Starter `r1`)**
+- Visual status: **Starter Lv. 1–2 `r1` (`d432a96`) approved; complete Lv. 1–15 suite (`rubah-cendekia-evolution-lv1-15-r1`) built & rendered; awaiting owner approval**
+- Approval status: **Starter `r1` (`d432a96`) approved · Lv. 1–15 `r1` pending owner approval**
 - Render archive: `revisions/<revision-id>/`
 - Runtime caveat: Physical Android runtime testing has not yet been performed.
 
@@ -20,4 +20,5 @@
 
 ## Revision history
 
-- **`rubah-cendekia-starter-lv1-r1`** (Starter Lv. 1–2, `0.5872 × 1.0747 × 1.1926 m`, `8,340,172` B, SHA-256 `8ece25c180e278067d1d27dddb719b869666062d4496ffb6860d2c7064ce172e`, 21-bone rig, 10 clips + Blink morph) — **awaiting owner approval before Lv. 3–15**.
+- **`rubah-cendekia-starter-lv1-r1`** (`d432a96`, Starter Lv. 1–2, `0.5872 × 1.0747 × 1.1926 m`, `8,340,172` B, SHA-256 `8ece25c180e278067d1d27dddb719b869666062d4496ffb6860d2c7064ce172e`, 21-bone rig, 10 clips + Blink morph) — **owner approved**.
+- **`rubah-cendekia-evolution-lv1-15-r1`** (Complete Lv. 1–15 suite, 6 distinct SHA-256s, strict monotonic growth verified, Starter preserved byte-for-byte from `d432a96`, Ultimate `4.5738 × 4.2336 × 4.5248 m` / `12,319,572` B = `+94.7% W / +80.9% H / +76.6% D` vs Mythic) — **awaiting owner approval**.

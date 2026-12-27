@@ -1,0 +1,134 @@
+{
+  "validatedAt": "2026-12-27T02:16:23.702Z",
+  "renderer": "Three.js r187 GLTFLoader + RoomEnvironment + ACESFilmicToneMapping (Playwright Chromium WebGL2)",
+  "glbs": [
+    {
+      "file": "rubah-cendekia-mythic-lv11.glb",
+      "bytes": 11060060,
+      "sha256": "ec67233277befac830afca576b2e2fda9090328c657da11a38b86f0e5a1d9eca",
+      "meshes": 18,
+      "materials": 17,
+      "textures": 30,
+      "joints": 21,
+      "vertices": 101486,
+      "triangles": 35100,
+      "multiBoneRatio": 0.3386,
+      "morphDeltaMax": 0.296,
+      "animations": [
+        "Idle_Grounded",
+        "Blink",
+        "Head_Look",
+        "Tail_Sway",
+        "Wing_Flap_Grounded",
+        "Wing_Fold",
+        "Happy_Reaction",
+        "Feeding_Reaction",
+        "Walk",
+        "Evolution_Flourish"
+      ],
+      "bounds": {
+        "min": [
+          -1.1125,
+          0.0037,
+          -1.571
+        ],
+        "max": [
+          1.2364,
+          2.3442,
+          0.9911
+        ],
+        "size": [
+          2.3489,
+          2.3405,
+          2.5621
+        ]
+      }
+    }
+  ],
+  "pngs": [
+    {
+      "file": "rubah-cendekia-mythic-front.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 394745,
+      "fgCoverage": 0.1935,
+      "fgMeanLum": 0.749,
+      "silhouetteBox": {
+        "minX": 164,
+        "minY": 160,
+        "maxX": 818,
+        "maxY": 830
+      }
+    },
+    {
+      "file": "rubah-cendekia-mythic-three-quarter.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 403265,
+      "fgCoverage": 0.1977,
+      "fgMeanLum": 0.7593,
+      "silhouetteBox": {
+        "minX": 174,
+        "minY": 150,
+        "maxX": 828,
+        "maxY": 838
+      }
+    },
+    {
+      "file": "rubah-cendekia-mythic-side.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 395686,
+      "fgCoverage": 0.2151,
+      "fgMeanLum": 0.6855,
+      "silhouetteBox": {
+        "minX": 106,
+        "minY": 156,
+        "maxX": 796,
+        "maxY": 824
+      }
+    },
+    {
+      "file": "rubah-cendekia-mythic-back.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 402899,
+      "fgCoverage": 0.226,
+      "fgMeanLum": 0.6831,
+      "silhouetteBox": {
+        "minX": 124,
+        "minY": 172,
+        "maxX": 852,
+        "maxY": 842
+      }
+    },
+    {
+      "file": "rubah-cendekia-mythic-podium.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 458993,
+      "fgCoverage": 0.4956,
+      "fgMeanLum": 0.6154,
+      "silhouetteBox": {
+        "minX": 0,
+        "minY": 148,
+        "maxX": 958,
+        "maxY": 958
+      }
+    },
+    {
+      "file": "rubah-cendekia-mythic-poses-sheet.png",
+      "width": 1080,
+      "height": 1080,
+      "bytes": 753064,
+      "fgCoverage": 0.4735,
+      "fgMeanLum": 0.607,
+      "silhouetteBox": {
+        "minX": 0,
+        "minY": 24,
+        "maxX": 1078,
+        "maxY": 1078
+      }
+    }
+  ]
+}

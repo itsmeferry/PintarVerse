@@ -1,0 +1,280 @@
+{
+  "schemaVersion": 2,
+  "petId": "pet_fox_eng",
+  "displayName": "Rubah Cendekia",
+  "subject": "Bahasa Inggris",
+  "revision": "rubah-cendekia-evolution-lv1-15-r1",
+  "pipelineVersion": "v3.7.0-rubah-cendekia",
+  "status": "ready-for-owner-approval",
+  "starterApprovedRevision": "rubah-cendekia-starter-lv1-r1 (d432a96)",
+  "upAxis": "+Y",
+  "forwardAxis": "+Z",
+  "unitScale": 1.0,
+  "groundOffset": 0.0,
+  "stages": [
+    {
+      "stageKey": "starter",
+      "stageLevel": 1,
+      "levelRange": "Lv. 1\u20132",
+      "stageName": "Starter",
+      "model": "rubah-cendekia-starter-lv1.glb",
+      "bytes": 8340172,
+      "sha256": "8ece25c180e278067d1d27dddb719b869666062d4496ffb6860d2c7064ce172e",
+      "bounds": {
+        "min": [
+          -0.2936,
+          0.002,
+          -0.6886
+        ],
+        "max": [
+          0.2936,
+          1.0767,
+          0.504
+        ],
+        "size": [
+          0.5872,
+          1.0747,
+          1.1926
+        ]
+      },
+      "vertices": 66482,
+      "triangles": 23432,
+      "meshes": 12,
+      "materials": 11,
+      "textures": 23,
+      "joints": 21,
+      "animations": [
+        "Idle_Grounded",
+        "Blink",
+        "Head_Look",
+        "Tail_Sway",
+        "Wing_Flap_Grounded",
+        "Wing_Fold",
+        "Happy_Reaction",
+        "Feeding_Reaction",
+        "Walk",
+        "Evolution_Flourish"
+      ]
+    },
+    {
+      "stageKey": "youngling",
+      "stageLevel": 2,
+      "levelRange": "Lv. 3\u20134",
+      "stageName": "Youngling",
+      "model": "rubah-cendekia-youngling-lv3.glb",
+      "bytes": 8570040,
+      "sha256": "4e1beabd8fa6f2b216b08a9b1af2d22ce29c0c6f78c916a3fb9dcf7b70d706cc",
+      "bounds": {
+        "min": [
+          -0.3406,
+          0.0023,
+          -0.8467
+        ],
+        "max": [
+          0.3406,
+          1.2496,
+          0.5846
+        ],
+        "size": [
+          0.6811,
+          1.2472,
+          1.4314
+        ]
+      },
+      "vertices": 67502,
+      "triangles": 23772,
+      "meshes": 14,
+      "materials": 13,
+      "textures": 26,
+      "joints": 21,
+      "animations": [
+        "Idle_Grounded",
+        "Blink",
+        "Head_Look",
+        "Tail_Sway",
+        "Wing_Flap_Grounded",
+        "Wing_Fold",
+        "Happy_Reaction",
+        "Feeding_Reaction",
+        "Walk",
+        "Evolution_Flourish"
+      ]
+    },
+    {
+      "stageKey": "awakened",
+      "stageLevel": 3,
+      "levelRange": "Lv. 5\u20137",
+      "stageName": "Awakened",
+      "model": "rubah-cendekia-awakened-lv5.glb",
+      "bytes": 9805156,
+      "sha256": "fe3e910e1d66cd8aabd43ff6721a18b8d2af6199f845707a08d16c0e42cab8bc",
+      "bounds": {
+        "min": [
+          -0.4285,
+          0.0027,
+          -1.0334
+        ],
+        "max": [
+          0.4285,
+          1.4441,
+          0.6754
+        ],
+        "size": [
+          0.8569,
+          1.4414,
+          1.7088
+        ]
+      },
+      "vertices": 80714,
+      "triangles": 28176,
+      "meshes": 15,
+      "materials": 14,
+      "textures": 29,
+      "joints": 21,
+      "animations": [
+        "Idle_Grounded",
+        "Blink",
+        "Head_Look",
+        "Tail_Sway",
+        "Wing_Flap_Grounded",
+        "Wing_Fold",
+        "Happy_Reaction",
+        "Feeding_Reaction",
+        "Walk",
+        "Evolution_Flourish"
+      ]
+    },
+    {
+      "stageKey": "ascendant",
+      "stageLevel": 4,
+      "levelRange": "Lv. 8\u201310",
+      "stageName": "Ascendant",
+      "model": "rubah-cendekia-ascendant-lv8.glb",
+      "bytes": 10070876,
+      "sha256": "a0380431b8f5d8d301bd88c286d16951062f6a3f6911474230a1ae8e97226f8e",
+      "bounds": {
+        "min": [
+          -0.5454,
+          0.0031,
+          -1.2675
+        ],
+        "max": [
+          0.8478,
+          1.682,
+          0.7862
+        ],
+        "size": [
+          1.3932,
+          1.6788,
+          2.0538
+        ]
+      },
+      "vertices": 84038,
+      "triangles": 29284,
+      "meshes": 17,
+      "materials": 16,
+      "textures": 30,
+      "joints": 21,
+      "animations": [
+        "Idle_Grounded",
+        "Blink",
+        "Head_Look",
+        "Tail_Sway",
+        "Wing_Flap_Grounded",
+        "Wing_Fold",
+        "Happy_Reaction",
+        "Feeding_Reaction",
+        "Walk",
+        "Evolution_Flourish"
+      ]
+    },
+    {
+      "stageKey": "mythic",
+      "stageLevel": 5,
+      "levelRange": "Lv. 11\u201314",
+      "stageName": "Mythic",
+      "model": "rubah-cendekia-mythic-lv11.glb",
+      "bytes": 11060060,
+      "sha256": "ec67233277befac830afca576b2e2fda9090328c657da11a38b86f0e5a1d9eca",
+      "bounds": {
+        "min": [
+          -1.1125,
+          0.0037,
+          -1.571
+        ],
+        "max": [
+          1.2364,
+          2.3442,
+          0.9911
+        ],
+        "size": [
+          2.3489,
+          2.3405,
+          2.5621
+        ]
+      },
+      "vertices": 101486,
+      "triangles": 35100,
+      "meshes": 18,
+      "materials": 17,
+      "textures": 30,
+      "joints": 21,
+      "animations": [
+        "Idle_Grounded",
+        "Blink",
+        "Head_Look",
+        "Tail_Sway",
+        "Wing_Flap_Grounded",
+        "Wing_Fold",
+        "Happy_Reaction",
+        "Feeding_Reaction",
+        "Walk",
+        "Evolution_Flourish"
+      ]
+    },
+    {
+      "stageKey": "ultimate",
+      "stageLevel": 6,
+      "levelRange": "Lv. 15",
+      "stageName": "Ultimate",
+      "model": "rubah-cendekia-ultimate-lv15.glb",
+      "bytes": 12319572,
+      "sha256": "dd891b2366b8d2ca0fcceab6f535b31456c12148060e34764b418df2d94c81c1",
+      "bounds": {
+        "min": [
+          -2.2864,
+          0.0049,
+          -2.5035
+        ],
+        "max": [
+          2.2874,
+          4.2385,
+          2.0213
+        ],
+        "size": [
+          4.5738,
+          4.2336,
+          4.5248
+        ]
+      },
+      "vertices": 111240,
+      "triangles": 39152,
+      "meshes": 24,
+      "materials": 22,
+      "textures": 33,
+      "joints": 21,
+      "animations": [
+        "Idle_Grounded",
+        "Blink",
+        "Head_Look",
+        "Tail_Sway",
+        "Wing_Flap_Grounded",
+        "Wing_Fold",
+        "Happy_Reaction",
+        "Feeding_Reaction",
+        "Walk",
+        "Evolution_Flourish"
+      ]
+    }
+  ]
+}

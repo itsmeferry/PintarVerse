@@ -12,6 +12,7 @@ import {
   bakeFoxScarfTextures,
   bakeGoldArmorTextures,
 } from './pbrTextureBakery';
+import { attachFoxScholarEvolutionGear } from './foxEvolutionAccessories';
 import { exportSceneToGlbBuffer, renderGlbShots } from './renderHarness';
 
 export const FOX_BONE_NAMES = [
@@ -146,7 +147,7 @@ export const FOX_STAGE_CONFIGS: Record<FoxStageKey, FoxStageConfig> = {
     tailScale: 1.32,
     earScale: 1.12,
     armorTier: 5,
-    shotDistanceMul: 2.52,
+    shotDistanceMul: 2.76,
   },
 };
 
@@ -1103,6 +1104,19 @@ function buildFoxStage(cfg: FoxStageConfig): { rootGroup: THREE.Group; clips: TH
   rootGroup.add(makeSkinnedMesh('Fox_Features_Dark', mergeSkinnedGeometries(darkParts), darkMat, skeleton, false));
   rootGroup.add(makeSkinnedMesh('Fox_Scarf_Crimson', mergeSkinnedGeometries(scarfParts), scarfMat, skeleton));
   rootGroup.add(makeSkinnedMesh('Fox_Medallion_Gold', mergeSkinnedGeometries(goldParts), goldMat, skeleton));
+
+  attachFoxScholarEvolutionGear({
+    tier: cfg.armorTier,
+    S,
+    TS,
+    skeleton,
+    rootGroup,
+    v,
+    bw: (bone, weight) => bw(bone as FoxBoneName, weight),
+    skinStaticGeometry,
+    makeSkinnedMesh,
+    buildScaledTorus,
+  });
 
   // =========================================================
   // 8. ALL 10 STANDARD ANIMATION CLIPS (21-bone quadruped fox rig + Blink!)
