@@ -1,0 +1,134 @@
+{
+  "validatedAt": "2026-12-28T04:32:58.213Z",
+  "renderer": "Three.js r187 GLTFLoader + RoomEnvironment + ACESFilmicToneMapping (Playwright Chromium WebGL2)",
+  "glbs": [
+    {
+      "file": "rubah-cendekia-ascendant-lv8.glb",
+      "bytes": 10107048,
+      "sha256": "cf7c1d364e7b6cba515c74a5d643bf8c331dde627ce4e94a7dbe74782a9d315d",
+      "meshes": 16,
+      "materials": 15,
+      "textures": 27,
+      "joints": 21,
+      "vertices": 87801,
+      "triangles": 29472,
+      "multiBoneRatio": 0.4689,
+      "morphDeltaMax": 0.2413,
+      "animations": [
+        "Idle_Grounded",
+        "Blink",
+        "Head_Look",
+        "Tail_Sway",
+        "Wing_Flap_Grounded",
+        "Wing_Fold",
+        "Happy_Reaction",
+        "Feeding_Reaction",
+        "Walk",
+        "Evolution_Flourish"
+      ],
+      "bounds": {
+        "min": [
+          -1.023,
+          0.003,
+          -1.5011
+        ],
+        "max": [
+          1.023,
+          1.9884,
+          0.4935
+        ],
+        "size": [
+          2.046,
+          1.9854,
+          1.9946
+        ]
+      }
+    }
+  ],
+  "pngs": [
+    {
+      "file": "rubah-cendekia-ascendant-front.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 423473,
+      "fgCoverage": 0.2275,
+      "fgMeanLum": 0.7466,
+      "silhouetteBox": {
+        "minX": 184,
+        "minY": 144,
+        "maxX": 766,
+        "maxY": 840
+      }
+    },
+    {
+      "file": "rubah-cendekia-ascendant-three-quarter.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 437382,
+      "fgCoverage": 0.2453,
+      "fgMeanLum": 0.7516,
+      "silhouetteBox": {
+        "minX": 186,
+        "minY": 144,
+        "maxX": 818,
+        "maxY": 842
+      }
+    },
+    {
+      "file": "rubah-cendekia-ascendant-side.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 388165,
+      "fgCoverage": 0.2259,
+      "fgMeanLum": 0.6938,
+      "silhouetteBox": {
+        "minX": 138,
+        "minY": 144,
+        "maxX": 784,
+        "maxY": 828
+      }
+    },
+    {
+      "file": "rubah-cendekia-ascendant-back.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 400841,
+      "fgCoverage": 0.2468,
+      "fgMeanLum": 0.6632,
+      "silhouetteBox": {
+        "minX": 186,
+        "minY": 156,
+        "maxX": 808,
+        "maxY": 842
+      }
+    },
+    {
+      "file": "rubah-cendekia-ascendant-podium.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 490489,
+      "fgCoverage": 0.5546,
+      "fgMeanLum": 0.6332,
+      "silhouetteBox": {
+        "minX": 0,
+        "minY": 144,
+        "maxX": 958,
+        "maxY": 958
+      }
+    },
+    {
+      "file": "rubah-cendekia-ascendant-poses-sheet.png",
+      "width": 1080,
+      "height": 1080,
+      "bytes": 792092,
+      "fgCoverage": 0.5303,
+      "fgMeanLum": 0.626,
+      "silhouetteBox": {
+        "minX": 0,
+        "minY": 24,
+        "maxX": 1078,
+        "maxY": 1078
+      }
+    }
+  ]
+}

@@ -1,0 +1,300 @@
+{
+  "schemaVersion": 2,
+  "petId": "pet_fox_eng",
+  "displayName": "Rubah Cendekia (Bahasa Inggris)",
+  "revision": "rubah-cendekia-evolution-lv1-15-r2",
+  "status": "awaiting_owner_approval",
+  "upAxis": "+Y",
+  "forwardAxis": "+Z",
+  "unitScale": 1.0,
+  "groundOffset": 0.0,
+  "pipelineVersion": "v3.8.0-rubah-cendekia-upright-r2",
+  "preservedFromR1": [
+    "starter",
+    "youngling",
+    "awakened"
+  ],
+  "stages": [
+    {
+      "stageKey": "starter",
+      "stageLevel": 1,
+      "levelRange": [
+        1,
+        2
+      ],
+      "stageName": "Starter",
+      "stance": "quadruped",
+      "tailCount": 1,
+      "model": "rubah-cendekia-starter-lv1.glb",
+      "bytes": 8340172,
+      "sha256": "8ece25c180e278067d1d27dddb719b869666062d4496ffb6860d2c7064ce172e",
+      "bounds": {
+        "min": [
+          -0.2936,
+          0.002,
+          -0.6886
+        ],
+        "max": [
+          0.2936,
+          1.0767,
+          0.504
+        ],
+        "size": [
+          0.5872,
+          1.0747,
+          1.1926
+        ]
+      },
+      "joints": 21,
+      "triangles": 23432,
+      "animations": [
+        "Idle_Grounded",
+        "Blink",
+        "Head_Look",
+        "Tail_Sway",
+        "Wing_Flap_Grounded",
+        "Wing_Fold",
+        "Happy_Reaction",
+        "Feeding_Reaction",
+        "Walk",
+        "Evolution_Flourish"
+      ],
+      "preservedFromR1": true
+    },
+    {
+      "stageKey": "youngling",
+      "stageLevel": 3,
+      "levelRange": [
+        3,
+        4
+      ],
+      "stageName": "Youngling",
+      "stance": "quadruped",
+      "tailCount": 1,
+      "model": "rubah-cendekia-youngling-lv3.glb",
+      "bytes": 8570040,
+      "sha256": "4e1beabd8fa6f2b216b08a9b1af2d22ce29c0c6f78c916a3fb9dcf7b70d706cc",
+      "bounds": {
+        "min": [
+          -0.3406,
+          0.0023,
+          -0.8467
+        ],
+        "max": [
+          0.3406,
+          1.2496,
+          0.5846
+        ],
+        "size": [
+          0.6811,
+          1.2472,
+          1.4314
+        ]
+      },
+      "joints": 21,
+      "triangles": 23772,
+      "animations": [
+        "Idle_Grounded",
+        "Blink",
+        "Head_Look",
+        "Tail_Sway",
+        "Wing_Flap_Grounded",
+        "Wing_Fold",
+        "Happy_Reaction",
+        "Feeding_Reaction",
+        "Walk",
+        "Evolution_Flourish"
+      ],
+      "preservedFromR1": true
+    },
+    {
+      "stageKey": "awakened",
+      "stageLevel": 5,
+      "levelRange": [
+        5,
+        7
+      ],
+      "stageName": "Awakened",
+      "stance": "quadruped",
+      "tailCount": 1,
+      "model": "rubah-cendekia-awakened-lv5.glb",
+      "bytes": 9805156,
+      "sha256": "fe3e910e1d66cd8aabd43ff6721a18b8d2af6199f845707a08d16c0e42cab8bc",
+      "bounds": {
+        "min": [
+          -0.4285,
+          0.0027,
+          -1.0334
+        ],
+        "max": [
+          0.4285,
+          1.4441,
+          0.6754
+        ],
+        "size": [
+          0.8569,
+          1.4414,
+          1.7088
+        ]
+      },
+      "joints": 21,
+      "triangles": 28176,
+      "animations": [
+        "Idle_Grounded",
+        "Blink",
+        "Head_Look",
+        "Tail_Sway",
+        "Wing_Flap_Grounded",
+        "Wing_Fold",
+        "Happy_Reaction",
+        "Feeding_Reaction",
+        "Walk",
+        "Evolution_Flourish"
+      ],
+      "preservedFromR1": true
+    },
+    {
+      "stageKey": "ascendant",
+      "stageLevel": 8,
+      "levelRange": [
+        8,
+        10
+      ],
+      "stageName": "Ascendant",
+      "stance": "upright_bipedal",
+      "tailCount": 3,
+      "model": "rubah-cendekia-ascendant-lv8.glb",
+      "bytes": 10107048,
+      "sha256": "cf7c1d364e7b6cba515c74a5d643bf8c331dde627ce4e94a7dbe74782a9d315d",
+      "bounds": {
+        "min": [
+          -1.023,
+          0.003,
+          -1.5011
+        ],
+        "max": [
+          1.023,
+          1.9884,
+          0.4935
+        ],
+        "size": [
+          2.046,
+          1.9854,
+          1.9946
+        ]
+      },
+      "joints": 21,
+      "triangles": 29472,
+      "animations": [
+        "Idle_Grounded",
+        "Blink",
+        "Head_Look",
+        "Tail_Sway",
+        "Wing_Flap_Grounded",
+        "Wing_Fold",
+        "Happy_Reaction",
+        "Feeding_Reaction",
+        "Walk",
+        "Evolution_Flourish"
+      ],
+      "preservedFromR1": false
+    },
+    {
+      "stageKey": "mythic",
+      "stageLevel": 11,
+      "levelRange": [
+        11,
+        14
+      ],
+      "stageName": "Mythic",
+      "stance": "upright_bipedal",
+      "tailCount": 5,
+      "model": "rubah-cendekia-mythic-lv11.glb",
+      "bytes": 11221736,
+      "sha256": "b1177b2e8595ea7ede501a9342496eb47ce0e52a76afc97995eb2f2508b9257e",
+      "bounds": {
+        "min": [
+          -1.4587,
+          0.0036,
+          -1.8747
+        ],
+        "max": [
+          1.4587,
+          2.6575,
+          1.08
+        ],
+        "size": [
+          2.9174,
+          2.6539,
+          2.9547
+        ]
+      },
+      "joints": 21,
+      "triangles": 31930,
+      "animations": [
+        "Idle_Grounded",
+        "Blink",
+        "Head_Look",
+        "Tail_Sway",
+        "Wing_Flap_Grounded",
+        "Wing_Fold",
+        "Happy_Reaction",
+        "Feeding_Reaction",
+        "Walk",
+        "Evolution_Flourish"
+      ],
+      "preservedFromR1": false
+    },
+    {
+      "stageKey": "ultimate",
+      "stageLevel": 15,
+      "levelRange": [
+        15,
+        15
+      ],
+      "stageName": "Ultimate",
+      "stance": "upright_bipedal",
+      "tailCount": 7,
+      "model": "rubah-cendekia-ultimate-lv15.glb",
+      "bytes": 12650488,
+      "sha256": "97260e7c18a868266274b492b42da21e50e44bf94320342bcb33cd11a0d3067d",
+      "bounds": {
+        "min": [
+          -2.2387,
+          0.0048,
+          -2.7372
+        ],
+        "max": [
+          2.2387,
+          4.6187,
+          1.9992
+        ],
+        "size": [
+          4.4775,
+          4.614,
+          4.7364
+        ]
+      },
+      "joints": 21,
+      "triangles": 40414,
+      "animations": [
+        "Idle_Grounded",
+        "Blink",
+        "Head_Look",
+        "Tail_Sway",
+        "Wing_Flap_Grounded",
+        "Wing_Fold",
+        "Happy_Reaction",
+        "Feeding_Reaction",
+        "Walk",
+        "Evolution_Flourish"
+      ],
+      "preservedFromR1": false
+    }
+  ],
+  "ultimateVsMythicJumpPercent": {
+    "widthPercent": 53.5,
+    "heightPercent": 73.9,
+    "depthPercent": 60.3
+  }
+}

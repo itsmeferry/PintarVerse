@@ -1,2 +1,3 @@
-import { registerFoxStageEntry } from './foxEvolutionKit';
-registerFoxStageEntry('ultimate');
+import { registerUprightFoxStageEntry } from './foxUprightKit';
+
+registerUprightFoxStageEntry('ultimate');

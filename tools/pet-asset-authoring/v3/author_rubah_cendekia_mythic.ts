@@ -1,2 +1,3 @@
-import { registerFoxStageEntry } from './foxEvolutionKit';
-registerFoxStageEntry('mythic');
+import { registerUprightFoxStageEntry } from './foxUprightKit';
+
+registerUprightFoxStageEntry('mythic');
