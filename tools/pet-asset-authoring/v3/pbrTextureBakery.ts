@@ -2923,19 +2923,16 @@ function writeNormalFromHeights(
 }
 
 // =========================================================================
-// CITAH LARI (pet_cheetah_pjok) PBR TEXTURE BAKERS
+// CITAH LARI (pet_cheetah_pjok) PBR TEXTURE BAKERS — r2 Mockup-Faithful
 // =========================================================================
 
-export type CheetahFurVariant = 'golden' | 'cream' | 'tail' | 'ear_outer' | 'ear_inner' | 'head';
+export type CheetahFurVariant = 'golden' | 'cream' | 'tail' | 'ear_outer' | 'ear_inner' | 'head' | 'paw';
 
 /**
- * Bakes plush stylized golden cheetah fur PBR textures (albedo, normal, roughness).
- * - 'golden': vibrant warm amber-gold coat with crisp organic dark-espresso spots.
- * - 'head': warm golden-amber crown/cheek coat with lighter forehead & delicate smaller spots.
- * - 'tail': golden spotted root transitioning into iconic alternating dark-espresso & gold rings + cream tip.
- * - 'cream': velvety warm ivory-cream belly/muzzle/paw fur.
- * - 'ear_outer': warm golden base blending to deep espresso-brown ear back rim.
- * - 'ear_inner': soft warm peach-cream inner ear fur.
+ * Bakes sunny golden-orange plush cheetah fur PBR textures (r2):
+ * - Cleaner, rounder polka-dot espresso spots (no muddy smudges or stretched smears).
+ * - Head variant keeps center-front bridge clean & bright, placing delicate dots gently on upper/side crown.
+ * - Paw variant blends sunny golden-orange smoothly down into warm ivory-cream toes (no harsh step line!).
  */
 export function bakeCheetahFurTextures(size = 512, variant: CheetahFurVariant = 'golden'): PbrTextureSet {
   const [cCol, ctxCol] = makeCanvas(size);
@@ -2956,24 +2953,32 @@ export function bakeCheetahFurTextures(size = 512, variant: CheetahFurVariant = 
     return t * t * (3 - 2 * t);
   };
 
-  // Pre-build deterministic spot centers in UV space so spots are crisp, varied & tile smoothly in U
+  // Evenly-spaced small crisp round cheetah dots via jittered grid (avoids overlapping blobs!)
   const spots: Array<{ u: number; v: number; ru: number; rv: number; rot: number; strength: number }> = [];
-  if (variant === 'golden' || variant === 'head' || variant === 'tail') {
-    const count = variant === 'golden' ? 74 : variant === 'head' ? 32 : 26;
-    for (let i = 0; i < count; i++) {
-      const u = hash(i * 1.37, 4.19);
-      const v = variant === 'tail' ? 0.04 + hash(i * 2.13, 9.41) * 0.44 : 0.05 + hash(i * 2.13, 9.41) * 0.9;
-      const baseR =
-        variant === 'head'
-          ? 0.020 + hash(i * 3.11, 7.03) * 0.020
-          : variant === 'tail'
-            ? 0.028 + hash(i * 3.11, 7.03) * 0.024
-            : 0.026 + hash(i * 3.11, 7.03) * 0.028;
-      const elong = 0.72 + hash(i * 4.71, 2.57) * 0.52;
-      const rot = (hash(i * 5.29, 1.83) - 0.5) * 1.4;
-      const strength = 0.88 + hash(i * 6.07, 3.19) * 0.12;
-      spots.push({ u, v, ru: baseR, rv: baseR * elong, rot, strength });
+  if (variant === 'golden' || variant === 'tail') {
+    const cols = variant === 'golden' ? 9 : 6;
+    const rows = variant === 'golden' ? 8 : 4;
+    for (let gy = 0; gy < rows; gy++) {
+      for (let gx = 0; gx < cols; gx++) {
+        const seed = gy * cols + gx + 1;
+        const jx = (hash(seed * 1.9, 3.7) - 0.5) * 0.42;
+        const jy = (hash(seed * 2.7, 7.1) - 0.5) * 0.42;
+        const u = (gx + 0.5 + jx + cols) % cols / cols;
+        const vMax = variant === 'tail' ? 0.40 : 0.94;
+        const vMin = variant === 'tail' ? 0.04 : 0.06;
+        const v = vMin + ((gy + 0.5 + jy) / rows) * (vMax - vMin);
+        const r = variant === 'tail'
+          ? 0.024 + hash(seed * 3.1, 1.3) * 0.010
+          : 0.021 + hash(seed * 3.1, 1.3) * 0.013;
+        const elong = 0.86 + hash(seed * 4.3, 5.9) * 0.28;
+        const rot = (hash(seed * 5.7, 2.3) - 0.5) * 0.9;
+        spots.push({ u, v, ru: r, rv: r * elong, rot, strength: 0.95 });
+      }
     }
+  } else if (variant === 'head') {
+    // Keep head UV super clean — sparse soft round spots ONLY on upper crown/sides (no forehead smudge!)
+    // On SphereGeometry, front face is around u=0.25/0.75 depending on rotation; actual head spots are placed cleanly in 3D on upper/side crown only!
+    // Leave base head albedo silky pure sunny golden-orange so zero blurry stretched spots appear between eyes!
   }
 
   for (let y = 0; y < size; y++) {
@@ -2981,91 +2986,86 @@ export function bakeCheetahFurTextures(size = 512, variant: CheetahFurVariant = 
     for (let x = 0; x < size; x++) {
       const u = x / (size - 1);
 
-      const softA = Math.sin(u * Math.PI * 18 + Math.sin(v * Math.PI * 5) * 0.75);
-      const softB = Math.cos(u * Math.PI * 36 + v * 10 + hash(Math.floor(u * 14), Math.floor(v * 7)) * 2.2);
-      const macro = Math.sin(v * Math.PI) * 0.28 + Math.cos(u * Math.PI * 2) * 0.12;
-      const tuft = 0.54 + 0.12 * softA + 0.08 * softB + 0.14 * macro;
-      const micro = hash(x, y) * 0.04;
-      const f = Math.max(0, Math.min(1, tuft * 0.92 + micro));
+      const softA = Math.sin(u * Math.PI * 20 + Math.sin(v * Math.PI * 4) * 0.5);
+      const softB = Math.cos(u * Math.PI * 34 + v * 8);
+      const tuft = 0.54 + 0.08 * softA + 0.05 * softB;
+      const micro = hash(x, y) * 0.025;
+      const f = Math.max(0, Math.min(1, tuft * 0.94 + micro));
       heights[y * size + x] = f;
 
-      let r = 248;
-      let g = 186;
-      let b = 58;
-      let roughVal = 0.76 + (1 - f) * 0.12;
+      // Sunny warm marigold-orange base matching concept mockup!
+      let r = lerp(236, 255, f);
+      let g = lerp(128, 168, f);
+      let b = lerp(20, 44, f);
+      let roughVal = 0.78 + (1 - f) * 0.08;
 
       if (variant === 'cream') {
-        r = lerp(242, 255, f);
-        g = lerp(220, 242, f);
-        b = lerp(176, 212, f);
-        roughVal = 0.80 + (1 - f) * 0.10;
+        r = lerp(246, 255, f);
+        g = lerp(228, 246, f);
+        b = lerp(194, 222, f);
+        roughVal = 0.82 + (1 - f) * 0.06;
       } else if (variant === 'ear_inner') {
-        r = lerp(236, 252, f * 0.7 + v * 0.3);
-        g = lerp(188, 214, f * 0.7 + v * 0.3);
-        b = lerp(150, 178, f * 0.7 + v * 0.3);
-        roughVal = 0.82 + (1 - f) * 0.08;
+        r = lerp(242, 255, f * 0.6 + v * 0.4);
+        g = lerp(192, 222, f * 0.6 + v * 0.4);
+        b = lerp(152, 184, f * 0.6 + v * 0.4);
+        roughVal = 0.84 + (1 - f) * 0.06;
       } else if (variant === 'ear_outer') {
-        const rimBlend = smoothstep(0.45, 0.82, v);
-        const goR = lerp(228, 252, f);
-        const goG = lerp(136, 178, f);
-        const goB = lerp(22, 48, f);
-        const dkR = lerp(42, 68, f);
-        const dkG = lerp(26, 44, f);
-        const dkB = lerp(18, 30, f);
-        r = lerp(goR, dkR, rimBlend);
-        g = lerp(goG, dkG, rimBlend);
-        b = lerp(goB, dkB, rimBlend);
-      } else {
-        // Rich warm golden-marigold cheetah fur matching concept art
-        const warmth = 0.5 + 0.5 * Math.sin(v * Math.PI);
-        r = lerp(228, 252, f * 0.76 + warmth * 0.24);
-        g = lerp(128, 178, f * 0.72 + warmth * 0.20);
-        b = lerp(18, 48, f * 0.58);
+        const rimBlend = smoothstep(0.56, 0.86, v);
+        r = lerp(r, lerp(52, 74, f), rimBlend);
+        g = lerp(g, lerp(30, 46, f), rimBlend);
+        b = lerp(b, lerp(18, 28, f), rimBlend);
+      } else if (variant === 'paw') {
+        // Smooth sunlit golden ankle fading gracefully into plush ivory-cream paw!
+        const creamFade = smoothstep(0.42, 0.78, v);
+        r = lerp(r, lerp(246, 255, f), creamFade);
+        g = lerp(g, lerp(228, 246, f), creamFade);
+        b = lerp(b, lerp(194, 222, f), creamFade);
+      } else if (variant === 'head') {
+        // Subtle sunlit warmth gradient across crown -> cheeks
+        const warmth = Math.sin(v * Math.PI);
+        r = lerp(236, 255, f * 0.7 + warmth * 0.3);
+        g = lerp(128, 168, f * 0.68 + warmth * 0.32);
+        b = lerp(20, 44, f * 0.65);
+      } else if (variant === 'tail') {
+        if (v > 0.42) {
+          const bandWave = Math.sin(((v - 0.42) / 0.44) * Math.PI * 6.5);
+          const band = smoothstep(0.08, 0.28, bandWave);
+          const tipBlack = smoothstep(0.81, 0.87, v) * (1 - smoothstep(0.91, 0.96, v));
+          const tipCream = smoothstep(0.90, 0.96, v);
+          const dk = Math.max(band * (1 - tipCream), tipBlack);
+          r = lerp(r, lerp(38, 56, f), dk * 0.95);
+          g = lerp(g, lerp(22, 34, f), dk * 0.95);
+          b = lerp(b, lerp(14, 24, f), dk * 0.95);
+          r = lerp(r, lerp(246, 255, f), tipCream);
+          g = lerp(g, lerp(232, 248, f), tipCream);
+          b = lerp(b, lerp(206, 228, f), tipCream);
+        }
+      }
 
-        if (variant === 'tail') {
-          // Tail rings in V > 0.45: alternating dark espresso bands & bright gold, cream tip after 0.90
-          if (v > 0.46) {
-            const bandWave = Math.sin(((v - 0.46) / 0.44) * Math.PI * 6.5);
-            const band = smoothstep(0.05, 0.28, bandWave);
-            const tipBlack = smoothstep(0.82, 0.88, v) * (1 - smoothstep(0.93, 0.97, v));
-            const tipCream = smoothstep(0.92, 0.97, v);
-            const dk = Math.max(band * (1 - tipCream), tipBlack);
-            r = lerp(r, lerp(34, 52, f), dk * 0.94);
-            g = lerp(g, lerp(20, 32, f), dk * 0.94);
-            b = lerp(b, lerp(14, 24, f), dk * 0.94);
-            r = lerp(r, lerp(242, 255, f), tipCream);
-            g = lerp(g, lerp(228, 246, f), tipCream);
-            b = lerp(b, lerp(202, 226, f), tipCream);
+      if (spots.length > 0) {
+        let spotMask = 0;
+        for (let s = 0; s < spots.length; s++) {
+          const sp = spots[s];
+          let du = u - sp.u;
+          if (du > 0.5) du -= 1;
+          if (du < -0.5) du += 1;
+          const dv = v - sp.v;
+          if (Math.abs(du) > sp.ru * 1.4 || Math.abs(dv) > sp.rv * 1.4) continue;
+          const cr = Math.cos(sp.rot);
+          const sr = Math.sin(sp.rot);
+          const rx = (du * cr - dv * sr) / sp.ru;
+          const ry = (du * sr + dv * cr) / sp.rv;
+          const dist = Math.sqrt(rx * rx + ry * ry);
+          if (dist < 1.1) {
+            const m = (1 - smoothstep(0.72, 1.02, dist)) * sp.strength;
+            if (m > spotMask) spotMask = m;
           }
         }
-
-        // Crisp organic cheetah spots (wrapping cleanly across U seam)
-        if (spots.length > 0) {
-          let spotMask = 0;
-          for (let s = 0; s < spots.length; s++) {
-            const sp = spots[s];
-            let du = u - sp.u;
-            if (du > 0.5) du -= 1;
-            if (du < -0.5) du += 1;
-            const dv = v - sp.v;
-            // Fast bounding reject
-            if (Math.abs(du) > sp.ru * 1.8 || Math.abs(dv) > sp.rv * 1.8) continue;
-            const cr = Math.cos(sp.rot);
-            const sr = Math.sin(sp.rot);
-            const rx = (du * cr - dv * sr) / sp.ru;
-            const ry = (du * sr + dv * cr) / sp.rv;
-            const dist = Math.sqrt(rx * rx + ry * ry);
-            if (dist < 1.15) {
-              const m = (1 - smoothstep(0.68, 1.06, dist)) * sp.strength;
-              if (m > spotMask) spotMask = m;
-            }
-          }
-          if (spotMask > 0.001) {
-            r = lerp(r, lerp(34, 56, f), spotMask * 0.94);
-            g = lerp(g, lerp(20, 36, f), spotMask * 0.94);
-            b = lerp(b, lerp(14, 26, f), spotMask * 0.94);
-            roughVal = lerp(roughVal, 0.84, spotMask * 0.5);
-          }
+        if (spotMask > 0.001) {
+          r = lerp(r, lerp(40, 58, f), spotMask * 0.92);
+          g = lerp(g, lerp(24, 36, f), spotMask * 0.92);
+          b = lerp(b, lerp(16, 24, f), spotMask * 0.92);
+          roughVal = lerp(roughVal, 0.84, spotMask * 0.35);
         }
       }
 
@@ -3085,11 +3085,12 @@ export function bakeCheetahFurTextures(size = 512, variant: CheetahFurVariant = 
 
   ctxCol.putImageData(col, 0, 0);
   ctxRgh.putImageData(rgh, 0, 0);
-  writeNormalFromHeights(ctxNrm, heights, size, variant === "ear_inner" ? 0.5 : 0.88);
+  writeNormalFromHeights(ctxNrm, heights, size, variant === 'ear_inner' ? 0.35 : 0.55);
+
   const map = finalizeTexture(cCol, true);
   const normalMap = finalizeTexture(cNrm, false);
   const roughnessMap = finalizeTexture(cRgh, false);
-  if (variant === "tail" || variant === "ear_outer" || variant === "ear_inner") {
+  if (variant === 'tail' || variant === 'ear_outer' || variant === 'ear_inner' || variant === 'paw') {
     map.wrapT = THREE.ClampToEdgeWrapping;
     normalMap.wrapT = THREE.ClampToEdgeWrapping;
     roughnessMap.wrapT = THREE.ClampToEdgeWrapping;
@@ -3098,83 +3099,73 @@ export function bakeCheetahFurTextures(size = 512, variant: CheetahFurVariant = 
 }
 
 /**
- * Bakes expressive glossy cheetah cub eye texture with rich warm amber-gold lower crescent,
- * deep espresso-dark upper iris, bright catchlights & crisp sclera.
+ * Bakes bright, wide, sparkling anime-cub cheetah eyes matching the mockup (r2).
  */
 export function bakeCheetahEyeTextures(size = 512): PbrTextureSet {
   const [cCol, ctx] = makeCanvas(size);
   const cx = size * 0.5;
   const cy = size * 0.5;
 
-  // Warm clean sclera backdrop
-  const scleraGrad = ctx.createRadialGradient(cx, cy, size * 0.14, cx, cy, size * 0.52);
+  const scleraGrad = ctx.createRadialGradient(cx, cy, size * 0.16, cx, cy, size * 0.52);
   scleraGrad.addColorStop(0, '#FFFFFF');
-  scleraGrad.addColorStop(0.76, '#FAF6F0');
-  scleraGrad.addColorStop(1, '#E5DACB');
+  scleraGrad.addColorStop(0.80, '#FDFBF7');
+  scleraGrad.addColorStop(1, '#ECE3D5');
   ctx.fillStyle = scleraGrad;
   ctx.fillRect(0, 0, size, size);
 
-  const rIris = size * 0.35;
+  const rIris = size * 0.38;
   ctx.save();
   ctx.beginPath();
-  ctx.ellipse(cx, cy + size * 0.01, rIris * 0.96, rIris * 1.07, 0, 0, Math.PI * 2);
-  ctx.fillStyle = '#1E0F09';
+  ctx.ellipse(cx, cy + size * 0.01, rIris * 0.96, rIris * 1.05, 0, 0, Math.PI * 2);
+  ctx.fillStyle = '#1A0D07';
   ctx.fill();
   ctx.clip();
 
-  // Warm dark chocolate -> rich cheetah amber -> luminous gold lower crescent
+  // Deep espresso upper iris -> rich fiery amber -> luminous warm honey-gold crescent
   const irisGrad = ctx.createLinearGradient(cx, cy - rIris, cx, cy + rIris);
-  irisGrad.addColorStop(0.0, '#140905');
-  irisGrad.addColorStop(0.36, '#3D1E0B');
-  irisGrad.addColorStop(0.68, '#C26A14');
-  irisGrad.addColorStop(0.88, '#F59E0B');
-  irisGrad.addColorStop(1.0, '#FDE047');
+  irisGrad.addColorStop(0.0, '#120804');
+  irisGrad.addColorStop(0.32, '#2F1508');
+  irisGrad.addColorStop(0.62, '#B45309');
+  irisGrad.addColorStop(0.86, '#F59E0B');
+  irisGrad.addColorStop(1.0, '#FDE68A');
   ctx.beginPath();
-  ctx.ellipse(cx, cy + size * 0.025, rIris * 0.85, rIris * 0.93, 0, 0, Math.PI * 2);
+  ctx.ellipse(cx, cy + size * 0.02, rIris * 0.88, rIris * 0.94, 0, 0, Math.PI * 2);
   ctx.fillStyle = irisGrad;
   ctx.fill();
 
-  // Large cute rounded pupil
+  // Big glossy rounded pupil
   ctx.beginPath();
-  ctx.ellipse(cx, cy - size * 0.01, rIris * 0.55, rIris * 0.63, 0, 0, Math.PI * 2);
-  ctx.fillStyle = '#0A0503';
+  ctx.ellipse(cx, cy - size * 0.01, rIris * 0.56, rIris * 0.62, 0, 0, Math.PI * 2);
+  ctx.fillStyle = '#090402';
   ctx.fill();
 
-  // Soft honey-gold lower inner glow crescent
+  // Glowing lower golden-amber highlight arc
   ctx.beginPath();
-  ctx.ellipse(cx, cy + rIris * 0.53, rIris * 0.60, rIris * 0.25, 0, 0, Math.PI * 2);
-  ctx.fillStyle = 'rgba(255, 232, 128, 0.62)';
+  ctx.ellipse(cx, cy + rIris * 0.54, rIris * 0.62, rIris * 0.25, 0, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(254, 240, 138, 0.72)';
   ctx.fill();
 
-  // Subtle top eyelid cast shadow
-  const topShadow = ctx.createLinearGradient(cx, cy - rIris, cx, cy - rIris * 0.14);
-  topShadow.addColorStop(0, 'rgba(14, 7, 4, 0.72)');
-  topShadow.addColorStop(1, 'rgba(14, 7, 4, 0)');
-  ctx.fillStyle = topShadow;
-  ctx.fillRect(cx - rIris, cy - rIris * 1.15, rIris * 2, rIris * 1.05);
-
-  // Twin bright cartoon specular catchlights
+  // Big crisp sparkling white catchlights (classic joyful cub look!)
   ctx.fillStyle = '#FFFFFF';
   ctx.beginPath();
-  ctx.ellipse(cx - rIris * 0.34, cy - rIris * 0.32, rIris * 0.25, rIris * 0.21, -0.35, 0, Math.PI * 2);
+  ctx.ellipse(cx - rIris * 0.34, cy - rIris * 0.30, rIris * 0.26, rIris * 0.23, -0.32, 0, Math.PI * 2);
   ctx.fill();
   ctx.beginPath();
-  ctx.arc(cx + rIris * 0.30, cy + rIris * 0.28, rIris * 0.10, 0, Math.PI * 2);
+  ctx.arc(cx + rIris * 0.31, cy + rIris * 0.24, rIris * 0.115, 0, Math.PI * 2);
   ctx.fill();
   ctx.beginPath();
-  ctx.arc(cx - rIris * 0.10, cy + rIris * 0.43, rIris * 0.052, 0, Math.PI * 2);
+  ctx.arc(cx - rIris * 0.12, cy + rIris * 0.44, rIris * 0.055, 0, Math.PI * 2);
   ctx.fill();
   ctx.restore();
 
-  // Crisp dark outer limbal ring
   ctx.beginPath();
-  ctx.ellipse(cx, cy + size * 0.01, rIris * 0.96, rIris * 1.07, 0, 0, Math.PI * 2);
+  ctx.ellipse(cx, cy + size * 0.01, rIris * 0.96, rIris * 1.05, 0, 0, Math.PI * 2);
   ctx.strokeStyle = '#140905';
-  ctx.lineWidth = size * 0.024;
+  ctx.lineWidth = size * 0.022;
   ctx.stroke();
 
   const [cRgh, ctxRgh] = makeCanvas(64);
-  ctxRgh.fillStyle = '#181818';
+  ctxRgh.fillStyle = '#161616';
   ctxRgh.fillRect(0, 0, 64, 64);
 
   return {
@@ -3184,7 +3175,7 @@ export function bakeCheetahEyeTextures(size = 512): PbrTextureSet {
 }
 
 /**
- * Bakes woven crimson athletic scarf fabric with subtle golden-orange edge trim feel.
+ * Bakes silky soft crimson bandana cloth fabric with gentle natural drape shading (zero corduroy stripes!).
  */
 export function bakeCheetahScarfTextures(size = 256): PbrTextureSet {
   const [cCol, ctxCol] = makeCanvas(size);
@@ -3199,13 +3190,16 @@ export function bakeCheetahScarfTextures(size = 256): PbrTextureSet {
     const v = y / (size - 1);
     for (let x = 0; x < size; x++) {
       const u = x / (size - 1);
-      const weave = 0.5 + 0.12 * Math.sin(u * Math.PI * 36) * Math.sin(v * Math.PI * 36);
-      const fold = 0.90 + 0.10 * Math.sin(u * Math.PI * 2 + v * Math.PI * 2);
-      heights[y * size + x] = weave;
+      // Soft diagonal silk drape crease shading + ultra-subtle woven micro-grain
+      const drape = 0.86 + 0.10 * Math.sin(u * Math.PI * 4 + v * Math.PI * 2.5) + 0.04 * Math.cos(u * Math.PI * 10 - v * Math.PI * 4);
+      const grain = Math.sin(u * Math.PI * 64) * Math.sin(v * Math.PI * 64) * 0.015;
+      heights[y * size + x] = 0.5 + (drape - 0.86) * 1.4 + grain;
 
-      const r = (196 + 26 * weave) * fold;
-      const g = (14 + 12 * weave) * fold;
-      const b = (22 + 12 * weave) * fold;
+      // Subtle brighter red highlight along top fold, deeper crimson in crease
+      const vShade = 0.90 + 0.12 * Math.sin((1 - v) * Math.PI * 0.75);
+      const r = 178 * drape * vShade;
+      const g = 14 * drape * vShade;
+      const b = 22 * drape * vShade;
 
       const idx = (y * size + x) * 4;
       col.data[idx] = Math.round(Math.max(0, Math.min(255, r)));
@@ -3213,7 +3207,7 @@ export function bakeCheetahScarfTextures(size = 256): PbrTextureSet {
       col.data[idx + 2] = Math.round(Math.max(0, Math.min(255, b)));
       col.data[idx + 3] = 255;
 
-      const rv = Math.round((0.68 + (1 - weave) * 0.16) * 255);
+      const rv = Math.round((0.68 + (1 - drape) * 0.16) * 255);
       rgh.data[idx] = rv;
       rgh.data[idx + 1] = rv;
       rgh.data[idx + 2] = rv;
@@ -3223,7 +3217,7 @@ export function bakeCheetahScarfTextures(size = 256): PbrTextureSet {
 
   ctxCol.putImageData(col, 0, 0);
   ctxRgh.putImageData(rgh, 0, 0);
-  writeNormalFromHeights(ctxNrm, heights, size, 0.35);
+  writeNormalFromHeights(ctxNrm, heights, size, 0.28);
 
   return {
     map: finalizeTexture(cCol, true),

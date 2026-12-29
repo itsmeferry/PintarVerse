@@ -3,9 +3,10 @@
 - Pet ID: `pet_cheetah_pjok`
 - Display name: Citah Lari
 - Subject: PJOK
-- Visual status: Starter (Lv. 1–2) `r1` rendered & awaiting owner approval
+- Visual status: Starter (Lv. 1–2) `r2` rendered & awaiting owner approval (Lv. 3–15 locked)
 - Approval status: pending owner review
-- Render archive: `revisions/citah-lari-starter-lv1-r1/`
+- Active render archive: `revisions/citah-lari-starter-lv1-r2/`
+- Previous archive (immutable): `revisions/citah-lari-starter-lv1-r1/`
 
 ## Identity preservation rules
 
@@ -19,11 +20,25 @@
 
 ## Revision history
 
-- `citah-lari-starter-lv1-r1` (Lv. 1–2 Starter, base `c8aa578`):
+- `citah-lari-starter-lv1-r2` (Lv. 1–2 Starter, base `3d96758` — current, awaiting owner review):
+  - GLB: `revisions/citah-lari-starter-lv1-r2/citah-lari-starter-lv1.glb` (`8,333,008` bytes / `7.95 MB`)
+  - SHA-256: `6b964594855bbff1043180226b82b099fc027f6f824230611e26c481980fd488`
+  - Bounds: `0.7126 × 0.9071 × 1.1150 m`, `minY: 0.0020 m`
+  - Rig & Geo: `21` joints, `16` meshes, `16` materials, `29` textures, `84,049` verts / `31,032` tris, `multiBoneRatio: 0.5725`, `morphDeltaMax: 0.2359`
+  - Animations (10): `Idle_Grounded`, `Blink`, `Head_Look`, `Tail_Sway`, `Wing_Flap_Grounded`, `Wing_Fold`, `Happy_Reaction`, `Feeding_Reaction`, `Walk`, `Evolution_Flourish`
+  - Owner-requested fixes applied in `r2`:
+    - Removed dark tear-stripe strips beside the nose for a clean, cute cream muzzle closer to the mockup.
+    - Removed the extra upper floating eyebrow bar; kept 1 sleek arched lash hugging each eye rim.
+    - Replaced the stiff torus collar ring with a soft parametric pleated crimson-red silk bandana cloth drape and two thin rippling scarf tails, paired with a compact gold diamond clasp.
+    - Refined head & coat toward mockup: removed forehead hair fin and oversized cheek puffs, kept clean sunny golden-amber forehead with sparse crisp round crown/side spots, boosted iris warmth and twin catchlights.
+    - Replaced stretched dashed leg UVs with continuous golden-amber-to-cream paw gradient shafts tucked smoothly into rounded spotted shoulder/haunch domes.
+  - Physical Android runtime test: not yet performed.
+
+- `citah-lari-starter-lv1-r1` (Lv. 1–2 Starter, base `c8aa578` — superseded by `r2`, kept immutable):
   - GLB: `revisions/citah-lari-starter-lv1-r1/citah-lari-starter-lv1.glb` (`9,355,968` bytes / `8.92 MB`)
   - SHA-256: `2d5925b7b1bc737cd133e53bb8f63995b6aee7f60b3601253305c49ace92fdaa`
   - Bounds: `0.6873 × 0.9004 × 1.1189 m`, `minY: 0.0020 m`
   - Rig & Geo: `21` joints, `16` meshes, `15` materials, `26` textures, `88,367` verts / `32,396` tris, `multiBoneRatio: 0.5308`, `morphDeltaMax: 0.2582`
   - Animations (10): `Idle_Grounded`, `Blink`, `Head_Look`, `Tail_Sway`, `Wing_Flap_Grounded`, `Wing_Fold`, `Happy_Reaction`, `Feeding_Reaction`, `Walk`, `Evolution_Flourish`
-  - Design cues: golden-marigold spotted coat, cream belly/muzzle/socks, rounded espresso-rimmed ears, bold dark cheetah tear stripes, glossy amber eyes, smooth crimson runner scarf + twin flowing tails + beveled gold diamond clasp with deep crimson ruby gem, long ringed S-curve cheetah tail with cream tip.
+  - Owner feedback on `r1`: nose-side tear stripes looked awkward, double eyebrow visible, collar ring looked stiff rather than draped cloth, silhouette needed closer fidelity to mockup.
   - Physical Android runtime test: not yet performed.

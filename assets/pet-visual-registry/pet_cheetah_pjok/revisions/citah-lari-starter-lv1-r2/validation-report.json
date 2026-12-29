@@ -1,0 +1,134 @@
+{
+  "validatedAt": "2026-12-29T05:25:13.942Z",
+  "renderer": "Three.js r187 GLTFLoader + RoomEnvironment + ACESFilmicToneMapping (Playwright Chromium WebGL2)",
+  "glbs": [
+    {
+      "file": "citah-lari-starter-lv1.glb",
+      "bytes": 8333008,
+      "sha256": "6b964594855bbff1043180226b82b099fc027f6f824230611e26c481980fd488",
+      "meshes": 16,
+      "materials": 16,
+      "textures": 29,
+      "joints": 21,
+      "vertices": 84049,
+      "triangles": 31032,
+      "multiBoneRatio": 0.5725,
+      "morphDeltaMax": 0.2359,
+      "animations": [
+        "Idle_Grounded",
+        "Blink",
+        "Head_Look",
+        "Tail_Sway",
+        "Wing_Flap_Grounded",
+        "Wing_Fold",
+        "Happy_Reaction",
+        "Feeding_Reaction",
+        "Walk",
+        "Evolution_Flourish"
+      ],
+      "bounds": {
+        "min": [
+          -0.4484,
+          0.002,
+          -0.645
+        ],
+        "max": [
+          0.2642,
+          0.9091,
+          0.47
+        ],
+        "size": [
+          0.7126,
+          0.9071,
+          1.115
+        ]
+      }
+    }
+  ],
+  "pngs": [
+    {
+      "file": "citah-lari-starter-front.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 325575,
+      "fgCoverage": 0.1995,
+      "fgMeanLum": 0.7118,
+      "silhouetteBox": {
+        "minX": 212,
+        "minY": 176,
+        "maxX": 748,
+        "maxY": 810
+      }
+    },
+    {
+      "file": "citah-lari-starter-three-quarter.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 382441,
+      "fgCoverage": 0.2279,
+      "fgMeanLum": 0.7394,
+      "silhouetteBox": {
+        "minX": 216,
+        "minY": 188,
+        "maxX": 742,
+        "maxY": 820
+      }
+    },
+    {
+      "file": "citah-lari-starter-side.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 398578,
+      "fgCoverage": 0.2479,
+      "fgMeanLum": 0.7121,
+      "silhouetteBox": {
+        "minX": 134,
+        "minY": 170,
+        "maxX": 822,
+        "maxY": 806
+      }
+    },
+    {
+      "file": "citah-lari-starter-back.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 384926,
+      "fgCoverage": 0.2477,
+      "fgMeanLum": 0.6938,
+      "silhouetteBox": {
+        "minX": 216,
+        "minY": 170,
+        "maxX": 742,
+        "maxY": 826
+      }
+    },
+    {
+      "file": "citah-lari-starter-podium.png",
+      "width": 960,
+      "height": 960,
+      "bytes": 417397,
+      "fgCoverage": 0.544,
+      "fgMeanLum": 0.6011,
+      "silhouetteBox": {
+        "minX": 0,
+        "minY": 194,
+        "maxX": 958,
+        "maxY": 958
+      }
+    },
+    {
+      "file": "citah-lari-starter-poses-sheet.png",
+      "width": 1080,
+      "height": 1080,
+      "bytes": 656113,
+      "fgCoverage": 0.5235,
+      "fgMeanLum": 0.6018,
+      "silhouetteBox": {
+        "minX": 0,
+        "minY": 24,
+        "maxX": 1078,
+        "maxY": 1078
+      }
+    }
+  ]
+}

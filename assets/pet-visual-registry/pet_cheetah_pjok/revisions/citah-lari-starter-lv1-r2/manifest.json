@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 2,
+  "petId": "pet_cheetah_pjok",
+  "stageKey": "starter",
+  "stageLevel": 1,
+  "levelRange": [
+    1,
+    2
+  ],
+  "stageName": "Starter",
+  "revision": "citah-lari-starter-lv1-r2",
+  "displayName": "Citah Lari · Starter (Lv. 1–2)",
+  "upAxis": "+Y",
+  "forwardAxis": "+Z",
+  "unitScale": 1,
+  "groundOffset": 0,
+  "renderer": "Three.js r187 GLTFLoader + RoomEnvironment + ACESFilmicToneMapping",
+  "pipelineVersion": "v3.8.1-citah-lari-r2",
+  "model": "citah-lari-starter-lv1.glb",
+  "animations": {
+    "idle": "Idle_Grounded",
+    "blink": "Blink",
+    "headLook": "Head_Look",
+    "tail": "Tail_Sway",
+    "flap": "Wing_Flap_Grounded",
+    "fold": "Wing_Fold",
+    "happy": "Happy_Reaction",
+    "feeding": "Feeding_Reaction",
+    "walk": "Walk",
+    "evolution": "Evolution_Flourish"
+  },
+  "bounds": {
+    "min": [
+      -0.44843631982803345,
+      0.001999998634681116,
+      -0.6450452443672785
+    ],
+    "max": [
+      0.2641805934296504,
+      0.9090887419106904,
+      0.4699999940395355
+    ],
+    "size": [
+      0.7126169132576838,
+      0.9070887432760093,
+      1.1150452384068141
+    ]
+  }
+}
